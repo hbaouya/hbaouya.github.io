@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "usecases": [
+    {
+      "id": "radiation-ctmc-primer",
+      "file": "radiation-ctmc-primer.json"
+    },
+    {
+      "id": "bus-write-access",
+      "file": "bus-write-access.json"
+    },
+    {
+      "id": "gps-sps-maintenance",
+      "file": "gps-sps-maintenance.json"
+    },
+    {
+      "id": "galileo-sar-jamming",
+      "file": "galileo-sar-jamming.json"
+    },
+    {
+      "id": "ports-iot-pipeline-ctmc",
+      "file": "ports-iot-pipeline-ctmc.json"
+    },
+    {
+      "id": "ports-producer-consumer-csg",
+      "file": "ports-producer-consumer-csg.json"
+    },
+    {
+      "id": "rabbitmq-mitm",
+      "file": "rabbitmq-mitm.json"
+    },
+    {
+      "id": "cecebre-edge-energy",
+      "file": "cecebre-edge-energy.json"
+    }
+  ]
+}

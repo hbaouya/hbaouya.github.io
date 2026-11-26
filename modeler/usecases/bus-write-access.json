@@ -1,0 +1,498 @@
+{
+  "id": "bus-write-access",
+  "title": "Bus write access (shared resource)",
+  "chapter": "Use case 2 — Concurrent stochastic games: shared bus",
+  "chapterOrder": 2,
+  "formalism": "csg",
+  "tool": "PRISM-games 3.x",
+  "summary": "Two players concurrently read or write a shared object (buffer of size 1). The writer who succeeds wins; same action at the same time: no winner.",
+  "description": [
+    "Each player chooses, at the same time and without knowing the other's choice, to write (w), read (r) or keep the bus unlocked (unlock). A non-player Monitor (CommunicationBus) records the outcome in win.",
+    "(w1, r2) gives the bus to player 1 (win = 1, +1 for player 1, −1 for player 2); (r1, w2) gives it to player 2; (w1, w2) and (r1, r2) end with no winner. (reset_1, reset_2) brings the game back to s = 0.",
+    "The rounds module counts the rounds; k bounds the horizon of the properties."
+  ],
+  "objectives": [
+    "Write concurrent joint actions [a1, a2] in a non-player module.",
+    "Use rPATL coalitions: what can a player guarantee alone, and with a partner?",
+    "Read action rewards as utilities."
+  ],
+  "exercises": [
+    "Predict first: which of <<p1>> Pmax=? [F win=1] and <<p1,p2>> Pmax=? [F win=1] is 0? Then check.",
+    "Compute the utility player 1 can guarantee over k rounds, then vary k.",
+    "Add a third player p3: how many monitor commands do you need? How does the state space grow?"
+  ],
+  "parameters": [
+    {
+      "name": "k",
+      "label": "Number of rounds",
+      "value": "10",
+      "description": "Horizon used by the rounds module and by the bounded properties"
+    }
+  ],
+  "model": {
+    "modelType": "csg",
+    "components": [
+      {
+        "id": "71026e8e-93d9-46b8-b279-957b0c42e7cb",
+        "type": "BASIC",
+        "name": "Player1",
+        "x": 120,
+        "y": 80,
+        "width": 170,
+        "height": 110,
+        "ports": [
+          {
+            "id": "1d6b8977-0308-4e68-8aa4-aafbba624b90",
+            "name": "bus",
+            "type": "OUTPUT",
+            "side": "RIGHT",
+            "offset": 55,
+            "commMode": "SYNCHRONOUS"
+          }
+        ],
+        "properties": {
+          "playerName": "p1"
+        },
+        "stateMachine": {
+          "variables": [],
+          "states": [
+            {
+              "id": "1ca96079-4568-4958-9565-8f39fb88959c",
+              "name": "READY",
+              "variableName": "ready1",
+              "value": 0,
+              "x": 250,
+              "y": 200
+            }
+          ],
+          "transitions": [
+            {
+              "id": "4eed2d3b-2599-4e61-a806-60a78a288360",
+              "sourceStateId": "1ca96079-4568-4958-9565-8f39fb88959c",
+              "targetStateId": "1ca96079-4568-4958-9565-8f39fb88959c",
+              "action": "w1",
+              "guard": "s=0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "5d2b8635-38df-4a81-bc88-747d057fd81d",
+              "sourceStateId": "1ca96079-4568-4958-9565-8f39fb88959c",
+              "targetStateId": "1ca96079-4568-4958-9565-8f39fb88959c",
+              "action": "r1",
+              "guard": "s=0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "6e16ed9b-87b4-49e2-8dee-ec659f15d479",
+              "sourceStateId": "1ca96079-4568-4958-9565-8f39fb88959c",
+              "targetStateId": "1ca96079-4568-4958-9565-8f39fb88959c",
+              "action": "unlock_1",
+              "guard": "s=0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "89804a11-7ded-41ac-ba3c-04cd1736c163",
+              "sourceStateId": "1ca96079-4568-4958-9565-8f39fb88959c",
+              "targetStateId": "1ca96079-4568-4958-9565-8f39fb88959c",
+              "action": "reset_1",
+              "guard": "s>0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "8b17843b-0df9-4211-af85-bf0c75c0916d",
+        "type": "MONITOR",
+        "name": "CommunicationBus",
+        "x": 400,
+        "y": 80,
+        "width": 170,
+        "height": 110,
+        "ports": [
+          {
+            "id": "354fc158-d38d-4ac9-b0ad-8ea638b42910",
+            "name": "in1",
+            "type": "INPUT",
+            "side": "LEFT",
+            "offset": 55,
+            "commMode": "SYNCHRONOUS"
+          },
+          {
+            "id": "97e138f4-83ea-4287-98d3-ea4419c76bba",
+            "name": "in2",
+            "type": "INPUT",
+            "side": "RIGHT",
+            "offset": 55,
+            "commMode": "SYNCHRONOUS"
+          }
+        ],
+        "properties": {
+          "isPlayer": false
+        },
+        "monitorDefinition": {
+          "variables": [
+            {
+              "id": "11340e4f-51d7-4331-ad05-334e44d1f648",
+              "name": "s",
+              "min": 0,
+              "max": 10,
+              "init": 0
+            },
+            {
+              "id": "d1ce77fe-8c46-4a89-b580-50ed1cb0b837",
+              "name": "win",
+              "min": 0,
+              "max": 2,
+              "init": 0
+            }
+          ],
+          "transitions": [
+            {
+              "id": "b68b43a6-3493-46e8-9ae5-ed87d9edb070",
+              "actions": [
+                "unlock_1",
+                "unlock_2"
+              ],
+              "guard": "s=0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {
+                    "s": "0",
+                    "win": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "4b8cb801-1116-4186-835d-da215b64aab8",
+              "actions": [
+                "w1",
+                "w2"
+              ],
+              "guard": "s=0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {
+                    "s": "1",
+                    "win": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "f3720cc0-10ff-4b20-89b5-2e4d72da7656",
+              "actions": [
+                "r1",
+                "r2"
+              ],
+              "guard": "s=0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {
+                    "s": "1",
+                    "win": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "0863bfb2-a8cf-4fc4-bf52-a0e10d490f4e",
+              "actions": [
+                "w1",
+                "r2"
+              ],
+              "guard": "s=0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {
+                    "s": "3",
+                    "win": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "4812598b-5db2-48b2-8c4e-67373aafa6e9",
+              "actions": [
+                "r1",
+                "w2"
+              ],
+              "guard": "s=0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {
+                    "s": "2",
+                    "win": "2"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "96fe4835-5085-41b6-8fdb-1e105f817888",
+              "actions": [
+                "reset_1",
+                "reset_2"
+              ],
+              "guard": "s=1|s=2|s=3",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {
+                    "s": "0",
+                    "win": "0"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "6e654bfe-f7f7-4e84-bdd7-dcbf15a2f429",
+        "type": "BASIC",
+        "name": "Player2",
+        "x": 700,
+        "y": 80,
+        "width": 170,
+        "height": 110,
+        "ports": [
+          {
+            "id": "93b051ec-9afd-47d3-a09d-c4d25839238f",
+            "name": "bus",
+            "type": "OUTPUT",
+            "side": "LEFT",
+            "offset": 55,
+            "commMode": "SYNCHRONOUS"
+          }
+        ],
+        "properties": {
+          "playerName": "p2"
+        },
+        "stateMachine": {
+          "variables": [],
+          "states": [
+            {
+              "id": "8bcfd50a-3b82-466b-a2b5-b451fe07e794",
+              "name": "READY",
+              "variableName": "ready2",
+              "value": 0,
+              "x": 250,
+              "y": 200
+            }
+          ],
+          "transitions": [
+            {
+              "id": "fafb0e5e-26f0-4b56-92f8-2ab54bbdcfb2",
+              "sourceStateId": "8bcfd50a-3b82-466b-a2b5-b451fe07e794",
+              "targetStateId": "8bcfd50a-3b82-466b-a2b5-b451fe07e794",
+              "action": "w2",
+              "guard": "s=0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "f0d30c70-7f95-4a87-86fa-790a8de360da",
+              "sourceStateId": "8bcfd50a-3b82-466b-a2b5-b451fe07e794",
+              "targetStateId": "8bcfd50a-3b82-466b-a2b5-b451fe07e794",
+              "action": "r2",
+              "guard": "s=0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "2839055f-e535-4d0b-b2b1-2748a4c4ace8",
+              "sourceStateId": "8bcfd50a-3b82-466b-a2b5-b451fe07e794",
+              "targetStateId": "8bcfd50a-3b82-466b-a2b5-b451fe07e794",
+              "action": "unlock_2",
+              "guard": "s=0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "95db1752-f149-40bd-b196-c8436d0e5181",
+              "sourceStateId": "8bcfd50a-3b82-466b-a2b5-b451fe07e794",
+              "targetStateId": "8bcfd50a-3b82-466b-a2b5-b451fe07e794",
+              "action": "reset_2",
+              "guard": "s>0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "connectors": [
+      {
+        "id": "775261b5-e592-4a35-8915-94ab821b59d3",
+        "sourceComponentId": "71026e8e-93d9-46b8-b279-957b0c42e7cb",
+        "sourcePortId": "1d6b8977-0308-4e68-8aa4-aafbba624b90",
+        "targetComponentId": "8b17843b-0df9-4211-af85-bf0c75c0916d",
+        "targetPortId": "354fc158-d38d-4ac9-b0ad-8ea638b42910",
+        "type": "PUSH"
+      },
+      {
+        "id": "7fd3586e-fa31-45aa-be69-0ff2043e1106",
+        "sourceComponentId": "6e654bfe-f7f7-4e84-bdd7-dcbf15a2f429",
+        "sourcePortId": "93b051ec-9afd-47d3-a09d-c4d25839238f",
+        "targetComponentId": "8b17843b-0df9-4211-af85-bf0c75c0916d",
+        "targetPortId": "97e138f4-83ea-4287-98d3-ea4419c76bba",
+        "type": "PUSH"
+      }
+    ],
+    "constants": [
+      {
+        "id": "2ee6c685-833d-4d45-a7a7-ebf5edfaf5df",
+        "name": "k",
+        "type": "int",
+        "value": "10"
+      }
+    ],
+    "formulas": [],
+    "labels": [
+      {
+        "id": "3c42cbf3-be00-488e-8e96-f8bc46518399",
+        "name": "win1",
+        "expression": "win=1"
+      },
+      {
+        "id": "a29d8b83-4298-49f9-b9d8-df8afe0e71ae",
+        "name": "win2",
+        "expression": "win=2"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "76577b1c-e323-425f-a0b5-342805af8a60",
+        "name": "utility1",
+        "items": [
+          {
+            "id": "39d2984b-2905-4398-9ba0-4c64e3674669",
+            "action": "r1,w2",
+            "reward": "-1"
+          },
+          {
+            "id": "6704329f-a097-4b95-8fe7-15b0869b5ae5",
+            "action": "r1,r2",
+            "reward": "0"
+          },
+          {
+            "id": "d89e821f-b6de-4e97-b275-d7d67052c293",
+            "action": "w1,r2",
+            "reward": "1"
+          },
+          {
+            "id": "02348e02-bb7a-42d1-be6d-5724cf2847e6",
+            "action": "w1,w2",
+            "reward": "0"
+          }
+        ]
+      },
+      {
+        "id": "735246a9-3150-4a03-abde-837d3fc76e6f",
+        "name": "utility2",
+        "items": [
+          {
+            "id": "d766db45-7cbf-4ec0-9771-f4c31a91f272",
+            "action": "w1,r2",
+            "reward": "-1"
+          },
+          {
+            "id": "95d60752-76e1-476c-8cde-5b79bd0c31e5",
+            "action": "r1,r2",
+            "reward": "0"
+          },
+          {
+            "id": "0c95bda1-7b0b-459f-afef-f5e51de95ff4",
+            "action": "r1,w2",
+            "reward": "1"
+          },
+          {
+            "id": "93eaf2a8-7565-4242-9f4d-0a7ecfd58006",
+            "action": "w1,w2",
+            "reward": "0"
+          }
+        ]
+      }
+    ],
+    "properties": [
+      {
+        "id": "c49430c3-ee06-45bd-919e-06df327b3756",
+        "name": "P1 alone",
+        "formula": "<<p1>> Pmax=? [ F win=1 ]",
+        "description": "can player 1 force a win on its own? (expected: 0)"
+      },
+      {
+        "id": "dd1a8ac0-20ea-41d1-9aba-06e1a554d34f",
+        "name": "Coalition",
+        "formula": "<<p1,p2>> Pmax=? [ F win=1 ]",
+        "description": "can the coalition make player 1 win? (expected: 1)"
+      },
+      {
+        "id": "28c4faca-0e7c-4830-90b1-8250d030e19b",
+        "name": "P1 alone, bounded",
+        "formula": "<<p1>> P>0.99 [ F win=1 ]",
+        "description": "Boolean query"
+      },
+      {
+        "id": "31f0b180-10f1-4b1c-a4b7-8966df678c91",
+        "name": "Win within k rounds",
+        "formula": "<<p1,p2>> Pmax=? [ F (win=1 & rounds<=k) ]",
+        "description": ""
+      },
+      {
+        "id": "46a7f286-5136-4b59-9e71-fe2dbaf6451b",
+        "name": "Guaranteed utility of P1",
+        "formula": "<<p1>> R{\"utility1\"}max=? [ F rounds=k ]",
+        "description": "what player 1 can guarantee within k rounds, whatever p2 does"
+      },
+      {
+        "id": "a4fb3347-6c2b-4ee8-b549-d72c48512f34",
+        "name": "Cooperative utility of P1",
+        "formula": "<<p1,p2>> R{\"utility1\"}max=? [ F rounds=k ]",
+        "description": ""
+      }
+    ]
+  }
+}

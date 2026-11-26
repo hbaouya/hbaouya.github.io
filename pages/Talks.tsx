@@ -16,11 +16,11 @@ const Talks: React.FC = () => {
                 </div>
                 <div>
                     <h2 className="text-2xl font-bold text-slate-900 font-sans">Invited Talks & Seminars</h2>
-                    <p className="text-xs text-slate-400 mt-0.5 uppercase tracking-widest font-semibold">Keynotes, Lecture Series & Distinguished Seminars</p>
+                    <p className="text-xs text-slate-400 mt-0.5 uppercase tracking-widest font-semibold">Invited talks, seminars & summer school lectures</p>
                 </div>
             </div>
             <div className="hidden sm:block text-xs font-mono font-medium text-slate-400 bg-slate-50 border border-slate-100 rounded px-2.5 py-1">
-                Total: {talksList.length} Sessions
+                {talksList.length} talks
             </div>
         </div>
         
@@ -83,10 +83,10 @@ const Talks: React.FC = () => {
                                   {/* Hosting Entity Details */}
                                   <div className="flex items-start gap-2.5 text-sm text-slate-600 bg-slate-50/50 rounded-xl p-3 border border-slate-100/40">
                                       <div className="w-5 h-5 rounded bg-white border border-slate-200/80 text-blue-600 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm">
-                                          <i className="fa-solid fa-building-columns text-[10px]"></i>
+                                          <i className="fa-solid fa-location-dot text-[10px]"></i>
                                       </div>
                                       <div>
-                                          <p className="font-semibold text-slate-800 text-xs uppercase tracking-wider mb-0.5">Hosting Institution</p>
+                                          <p className="font-semibold text-slate-800 text-xs uppercase tracking-wider mb-0.5">Venue</p>
                                           <p className="text-slate-600 font-sans text-xs flex flex-wrap items-center gap-2">
                                               <span>{talk.location}</span>
                                           </p>

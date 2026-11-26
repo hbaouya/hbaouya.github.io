@@ -1,14 +1,19 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
+import { useProfileData } from '../profileDataContext';
 
 const Navbar: React.FC = () => {
+  const { data } = useProfileData();
+  // Tools and Debates appear in the menu once their sheet tab has at least one row.
   const navItems = [
     { name: 'About', path: '/' },
     { name: 'Publications', path: '/publications' },
+    ...((data.tools || []).length ? [{ name: 'Tools', path: '/tools' }] : []),
     { name: 'Talks', path: '/talks' },
     { name: 'Teaching', path: '/teaching' },
     { name: 'Projects', path: '/projects' },
-    { name: 'Activities', path: '/activities' },
+    { name: 'Service', path: '/activities' },
+    ...((data.debates || []).length ? [{ name: 'Debates & Opinion', path: '/debates' }] : []),
   ];
 
   return (

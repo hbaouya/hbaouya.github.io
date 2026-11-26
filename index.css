@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Slightly smaller base size, closer to standard academic sites (all rem sizes scale with it) */
+html {
+  font-size: 15px;
+}

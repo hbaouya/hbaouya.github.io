@@ -1,0 +1,425 @@
+{
+  "id": "radiation-ctmc-primer",
+  "title": "Radiation upsets and operator response",
+  "chapter": "Use case 1 — Radiation effects on a satellite",
+  "chapterOrder": 1,
+  "formalism": "ctmc",
+  "tool": "PRISM 4.x (or PRISM-games)",
+  "prismOptions": "-gaussseidel",
+  "summary": "A first CTMC: an on-board computer hit by SEUs (scrubbed automatically) and SEFIs (reset by a human operator who is not always on duty).",
+  "description": [
+    "The on-board computer (OBC) is NOMINAL, suffers a Single Event Upset (SEU) that EDAC/scrubbing corrects, or a Single Event Functional Interrupt (SEFI) that needs a reset command.",
+    "The reset is a synchronised action between the OBC and the Operator module: it can only happen while an operator is ON_DUTY. This is a device effect becomes an outage only if nobody repairs it in time.",
+    "Rates follow λ = 1/MTBF and μ = 1/MTTR. The default values are teaching values (hours) — replace them with SEE rates from radiation testing."
+  ],
+  "objectives": [
+    "Translate MTBF / MTTR figures into CTMC rates.",
+    "Understand synchronisation of rates in a CTMC (rate of [reset] = 1 × mu_reset).",
+    "Read steady-state (S) and time-bounded (P, R with C<=T) CSL properties."
+  ],
+  "exercises": [
+    "Halve MTTR_reset: how much does the steady-state availability improve?",
+    "Set the operator always on duty (MTTF_shift very large): what is the gain? What does it cost in staff?",
+    "Plot P=? [ F<=T \"sefi\" ] for T from 24 h to 8760 h (Experiments in PRISM)."
+  ],
+  "parameters": [
+    {
+      "name": "MTBF_SEU",
+      "label": "MTBF between SEUs",
+      "value": "48",
+      "unit": "h",
+      "description": "Mean time between two single event upsets on the OBC memory",
+      "source": "Teaching value — use SEE rate σ·Φ from testing"
+    },
+    {
+      "name": "MTTR_scrub",
+      "label": "Scrubbing time",
+      "value": "0.1",
+      "unit": "h",
+      "description": "Mean time for EDAC / scrubbing to correct an SEU",
+      "source": "Teaching value"
+    },
+    {
+      "name": "MTBF_SEFI",
+      "label": "MTBF between SEFIs",
+      "value": "2000",
+      "unit": "h",
+      "description": "Mean time between functional interrupts",
+      "source": "Teaching value"
+    },
+    {
+      "name": "MTTR_reset",
+      "label": "Operator reset time",
+      "value": "4",
+      "unit": "h",
+      "description": "Mean time for the operator to diagnose and reset",
+      "source": "Teaching value"
+    },
+    {
+      "name": "MTTF_shift",
+      "label": "Mean on-duty period",
+      "value": "8",
+      "unit": "h",
+      "description": "Mean time an operator stays on duty",
+      "source": "Teaching value"
+    },
+    {
+      "name": "MTTR_shift",
+      "label": "Mean off-duty period",
+      "value": "16",
+      "unit": "h",
+      "description": "Mean time without operator",
+      "source": "Teaching value"
+    },
+    {
+      "name": "T",
+      "label": "Mission time bound",
+      "value": "720",
+      "unit": "h",
+      "description": "Time bound of the transient properties (720 h = 1 month)"
+    }
+  ],
+  "model": {
+    "modelType": "ctmc",
+    "components": [
+      {
+        "id": "c56559f3-0f21-4da7-8a31-8b4191716588",
+        "type": "SATELLITE",
+        "name": "OBC",
+        "x": 160,
+        "y": 140,
+        "width": 190,
+        "height": 120,
+        "ports": [
+          {
+            "id": "88d613b2-240e-4ca8-a84e-9d01dce5e38c",
+            "name": "reset",
+            "type": "INPUT",
+            "side": "RIGHT",
+            "offset": 60,
+            "commMode": "SYNCHRONOUS"
+          }
+        ],
+        "properties": {},
+        "stateMachine": {
+          "variables": [],
+          "states": [
+            {
+              "id": "2de5d59d-fe01-4dee-b298-5088516eaba6",
+              "name": "NOMINAL",
+              "variableName": "obc",
+              "value": 0,
+              "x": 120,
+              "y": 200
+            },
+            {
+              "id": "fd64c39b-d273-42e0-be51-306f9de843f9",
+              "name": "SEU",
+              "variableName": "obc",
+              "value": 1,
+              "x": 380,
+              "y": 80
+            },
+            {
+              "id": "2dcd0f29-63d9-4424-ae2c-5723fcf1227c",
+              "name": "SEFI",
+              "variableName": "obc",
+              "value": 2,
+              "x": 380,
+              "y": 320
+            }
+          ],
+          "transitions": [
+            {
+              "id": "8e56b724-a28d-461e-8488-cb1d023c958c",
+              "sourceStateId": "2de5d59d-fe01-4dee-b298-5088516eaba6",
+              "targetStateId": "fd64c39b-d273-42e0-be51-306f9de843f9",
+              "updates": [
+                {
+                  "probability": "lambda_seu",
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "2f5b9d4c-7356-4835-b379-1bb4da4536c7",
+              "sourceStateId": "fd64c39b-d273-42e0-be51-306f9de843f9",
+              "targetStateId": "2de5d59d-fe01-4dee-b298-5088516eaba6",
+              "updates": [
+                {
+                  "probability": "mu_scrub",
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "fa328635-785d-4ce3-a381-f46f1b6480a0",
+              "sourceStateId": "2de5d59d-fe01-4dee-b298-5088516eaba6",
+              "targetStateId": "2dcd0f29-63d9-4424-ae2c-5723fcf1227c",
+              "updates": [
+                {
+                  "probability": "lambda_sefi",
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "b8be1f2e-cbb6-4683-af1e-a9132138639d",
+              "sourceStateId": "2dcd0f29-63d9-4424-ae2c-5723fcf1227c",
+              "targetStateId": "2de5d59d-fe01-4dee-b298-5088516eaba6",
+              "action": "reset",
+              "updates": [
+                {
+                  "probability": "mu_reset",
+                  "assignments": {}
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "16416f4c-58b6-4935-9e96-807fdf15b278",
+        "type": "STATION",
+        "name": "Operator",
+        "x": 520,
+        "y": 140,
+        "width": 190,
+        "height": 120,
+        "ports": [
+          {
+            "id": "12a77f42-4511-4ca5-85b9-5d803f3c357d",
+            "name": "reset",
+            "type": "OUTPUT",
+            "side": "LEFT",
+            "offset": 60,
+            "commMode": "SYNCHRONOUS"
+          }
+        ],
+        "properties": {},
+        "stateMachine": {
+          "variables": [],
+          "states": [
+            {
+              "id": "b242ea15-607a-4736-bca1-79ae9a47840c",
+              "name": "ON_DUTY",
+              "variableName": "op",
+              "value": 0,
+              "x": 150,
+              "y": 200
+            },
+            {
+              "id": "01c4c4f2-c680-47e9-925a-d4ddb2039af1",
+              "name": "OFF_DUTY",
+              "variableName": "op",
+              "value": 1,
+              "x": 420,
+              "y": 200
+            }
+          ],
+          "transitions": [
+            {
+              "id": "aaea2836-cfd2-4f1e-a0e9-157dc21f56b8",
+              "sourceStateId": "b242ea15-607a-4736-bca1-79ae9a47840c",
+              "targetStateId": "01c4c4f2-c680-47e9-925a-d4ddb2039af1",
+              "updates": [
+                {
+                  "probability": "lambda_off",
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "9784965c-aebe-4833-bb05-6d027c864ad1",
+              "sourceStateId": "01c4c4f2-c680-47e9-925a-d4ddb2039af1",
+              "targetStateId": "b242ea15-607a-4736-bca1-79ae9a47840c",
+              "updates": [
+                {
+                  "probability": "mu_on",
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "1530a053-23bb-4ae6-bd4a-ef720a5d4db8",
+              "sourceStateId": "b242ea15-607a-4736-bca1-79ae9a47840c",
+              "targetStateId": "b242ea15-607a-4736-bca1-79ae9a47840c",
+              "action": "reset",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "connectors": [
+      {
+        "id": "5e58a27c-411a-4fb8-89fa-1b49d7bd489d",
+        "sourceComponentId": "16416f4c-58b6-4935-9e96-807fdf15b278",
+        "sourcePortId": "12a77f42-4511-4ca5-85b9-5d803f3c357d",
+        "targetComponentId": "c56559f3-0f21-4da7-8a31-8b4191716588",
+        "targetPortId": "88d613b2-240e-4ca8-a84e-9d01dce5e38c",
+        "type": "PUSH"
+      }
+    ],
+    "constants": [
+      {
+        "id": "b33cf07a-53ca-4262-b47a-cc236e19944a",
+        "name": "MTBF_SEU",
+        "type": "double",
+        "value": "48"
+      },
+      {
+        "id": "c424686f-638e-4286-8027-3107a50f30ed",
+        "name": "MTTR_scrub",
+        "type": "double",
+        "value": "0.1"
+      },
+      {
+        "id": "428749ea-e709-4fc5-a8ca-667414de8606",
+        "name": "MTBF_SEFI",
+        "type": "double",
+        "value": "2000"
+      },
+      {
+        "id": "d3f31f92-b50a-4833-9fb9-3085130d2ab0",
+        "name": "MTTR_reset",
+        "type": "double",
+        "value": "4"
+      },
+      {
+        "id": "0416f99c-76ca-44b1-80b3-21952bb41058",
+        "name": "MTTF_shift",
+        "type": "double",
+        "value": "8"
+      },
+      {
+        "id": "43d9087d-8947-456b-9fe4-d4b5ada5b421",
+        "name": "MTTR_shift",
+        "type": "double",
+        "value": "16"
+      },
+      {
+        "id": "45b2b211-0d90-400d-bf38-504438465678",
+        "name": "T",
+        "type": "double",
+        "value": "720"
+      },
+      {
+        "id": "4117eabe-abc5-4a66-8148-0e98917ea8f8",
+        "name": "lambda_seu",
+        "type": "double",
+        "value": "1/MTBF_SEU"
+      },
+      {
+        "id": "a32be767-006e-493f-9d4a-6597bae0c643",
+        "name": "mu_scrub",
+        "type": "double",
+        "value": "1/MTTR_scrub"
+      },
+      {
+        "id": "e78f3fd7-5cb7-47b5-95f9-519297c0e8be",
+        "name": "lambda_sefi",
+        "type": "double",
+        "value": "1/MTBF_SEFI"
+      },
+      {
+        "id": "922ade33-08ed-4824-ba2e-8bd0095e888a",
+        "name": "mu_reset",
+        "type": "double",
+        "value": "1/MTTR_reset"
+      },
+      {
+        "id": "5fd3786a-7549-4be8-9f46-c8c1cdcf32b0",
+        "name": "lambda_off",
+        "type": "double",
+        "value": "1/MTTF_shift"
+      },
+      {
+        "id": "5eb354f0-2736-4b9e-84be-68b6982d5523",
+        "name": "mu_on",
+        "type": "double",
+        "value": "1/MTTR_shift"
+      }
+    ],
+    "formulas": [],
+    "labels": [
+      {
+        "id": "0e653072-bd8b-479b-b67d-507a97afce73",
+        "name": "up",
+        "expression": "obc=0"
+      },
+      {
+        "id": "333d927e-1cf8-4df1-b484-b10498c2540e",
+        "name": "seu",
+        "expression": "obc=1"
+      },
+      {
+        "id": "c008caa5-2025-428f-951d-8b7128ee7381",
+        "name": "sefi",
+        "expression": "obc=2"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "9fcce759-d31b-4341-b56d-4a97ed3459ab",
+        "name": "downtime",
+        "items": [
+          {
+            "id": "08380756-8cd1-4476-b8be-b6b76ac27541",
+            "guard": "obc>0",
+            "reward": "1"
+          }
+        ]
+      },
+      {
+        "id": "27a0e188-c135-4328-8254-7c8688dbc8f6",
+        "name": "resets",
+        "items": [
+          {
+            "id": "4ebcb8e9-22a5-448d-be95-fc26b35e0e10",
+            "action": "reset",
+            "guard": "true",
+            "reward": "1"
+          }
+        ]
+      }
+    ],
+    "properties": [
+      {
+        "id": "4eb01bc6-7a8c-4658-bc8c-42a6be372946",
+        "name": "Availability",
+        "formula": "S=? [ \"up\" ]",
+        "description": "long-run probability that the OBC is nominal"
+      },
+      {
+        "id": "6583b575-3769-4f1e-9a28-fec1da381ccc",
+        "name": "SEFI within T",
+        "formula": "P=? [ F<=T \"sefi\" ]",
+        "description": "probability of at least one SEFI within T"
+      },
+      {
+        "id": "fec86124-cf73-40c2-906d-6985bf351183",
+        "name": "Expected downtime",
+        "formula": "R{\"downtime\"}=? [ C<=T ]",
+        "description": "expected time (h) without service up to T"
+      },
+      {
+        "id": "e749f60e-f73f-4af1-92f0-944ece3a6067",
+        "name": "Expected resets",
+        "formula": "R{\"resets\"}=? [ C<=T ]",
+        "description": "expected number of operator resets up to T"
+      },
+      {
+        "id": "08bc5c0d-f561-49f9-a713-78f3c66a760a",
+        "name": "Long-run downtime rate",
+        "formula": "R{\"downtime\"}=? [ S ]",
+        "description": "fraction of time without service"
+      }
+    ]
+  }
+}

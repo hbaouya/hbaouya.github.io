@@ -10,6 +10,8 @@ import Teaching from './pages/Teaching';
 import Projects from './pages/Projects';
 import Activities from './pages/Activities';
 import Conversation from './pages/Conversation';
+import Tools from './pages/Tools';
+import Debates from './pages/Debates';
 import { ProfileDataProvider } from './profileDataContext';
 
 const PageWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -33,6 +35,8 @@ const AnimatedRoutes: React.FC = () => {
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<PageWrapper><About /></PageWrapper>} />
         <Route path="/publications" element={<PageWrapper><Publications /></PageWrapper>} />
+        <Route path="/tools" element={<PageWrapper><Tools /></PageWrapper>} />
+        <Route path="/debates" element={<PageWrapper><Debates /></PageWrapper>} />
         <Route path="/talks" element={<PageWrapper><Talks /></PageWrapper>} />
         <Route path="/teaching" element={<PageWrapper><Teaching /></PageWrapper>} />
         <Route path="/projects" element={<PageWrapper><Projects /></PageWrapper>} />

@@ -1,0 +1,510 @@
+{
+  "id": "galileo-sar-jamming",
+  "title": "Galileo SAR link under jamming (CTMC)",
+  "chapter": "Use case 4 — Galileo SAR link under jamming",
+  "chapterOrder": 4,
+  "formalism": "ctmc",
+  "tool": "PRISM 4.x (or PRISM-games)",
+  "summary": "Four CTMC modules (Satellite, Signal, Attack, Defence) and one service formula. The jammer (SPARTA EX-0016) is countered by antenna nulling (CM0083) at rate λnull = α·λjam.",
+  "description": [
+    "Each module alternates between two states with exponential rates: Satellite and Signal fail and recover; the Attack module switches between NO_ATTACK and JAMMED with λjam = 1/MTTA and μjam = 1/2; the Defence module activates nulling at λnull = α·λjam and stops at μnull = 1/2.",
+    "The service is up when satellite and signal are healthy and either no attack is active, or nulling is active during the attack: formula system_up.",
+    "α scales the defence rate relative to the attack rate (α = 1: same rate; α > 1: faster defence). REACTIVE = false keeps the four modules independent; REACTIVE = true lets nulling start only while the link is jammed.",
+    "Nobody decides in this model (fixed attack and defence rates), which is why a CTMC is enough.",
+    "Rates span ten orders of magnitude (10⁻⁸ … 1): iterative steady-state solvers do not converge, so the properties use transient (U<=T, F<=T) and cumulative (C<=T) analysis."
+  ],
+  "objectives": [
+    "Build a CTMC from rates (λ = 1/MTBF, μ = 1/MTTR) and a service formula.",
+    "Write CSL properties: time-bounded until, steady state, cumulative rewards.",
+    "Study the effect of α and of the attack frequency (MTTA) on resilience."
+  ],
+  "exercises": [
+    "Run P=? [ \"up\" U<=T !\"up\" ] for α = 1, 2, 5, 10: are the curves parallel when α = 1?",
+    "Increase MTTA (rarer attacks): how fast does the effect of jamming fade?",
+    "Compare the expected defence reward with the 5.85 % defended/total signals of the GNU Radio simulation.",
+    "Set REACTIVE = true: what changes, and why?",
+    "Check the long-run signal availability μsig / (λsig + μsig) with these rates against an availability of 99.22 %. What do you conclude?"
+  ],
+  "parameters": [
+    {
+      "name": "lambda_sat",
+      "label": "Satellite failure rate λ",
+      "value": "2.03e-8",
+      "source": "Galileo SAR parameters"
+    },
+    {
+      "name": "mu_sat",
+      "label": "Satellite recovery rate μ",
+      "value": "4.03e-6",
+      "source": "Galileo SAR parameters"
+    },
+    {
+      "name": "lambda_sig",
+      "label": "Signal degradation rate λsig",
+      "value": "1e-3",
+      "source": "Galileo SAR parameters"
+    },
+    {
+      "name": "mu_sig",
+      "label": "Signal recovery rate μsig",
+      "value": "8.7e-6",
+      "source": "Galileo SAR parameters"
+    },
+    {
+      "name": "MTTA",
+      "label": "Mean time to attack (MTTA)",
+      "value": "10",
+      "description": "λjam = 1/MTTA",
+      "source": "Teaching value"
+    },
+    {
+      "name": "mu_jam",
+      "label": "Jamming end rate μjam",
+      "value": "0.5",
+      "source": "Galileo SAR parameters"
+    },
+    {
+      "name": "alpha",
+      "label": "Defence/attack rate ratio α",
+      "value": "10",
+      "source": "Galileo SAR parameters"
+    },
+    {
+      "name": "mu_null",
+      "label": "Nulling end rate μnull",
+      "value": "0.5",
+      "source": "Galileo SAR parameters"
+    },
+    {
+      "name": "REACTIVE",
+      "label": "Reactive defence",
+      "value": "false",
+      "description": "true: nulling only starts while jammed"
+    },
+    {
+      "name": "T",
+      "label": "Time bound T",
+      "value": "100",
+      "description": "Same time unit as the rates"
+    }
+  ],
+  "model": {
+    "modelType": "ctmc",
+    "components": [
+      {
+        "id": "af154362-c3e9-4224-98a0-1855c07c0f18",
+        "type": "SATELLITE",
+        "name": "Satellite",
+        "x": 120,
+        "y": 60,
+        "width": 170,
+        "height": 110,
+        "ports": [],
+        "properties": {},
+        "stateMachine": {
+          "variables": [],
+          "states": [
+            {
+              "id": "a92c5a3f-9c1b-43f3-89c5-800c9da9e2df",
+              "name": "OPERATIONAL",
+              "variableName": "SAT",
+              "value": 0,
+              "x": 150,
+              "y": 200
+            },
+            {
+              "id": "9b59baaf-4c34-40a8-8c54-876ec4a26464",
+              "name": "DEGRADED",
+              "variableName": "SAT",
+              "value": 1,
+              "x": 450,
+              "y": 200
+            }
+          ],
+          "transitions": [
+            {
+              "id": "b84fc809-51a2-42a2-b405-ae1ef11f9899",
+              "sourceStateId": "a92c5a3f-9c1b-43f3-89c5-800c9da9e2df",
+              "targetStateId": "9b59baaf-4c34-40a8-8c54-876ec4a26464",
+              "updates": [
+                {
+                  "probability": "lambda_sat",
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "92e8fda0-295f-4f82-9223-ca18db7c7ca9",
+              "sourceStateId": "9b59baaf-4c34-40a8-8c54-876ec4a26464",
+              "targetStateId": "a92c5a3f-9c1b-43f3-89c5-800c9da9e2df",
+              "updates": [
+                {
+                  "probability": "mu_sat",
+                  "assignments": {}
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "8d079dde-84dd-4cc9-b8fc-5fc0fb45eec9",
+        "type": "BASIC",
+        "name": "Signal",
+        "x": 380,
+        "y": 60,
+        "width": 170,
+        "height": 110,
+        "ports": [],
+        "properties": {},
+        "stateMachine": {
+          "variables": [],
+          "states": [
+            {
+              "id": "847695ea-9ada-45d3-abc0-b7f0ae7cc319",
+              "name": "OPERATIONAL",
+              "variableName": "SIG",
+              "value": 0,
+              "x": 150,
+              "y": 200
+            },
+            {
+              "id": "12baf6c5-3d10-4ef5-902b-8270148d0a63",
+              "name": "DEGRADED",
+              "variableName": "SIG",
+              "value": 1,
+              "x": 450,
+              "y": 200
+            }
+          ],
+          "transitions": [
+            {
+              "id": "5be95359-7453-4ba0-a5d2-aa0b62453b03",
+              "sourceStateId": "847695ea-9ada-45d3-abc0-b7f0ae7cc319",
+              "targetStateId": "12baf6c5-3d10-4ef5-902b-8270148d0a63",
+              "updates": [
+                {
+                  "probability": "lambda_sig",
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "02d43515-0afd-4ee1-8787-73f19c7a6eb0",
+              "sourceStateId": "12baf6c5-3d10-4ef5-902b-8270148d0a63",
+              "targetStateId": "847695ea-9ada-45d3-abc0-b7f0ae7cc319",
+              "updates": [
+                {
+                  "probability": "mu_sig",
+                  "assignments": {}
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "9abef730-eacb-4f2b-9379-492c4fd82ab0",
+        "type": "ATTACKER",
+        "name": "Attack",
+        "x": 120,
+        "y": 260,
+        "width": 170,
+        "height": 110,
+        "ports": [],
+        "properties": {},
+        "stateMachine": {
+          "variables": [],
+          "states": [
+            {
+              "id": "7fc29152-579e-4d94-a53a-5dc23b96549e",
+              "name": "NO_ATTACK",
+              "variableName": "ATT",
+              "value": 0,
+              "x": 150,
+              "y": 200
+            },
+            {
+              "id": "61a9022d-4b7c-4bdd-847e-44d37b3e32ec",
+              "name": "JAMMED",
+              "variableName": "ATT",
+              "value": 1,
+              "x": 450,
+              "y": 200
+            }
+          ],
+          "transitions": [
+            {
+              "id": "73203fdf-9a85-453e-9e44-9f37f0a96845",
+              "sourceStateId": "7fc29152-579e-4d94-a53a-5dc23b96549e",
+              "targetStateId": "61a9022d-4b7c-4bdd-847e-44d37b3e32ec",
+              "updates": [
+                {
+                  "probability": "lambda_jam",
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "7202f2c8-7d37-4463-8f43-9626c68de59f",
+              "sourceStateId": "61a9022d-4b7c-4bdd-847e-44d37b3e32ec",
+              "targetStateId": "7fc29152-579e-4d94-a53a-5dc23b96549e",
+              "updates": [
+                {
+                  "probability": "mu_jam",
+                  "assignments": {}
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "7fbaa510-365f-4350-a426-f3fb3676fdd2",
+        "type": "GATEWAY",
+        "name": "Defence",
+        "x": 380,
+        "y": 260,
+        "width": 170,
+        "height": 110,
+        "ports": [],
+        "properties": {},
+        "stateMachine": {
+          "variables": [],
+          "states": [
+            {
+              "id": "72d08faa-8b52-4cbc-a95f-8b4f1cb9aaf1",
+              "name": "IDLE",
+              "variableName": "DEF",
+              "value": 0,
+              "x": 150,
+              "y": 200
+            },
+            {
+              "id": "c8e32636-65c1-4721-8103-1e7f2feacf07",
+              "name": "NULLING",
+              "variableName": "DEF",
+              "value": 1,
+              "x": 450,
+              "y": 200
+            }
+          ],
+          "transitions": [
+            {
+              "id": "120f4779-474b-4f98-b112-82498f97a474",
+              "sourceStateId": "72d08faa-8b52-4cbc-a95f-8b4f1cb9aaf1",
+              "targetStateId": "c8e32636-65c1-4721-8103-1e7f2feacf07",
+              "guard": "!REACTIVE | ATT=JAMMED",
+              "updates": [
+                {
+                  "probability": "lambda_null",
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "0cffc645-540a-424b-b117-2eb4c2d10143",
+              "sourceStateId": "c8e32636-65c1-4721-8103-1e7f2feacf07",
+              "targetStateId": "72d08faa-8b52-4cbc-a95f-8b4f1cb9aaf1",
+              "updates": [
+                {
+                  "probability": "mu_null",
+                  "assignments": {}
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "connectors": [],
+    "constants": [
+      {
+        "id": "2bea7b0b-3162-4832-88e4-c78bb0303c2a",
+        "name": "OPERATIONAL",
+        "type": "int",
+        "value": "0"
+      },
+      {
+        "id": "07d5237e-f2c8-4d1b-ba4c-6d33a56b40c8",
+        "name": "DEGRADED",
+        "type": "int",
+        "value": "1"
+      },
+      {
+        "id": "afcee737-ee85-4ebe-acd5-816029ba8b6f",
+        "name": "NO_ATTACK",
+        "type": "int",
+        "value": "0"
+      },
+      {
+        "id": "3768cae0-2208-4f42-ba7a-cbe9eb013ba0",
+        "name": "JAMMED",
+        "type": "int",
+        "value": "1"
+      },
+      {
+        "id": "1c3172be-36ba-4f35-99c1-27b94ae3f9f4",
+        "name": "IDLE",
+        "type": "int",
+        "value": "0"
+      },
+      {
+        "id": "4611dd42-c4ea-432c-90ef-bcb8e666e346",
+        "name": "NULLING",
+        "type": "int",
+        "value": "1"
+      },
+      {
+        "id": "6097d3de-dfcd-4851-9130-64ec3b317b86",
+        "name": "lambda_sat",
+        "type": "double",
+        "value": "2.03e-8"
+      },
+      {
+        "id": "f9aafd87-34dd-457d-aa19-ea351c288baf",
+        "name": "mu_sat",
+        "type": "double",
+        "value": "4.03e-6"
+      },
+      {
+        "id": "9a393741-6b76-44d4-a2de-484efa4ebad7",
+        "name": "lambda_sig",
+        "type": "double",
+        "value": "1e-3"
+      },
+      {
+        "id": "108d2178-513a-4986-b881-cbe67103581b",
+        "name": "mu_sig",
+        "type": "double",
+        "value": "8.7e-6"
+      },
+      {
+        "id": "636b06ca-a9bf-4c1b-b8a8-8ac019ce6ca7",
+        "name": "MTTA",
+        "type": "double",
+        "value": "10"
+      },
+      {
+        "id": "e77f45ae-20fe-4f31-93c2-5130deb5e24c",
+        "name": "lambda_jam",
+        "type": "double",
+        "value": "1/MTTA"
+      },
+      {
+        "id": "c22fa86a-a7e6-413e-91fd-71bf71d2baf9",
+        "name": "mu_jam",
+        "type": "double",
+        "value": "0.5"
+      },
+      {
+        "id": "062ce0b1-6b7c-4c4d-8344-ac0d4df580fe",
+        "name": "alpha",
+        "type": "double",
+        "value": "10"
+      },
+      {
+        "id": "93b0a5f2-aa51-4f4c-9f53-30286f2d790a",
+        "name": "lambda_null",
+        "type": "double",
+        "value": "alpha*lambda_jam"
+      },
+      {
+        "id": "3a6eb5a3-a211-49c9-9f6f-edc216ab3777",
+        "name": "mu_null",
+        "type": "double",
+        "value": "0.5"
+      },
+      {
+        "id": "99cc28f3-4d7b-436d-b1e6-b9242f24284a",
+        "name": "REACTIVE",
+        "type": "bool",
+        "value": "false"
+      },
+      {
+        "id": "f790151c-6d7c-41e3-968b-a74cd4798cbe",
+        "name": "T",
+        "type": "double",
+        "value": "100"
+      }
+    ],
+    "formulas": [
+      {
+        "id": "85dbf356-87a3-4e81-994b-a3eed6d14ba7",
+        "name": "system_up",
+        "expression": "(SAT=OPERATIONAL) & (SIG=OPERATIONAL) & ((ATT=NO_ATTACK) | (ATT=JAMMED & DEF=NULLING))"
+      }
+    ],
+    "labels": [
+      {
+        "id": "84cc52cf-c896-4f23-a954-74cf54cc972f",
+        "name": "up",
+        "expression": "system_up"
+      },
+      {
+        "id": "62f03ada-b720-471c-8991-300927f2790b",
+        "name": "jammed",
+        "expression": "ATT=JAMMED"
+      },
+      {
+        "id": "4311b312-3802-4b1b-b1f2-20a97d205666",
+        "name": "defended",
+        "expression": "ATT=JAMMED & DEF=NULLING"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "a65f11df-67d9-4d1e-8ea3-76a2067d1f37",
+        "name": "defense",
+        "items": [
+          {
+            "id": "58a02ac3-1ea7-4cc3-a796-47966d67340e",
+            "guard": "ATT=JAMMED & DEF=NULLING",
+            "reward": "1"
+          }
+        ]
+      },
+      {
+        "id": "003eb477-2d2f-4437-9779-5eb7d46d034e",
+        "name": "downtime",
+        "items": [
+          {
+            "id": "18506bf8-ff2f-4a9d-b976-9bb1149569bd",
+            "guard": "!system_up",
+            "reward": "1"
+          }
+        ]
+      }
+    ],
+    "properties": [
+      {
+        "id": "2c216b22-fb59-41eb-b84e-ccc150d714aa",
+        "name": "Degraded within T",
+        "formula": "P=? [ \"up\" U<=T !\"up\" ]",
+        "description": "probability that the service goes down within T"
+      },
+      {
+        "id": "5f2a7abf-d185-4716-b2e4-422a7d044fc3",
+        "name": "Jammed within T",
+        "formula": "P=? [ F<=T \"jammed\" ]"
+      },
+      {
+        "id": "35cbda07-9955-4fdb-8163-98d0aed816c6",
+        "name": "Availability over [0,T]",
+        "formula": "1 - R{\"downtime\"}=? [ C<=T ] / T",
+        "description": "mean fraction of [0,T] with the service up"
+      },
+      {
+        "id": "089abdef-5058-4853-965b-a9b7d8361eb1",
+        "name": "Expected defence reward",
+        "formula": "R{\"defense\"}=? [ C<=T ] / T",
+        "description": "fraction of [0,T] spent jammed AND defended"
+      },
+      {
+        "id": "12e6b2b5-4ef5-4c07-a042-4f9e0563a3be",
+        "name": "Expected downtime",
+        "formula": "R{\"downtime\"}=? [ C<=T ]"
+      }
+    ]
+  }
+}

@@ -7,6 +7,7 @@ export interface Publication {
   date: string;
   type: 'Journal' | 'Conference' | 'Workshop' | 'Thesis';
   badges?: string[];
+  link?: string;
 }
 
 export interface Talk {
@@ -66,10 +67,10 @@ export interface ProfileEmail {
 }
 
 export interface ProfileLinks {
-  scholar?: string;
+  researchgate?: string;
   linkedin?: string;
   github?: string;
-  researchgate?: string;
+  irit?: string;
 }
 
 export interface ProfileInfo {
@@ -78,6 +79,13 @@ export interface ProfileInfo {
   image: string;
   emails: ProfileEmail[];
   location: string;
+  /** Short affiliation line shown under the page titles */
+  affiliation?: string;
+  /** University home page (the university line in the sidebar links to it) */
+  universityUrl?: string;
+  /** Research lab / team shown in the sidebar */
+  labName?: string;
+  labUrl?: string;
   socials: ProfileLinks;
   managementRole?: {
     title: string;
@@ -136,6 +144,42 @@ export interface InterviewSchema {
   at_a_glance: InterviewAtGlance[];
 }
 
+export interface SupervisionItem {
+  name: string;
+  level: string; // PhD, Master, Engineer, Intern...
+  topic: string;
+  period: string;
+  coSupervisors?: string;
+  status?: string; // Ongoing, Defended, Completed...
+}
+
+export interface ToolItem {
+  name: string;
+  description: string;
+  link?: string;
+  /** Related publication */
+  paper?: string;
+  paperLink?: string;
+  tags?: string[];
+  year?: string;
+}
+
+export interface DebateItem {
+  date: string;
+  title: string;
+  type?: string; // Opinion, Debate, Interview, Meeting, Idea...
+  /** Short summary shown under the headline */
+  description?: string;
+  /** The opinion text; blank lines separate paragraphs */
+  opinion?: string;
+  /** Optional sentence highlighted as a pull quote */
+  quote?: string;
+  author?: string;
+  photos?: string[];
+  photoCaption?: string;
+  link?: string;
+}
+
 export interface ProfileDataSchema {
   profile: ProfileInfo;
   biography: BiographyInfo;
@@ -143,6 +187,9 @@ export interface ProfileDataSchema {
   publications: Publication[];
   talks: Talk[];
   teaching: TeachingExperience[];
+  supervision?: SupervisionItem[];
+  tools?: ToolItem[];
+  debates?: DebateItem[];
   projects: Project[];
   activities: Activity;
   interviews: InterviewSchema[];

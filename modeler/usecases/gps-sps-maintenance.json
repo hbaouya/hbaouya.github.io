@@ -1,0 +1,1138 @@
+{
+  "id": "gps-sps-maintenance",
+  "title": "GPS SPS collaborative maintenance (reduced CSG)",
+  "chapter": "Use case 3 — GPS SPS maintenance with humans in the loop",
+  "chapterOrder": 3,
+  "formalism": "csg",
+  "tool": "PRISM-games 3.x",
+  "summary": "Reduced teaching version of the GPS game: Environment vs. on-orbit staff (Po) vs. on-ground staff (Pg), arbitrated by a non-player Monitor. Probabilities are generated from the GPS SPS parameters.",
+  "description": [
+    "Three players act concurrently each round: the Environment (env) tries a hazard — unscheduled interruption, short-term or long-term hard failure, soft failure; the on-orbit staff (o) and the on-ground staff (g) decide whether to take a failure and how to repair it.",
+    "Short-term hard failure: only Po can repair it, by switching to a redundant subsystem (success Pbeta). Long-term hard failure: if both teams take the task, the Monitor allocates it with OnGroundPriority. Po switches to a redundant subsystem / sends software commands (success Pbeta, unless the satellite is at end of life, p_eol), then tries to move & replace a redundant satellite (Pbeta). If that fails, the task goes to Pg: check spare (pr_build), build + manufacture, launch (Pn).",
+    "Per-round failure probabilities are derived from the MTBFs with p_fail = 1 − e^(−t/MTBF), t being the duration of a round. Change t_round or an MTBF and the whole model is regenerated.",
+    "This is a reduced model written for teaching (a few hundred states): it keeps the structure of the full model but not its full detail (24 slots, O&M degradation, costs), so the numbers differ from the full model."
+  ],
+  "objectives": [
+    "Model humans as strategic players, not as failure probabilities.",
+    "Isolate the contribution of each team by comparing the coalitions <<env,o>>, <<env,g>>, <<env,o,g>>.",
+    "Sweep a human priority (OnGroundPriority) and observe the trade-off."
+  ],
+  "exercises": [
+    "Compare PRO5, PRO6 and PRO7: which team reaches the reliability target first?",
+    "Sweep OnGroundPriority from 0 to 1 (PRISM Experiments) and compare <<env,o>> R{\"replace\"} with <<env,g>> R{\"manufacture\"}.",
+    "Lower Pbeta to 0.5: how does the load move to the on-ground staff?",
+    "Bonus: duplicate OnOrbitStaff into a second on-orbit player and watch the state space grow."
+  ],
+  "parameters": [
+    {
+      "name": "k",
+      "label": "Number of rounds",
+      "value": "30",
+      "description": "Horizon of the properties (k = 1 … 30)"
+    },
+    {
+      "name": "t_round",
+      "label": "Duration of a round",
+      "value": "0.5",
+      "unit": "years",
+      "description": "30 rounds × 0.5 y = 15-year design life",
+      "source": "Teaching choice"
+    },
+    {
+      "name": "MTBF_ST",
+      "label": "Short-term hard failure MTBF",
+      "value": "0.5",
+      "unit": "years",
+      "description": "Handled by the on-orbit staff only (switch to a redundant subsystem)",
+      "source": "GPS SPS Performance Standard"
+    },
+    {
+      "name": "MTBF_LT",
+      "label": "Long-term hard failure MTBF",
+      "value": "15",
+      "unit": "years",
+      "source": "GPS SPS Performance Standard"
+    },
+    {
+      "name": "MTBF_SOFT",
+      "label": "Soft failure MTBF",
+      "value": "7.5",
+      "unit": "years",
+      "source": "GPS SPS Performance Standard"
+    },
+    {
+      "name": "pr_uns",
+      "label": "P(unscheduled interruption) per round",
+      "value": "0.1",
+      "description": "Radiation-induced, self-correcting interruption",
+      "source": "Teaching value"
+    },
+    {
+      "name": "p_umsi",
+      "label": "P(soft failure not alerted in time)",
+      "value": "1e-5",
+      "description": "Unalerted misleading signal information = loss of integrity",
+      "source": "GPS SPS Performance Standard"
+    },
+    {
+      "name": "p_eol",
+      "label": "End-of-life probability",
+      "value": "0.6",
+      "source": "GPS SPS Performance Standard"
+    },
+    {
+      "name": "Pbeta",
+      "label": "On-orbit repair success (pβ)",
+      "value": "0.8",
+      "source": "GPS SPS Performance Standard"
+    },
+    {
+      "name": "pr_build",
+      "label": "P(spare available on ground)",
+      "value": "0.9",
+      "source": "Teaching value"
+    },
+    {
+      "name": "Pn",
+      "label": "Launch success (pn)",
+      "value": "0.9",
+      "source": "GPS SPS Performance Standard"
+    },
+    {
+      "name": "OnGroundPriority",
+      "label": "On-ground priority",
+      "value": "0.5",
+      "description": "Probability that the ground team gets the task when both teams take it (swept from 0 to 1)",
+      "source": "GPS SPS Performance Standard"
+    }
+  ],
+  "model": {
+    "modelType": "csg",
+    "components": [
+      {
+        "id": "1c37db28-806a-4acc-9e25-fe40d96f7ef4",
+        "type": "BASIC",
+        "name": "Environment",
+        "x": 120,
+        "y": 60,
+        "width": 170,
+        "height": 110,
+        "ports": [
+          {
+            "id": "23a24c91-cb13-4a5c-92c2-d29407670b7f",
+            "name": "mon",
+            "type": "OUTPUT",
+            "side": "BOTTOM",
+            "offset": 85,
+            "commMode": "SYNCHRONOUS"
+          }
+        ],
+        "properties": {
+          "playerName": "env"
+        },
+        "stateMachine": {
+          "variables": [],
+          "states": [
+            {
+              "id": "261eb109-16f9-4a2b-927b-31a46e115c6d",
+              "name": "ENV",
+              "variableName": "env_ready",
+              "value": 0,
+              "x": 280,
+              "y": 220
+            }
+          ],
+          "transitions": [
+            {
+              "id": "8e95697e-0845-4799-9180-cb6a211228fe",
+              "sourceStateId": "261eb109-16f9-4a2b-927b-31a46e115c6d",
+              "targetStateId": "261eb109-16f9-4a2b-927b-31a46e115c6d",
+              "action": "e_none",
+              "guard": "sat=0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "dc5a841a-8077-4a82-b9fd-885289381652",
+              "sourceStateId": "261eb109-16f9-4a2b-927b-31a46e115c6d",
+              "targetStateId": "261eb109-16f9-4a2b-927b-31a46e115c6d",
+              "action": "e_uns",
+              "guard": "sat=0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "7ac1bddc-2bfd-4fc1-a2c0-1257686d18b1",
+              "sourceStateId": "261eb109-16f9-4a2b-927b-31a46e115c6d",
+              "targetStateId": "261eb109-16f9-4a2b-927b-31a46e115c6d",
+              "action": "e_st",
+              "guard": "sat=0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "a1ec76c6-676a-47da-bddd-28878b81b3c1",
+              "sourceStateId": "261eb109-16f9-4a2b-927b-31a46e115c6d",
+              "targetStateId": "261eb109-16f9-4a2b-927b-31a46e115c6d",
+              "action": "e_lt",
+              "guard": "sat=0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "bc8273ca-9f20-4780-9b32-23e2166c1ddf",
+              "sourceStateId": "261eb109-16f9-4a2b-927b-31a46e115c6d",
+              "targetStateId": "261eb109-16f9-4a2b-927b-31a46e115c6d",
+              "action": "e_soft",
+              "guard": "sat=0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "d99b9f0d-85df-4f76-aa79-839d78bfd13a",
+              "sourceStateId": "261eb109-16f9-4a2b-927b-31a46e115c6d",
+              "targetStateId": "261eb109-16f9-4a2b-927b-31a46e115c6d",
+              "action": "e_wait",
+              "guard": "sat>0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "d8f72f36-08c3-4de2-a485-d3027430b4e2",
+        "type": "SATELLITE",
+        "name": "OnOrbitStaff",
+        "x": 410,
+        "y": 60,
+        "width": 170,
+        "height": 110,
+        "ports": [
+          {
+            "id": "2d070145-a7f4-4a0b-aa7e-af88152aa144",
+            "name": "mon",
+            "type": "OUTPUT",
+            "side": "BOTTOM",
+            "offset": 85,
+            "commMode": "SYNCHRONOUS"
+          }
+        ],
+        "properties": {
+          "playerName": "o"
+        },
+        "stateMachine": {
+          "variables": [],
+          "states": [
+            {
+              "id": "81e96b6c-7389-448e-a291-6ecc6865f50d",
+              "name": "PO",
+              "variableName": "o_ready",
+              "value": 0,
+              "x": 280,
+              "y": 220
+            }
+          ],
+          "transitions": [
+            {
+              "id": "352a3256-e98c-4ea2-b2d9-4b2c7fc869c0",
+              "sourceStateId": "81e96b6c-7389-448e-a291-6ecc6865f50d",
+              "targetStateId": "81e96b6c-7389-448e-a291-6ecc6865f50d",
+              "action": "o_stby",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "1b05942c-2187-49d3-8478-9523f7fed96f",
+              "sourceStateId": "81e96b6c-7389-448e-a291-6ecc6865f50d",
+              "targetStateId": "81e96b6c-7389-448e-a291-6ecc6865f50d",
+              "action": "o_take",
+              "guard": "sat=2",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "f4e5035e-bf83-4c00-9fa8-1f7972e12c41",
+              "sourceStateId": "81e96b6c-7389-448e-a291-6ecc6865f50d",
+              "targetStateId": "81e96b6c-7389-448e-a291-6ecc6865f50d",
+              "action": "o_switch",
+              "guard": "(sat=4 & ostage=0) | sat=7",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "91478f7f-8af9-49b8-afe4-6cf6a00e7b7c",
+              "sourceStateId": "81e96b6c-7389-448e-a291-6ecc6865f50d",
+              "targetStateId": "81e96b6c-7389-448e-a291-6ecc6865f50d",
+              "action": "o_replace",
+              "guard": "sat=4 & ostage=1",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "9b80351c-d918-4f9b-b3b8-93451bc6291c",
+        "type": "STATION",
+        "name": "OnGroundStaff",
+        "x": 700,
+        "y": 60,
+        "width": 170,
+        "height": 110,
+        "ports": [
+          {
+            "id": "d037ed2e-83b4-4e30-a68b-baa80443927a",
+            "name": "mon",
+            "type": "OUTPUT",
+            "side": "BOTTOM",
+            "offset": 85,
+            "commMode": "SYNCHRONOUS"
+          }
+        ],
+        "properties": {
+          "playerName": "g"
+        },
+        "stateMachine": {
+          "variables": [],
+          "states": [
+            {
+              "id": "eb2ddf35-328c-4827-a614-633cce177eed",
+              "name": "PG",
+              "variableName": "g_ready",
+              "value": 0,
+              "x": 280,
+              "y": 220
+            }
+          ],
+          "transitions": [
+            {
+              "id": "58f64d1d-b27b-45af-87f7-9b9f29fa778a",
+              "sourceStateId": "eb2ddf35-328c-4827-a614-633cce177eed",
+              "targetStateId": "eb2ddf35-328c-4827-a614-633cce177eed",
+              "action": "g_stby",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "2d6be72f-ee57-4f9d-8e91-d0d2e11e1db2",
+              "sourceStateId": "eb2ddf35-328c-4827-a614-633cce177eed",
+              "targetStateId": "eb2ddf35-328c-4827-a614-633cce177eed",
+              "action": "g_take",
+              "guard": "sat=2",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "9bfe319b-5e94-42e1-9b1f-1b5f212e5370",
+              "sourceStateId": "eb2ddf35-328c-4827-a614-633cce177eed",
+              "targetStateId": "eb2ddf35-328c-4827-a614-633cce177eed",
+              "action": "g_check",
+              "guard": "sat=5 & gstage=0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "b5e524ba-9822-4ca4-93d5-8c2dde7f1854",
+              "sourceStateId": "eb2ddf35-328c-4827-a614-633cce177eed",
+              "targetStateId": "eb2ddf35-328c-4827-a614-633cce177eed",
+              "action": "g_build",
+              "guard": "sat=5 & gstage=1",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "6016a687-eba8-466d-b5f2-0d0bc35f847a",
+              "sourceStateId": "eb2ddf35-328c-4827-a614-633cce177eed",
+              "targetStateId": "eb2ddf35-328c-4827-a614-633cce177eed",
+              "action": "g_launch",
+              "guard": "sat=5 & gstage=2",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {}
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "5d99d4a5-dfbb-4db5-b073-9ceb4ff85f55",
+        "type": "MONITOR",
+        "name": "Maintenance",
+        "x": 410,
+        "y": 280,
+        "width": 190,
+        "height": 110,
+        "ports": [
+          {
+            "id": "e37bd11c-b30e-424c-8b90-233fe448004a",
+            "name": "env",
+            "type": "INPUT",
+            "side": "TOP",
+            "offset": 30,
+            "commMode": "SYNCHRONOUS"
+          },
+          {
+            "id": "b591c499-1dc3-4903-a399-36613c6e19cf",
+            "name": "orbit",
+            "type": "INPUT",
+            "side": "TOP",
+            "offset": 95,
+            "commMode": "SYNCHRONOUS"
+          },
+          {
+            "id": "0715fab9-c5f7-4564-9fb6-9313f75d5812",
+            "name": "ground",
+            "type": "INPUT",
+            "side": "TOP",
+            "offset": 160,
+            "commMode": "SYNCHRONOUS"
+          }
+        ],
+        "properties": {
+          "isPlayer": false
+        },
+        "monitorDefinition": {
+          "variables": [
+            {
+              "id": "f790e8fd-5201-475a-990e-a5735fcf91a1",
+              "name": "sat",
+              "min": 0,
+              "max": 7,
+              "init": 0
+            },
+            {
+              "id": "3de8328e-55cb-43bb-978f-d3883319e95f",
+              "name": "ostage",
+              "min": 0,
+              "max": 1,
+              "init": 0
+            },
+            {
+              "id": "8ca57cf1-63b4-4a76-9ed1-c4549e9fd3ae",
+              "name": "gstage",
+              "min": 0,
+              "max": 2,
+              "init": 0
+            },
+            {
+              "id": "1a2ac515-a35b-4d95-89cb-b0a5bffe6292",
+              "name": "win",
+              "min": 0,
+              "max": 2,
+              "init": 0
+            },
+            {
+              "id": "35308330-675d-43c1-b63d-fb4773bd3b4f",
+              "name": "last",
+              "min": 0,
+              "max": 2,
+              "init": 0
+            }
+          ],
+          "transitions": [
+            {
+              "id": "457a12c2-90b7-4878-b448-18faa3451f9b",
+              "actions": [
+                "e_none",
+                "o_stby",
+                "g_stby"
+              ],
+              "guard": "sat=0",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {
+                    "last": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "d1c8e397-c14f-488e-852a-c29749632470",
+              "actions": [
+                "e_uns",
+                "o_stby",
+                "g_stby"
+              ],
+              "guard": "sat=0",
+              "updates": [
+                {
+                  "probability": "pr_uns",
+                  "assignments": {
+                    "sat": "1",
+                    "last": "0"
+                  }
+                },
+                {
+                  "probability": "1-pr_uns",
+                  "assignments": {
+                    "last": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "d477f7b1-5e8c-4274-8264-ed1542270b48",
+              "actions": [
+                "e_st",
+                "o_stby",
+                "g_stby"
+              ],
+              "guard": "sat=0",
+              "updates": [
+                {
+                  "probability": "pr_st",
+                  "assignments": {
+                    "sat": "7",
+                    "last": "0"
+                  }
+                },
+                {
+                  "probability": "1-pr_st",
+                  "assignments": {
+                    "last": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "42de5dd3-6ed4-4c3f-b9c7-2c25eab525c8",
+              "actions": [
+                "e_lt",
+                "o_stby",
+                "g_stby"
+              ],
+              "guard": "sat=0",
+              "updates": [
+                {
+                  "probability": "pr_lt",
+                  "assignments": {
+                    "sat": "2",
+                    "last": "0"
+                  }
+                },
+                {
+                  "probability": "1-pr_lt",
+                  "assignments": {
+                    "last": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "2e8b7e87-ca06-4db4-a0e9-6108f07e25a7",
+              "actions": [
+                "e_soft",
+                "o_stby",
+                "g_stby"
+              ],
+              "guard": "sat=0",
+              "updates": [
+                {
+                  "probability": "pr_soft",
+                  "assignments": {
+                    "sat": "3",
+                    "last": "0"
+                  }
+                },
+                {
+                  "probability": "1-pr_soft",
+                  "assignments": {
+                    "last": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "e4b5544c-5bbf-49f5-b0ac-d0574e328646",
+              "actions": [
+                "e_wait",
+                "o_stby",
+                "g_stby"
+              ],
+              "guard": "sat=1",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {
+                    "sat": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "bc8ec2ef-7728-4082-bb54-a233e0334bad",
+              "actions": [
+                "e_wait",
+                "o_stby",
+                "g_stby"
+              ],
+              "guard": "sat=3",
+              "updates": [
+                {
+                  "probability": "1-p_umsi",
+                  "assignments": {
+                    "sat": "0"
+                  }
+                },
+                {
+                  "probability": "p_umsi",
+                  "assignments": {
+                    "sat": "6"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "6da98323-347a-40c9-a8ae-867af82ac14a",
+              "actions": [
+                "e_wait",
+                "o_stby",
+                "g_stby"
+              ],
+              "guard": "sat=6",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {
+                    "sat": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "d9ffde4f-56c0-4c5e-8d65-ef6874f901c7",
+              "actions": [
+                "e_wait",
+                "o_take",
+                "g_stby"
+              ],
+              "guard": "sat=2",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {
+                    "sat": "4",
+                    "win": "1",
+                    "ostage": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "279d033d-2bc2-4692-8b8c-238d016c9012",
+              "actions": [
+                "e_wait",
+                "o_stby",
+                "g_take"
+              ],
+              "guard": "sat=2",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {
+                    "sat": "5",
+                    "win": "2",
+                    "gstage": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "2c19ea73-32d5-4bce-a686-1dd66ce682c9",
+              "actions": [
+                "e_wait",
+                "o_take",
+                "g_take"
+              ],
+              "guard": "sat=2",
+              "updates": [
+                {
+                  "probability": "OnGroundPriority",
+                  "assignments": {
+                    "sat": "5",
+                    "win": "2",
+                    "gstage": "0"
+                  }
+                },
+                {
+                  "probability": "1-OnGroundPriority",
+                  "assignments": {
+                    "sat": "4",
+                    "win": "1",
+                    "ostage": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "159cfa6e-5171-463b-8ae7-b5dd25906a22",
+              "actions": [
+                "e_wait",
+                "o_switch",
+                "g_stby"
+              ],
+              "guard": "sat=7",
+              "updates": [
+                {
+                  "probability": "Pbeta",
+                  "assignments": {
+                    "sat": "0",
+                    "last": "1"
+                  }
+                },
+                {
+                  "probability": "1-Pbeta",
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "f68aa428-be1f-4e70-8376-90b233e34ca3",
+              "actions": [
+                "e_wait",
+                "o_switch",
+                "g_stby"
+              ],
+              "guard": "sat=4 & ostage=0",
+              "updates": [
+                {
+                  "probability": "Pbeta*(1-p_eol)",
+                  "assignments": {
+                    "sat": "0",
+                    "win": "0",
+                    "last": "1"
+                  }
+                },
+                {
+                  "probability": "1-Pbeta*(1-p_eol)",
+                  "assignments": {
+                    "ostage": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "e450174c-c8d2-462d-9332-e3489d84c68e",
+              "actions": [
+                "e_wait",
+                "o_replace",
+                "g_stby"
+              ],
+              "guard": "sat=4 & ostage=1",
+              "updates": [
+                {
+                  "probability": "Pbeta",
+                  "assignments": {
+                    "sat": "0",
+                    "win": "0",
+                    "ostage": "0",
+                    "last": "1"
+                  }
+                },
+                {
+                  "probability": "1-Pbeta",
+                  "assignments": {
+                    "sat": "5",
+                    "win": "2",
+                    "ostage": "0",
+                    "gstage": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "092a548b-f23e-4a23-b90c-d167044a00e7",
+              "actions": [
+                "e_wait",
+                "o_stby",
+                "g_check"
+              ],
+              "guard": "sat=5 & gstage=0",
+              "updates": [
+                {
+                  "probability": "pr_build",
+                  "assignments": {
+                    "gstage": "1"
+                  }
+                },
+                {
+                  "probability": "1-pr_build",
+                  "assignments": {}
+                }
+              ]
+            },
+            {
+              "id": "796ab104-f1f4-41f5-90f1-c287a132e3f6",
+              "actions": [
+                "e_wait",
+                "o_stby",
+                "g_build"
+              ],
+              "guard": "sat=5 & gstage=1",
+              "updates": [
+                {
+                  "probability": 1,
+                  "assignments": {
+                    "gstage": "2"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "395a866c-ecb9-4b83-90b5-13b04851ec16",
+              "actions": [
+                "e_wait",
+                "o_stby",
+                "g_launch"
+              ],
+              "guard": "sat=5 & gstage=2",
+              "updates": [
+                {
+                  "probability": "Pn",
+                  "assignments": {
+                    "sat": "0",
+                    "win": "0",
+                    "gstage": "0",
+                    "last": "2"
+                  }
+                },
+                {
+                  "probability": "1-Pn",
+                  "assignments": {}
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "connectors": [
+      {
+        "id": "2b7f3f46-669e-4084-a6e3-b32f776f9d06",
+        "sourceComponentId": "1c37db28-806a-4acc-9e25-fe40d96f7ef4",
+        "sourcePortId": "23a24c91-cb13-4a5c-92c2-d29407670b7f",
+        "targetComponentId": "5d99d4a5-dfbb-4db5-b073-9ceb4ff85f55",
+        "targetPortId": "e37bd11c-b30e-424c-8b90-233fe448004a",
+        "type": "PUSH"
+      },
+      {
+        "id": "0a075401-b2e9-4e1c-a793-d25a6e5438ae",
+        "sourceComponentId": "d8f72f36-08c3-4de2-a485-d3027430b4e2",
+        "sourcePortId": "2d070145-a7f4-4a0b-aa7e-af88152aa144",
+        "targetComponentId": "5d99d4a5-dfbb-4db5-b073-9ceb4ff85f55",
+        "targetPortId": "b591c499-1dc3-4903-a399-36613c6e19cf",
+        "type": "PUSH"
+      },
+      {
+        "id": "098b1042-1114-4dc0-832f-f7409af5201d",
+        "sourceComponentId": "9b80351c-d918-4f9b-b3b8-93451bc6291c",
+        "sourcePortId": "d037ed2e-83b4-4e30-a68b-baa80443927a",
+        "targetComponentId": "5d99d4a5-dfbb-4db5-b073-9ceb4ff85f55",
+        "targetPortId": "0715fab9-c5f7-4564-9fb6-9313f75d5812",
+        "type": "PUSH"
+      }
+    ],
+    "constants": [
+      {
+        "id": "fd30ba2d-9f27-46ad-a470-2dda9453f50e",
+        "name": "k",
+        "type": "int",
+        "value": "30"
+      },
+      {
+        "id": "60a904f2-f7cd-47fb-a879-6dc49ff1f0ac",
+        "name": "t_round",
+        "type": "double",
+        "value": "0.5"
+      },
+      {
+        "id": "085bf297-8cc0-4369-a3ae-036a3bdcddef",
+        "name": "MTBF_ST",
+        "type": "double",
+        "value": "0.5"
+      },
+      {
+        "id": "bd79eefa-c4dd-4024-922c-4842e80fab95",
+        "name": "MTBF_LT",
+        "type": "double",
+        "value": "15"
+      },
+      {
+        "id": "cf9fa812-1086-454d-a90f-5b3d18dc5a11",
+        "name": "MTBF_SOFT",
+        "type": "double",
+        "value": "7.5"
+      },
+      {
+        "id": "d037a1ac-dc29-475d-9445-db8b761feb73",
+        "name": "EULER",
+        "type": "double",
+        "value": "2.718281828459045"
+      },
+      {
+        "id": "c4bf153a-5b6f-4817-8f5b-1de282165e2e",
+        "name": "pr_st",
+        "type": "double",
+        "value": "1 - pow(EULER, -t_round/MTBF_ST)"
+      },
+      {
+        "id": "42357864-85c6-44ce-9a55-6b25883dc279",
+        "name": "pr_lt",
+        "type": "double",
+        "value": "1 - pow(EULER, -t_round/MTBF_LT)"
+      },
+      {
+        "id": "73d8a24d-1466-490f-82dc-228fafec666a",
+        "name": "pr_soft",
+        "type": "double",
+        "value": "1 - pow(EULER, -t_round/MTBF_SOFT)"
+      },
+      {
+        "id": "4b787010-68bf-4016-9c94-2cca6230474b",
+        "name": "pr_uns",
+        "type": "double",
+        "value": "0.1"
+      },
+      {
+        "id": "cdd4005d-7eb7-4017-a1a6-b0e8a12b883a",
+        "name": "p_umsi",
+        "type": "double",
+        "value": "1e-5"
+      },
+      {
+        "id": "5fed27f5-9264-45e8-854a-be327073b429",
+        "name": "p_eol",
+        "type": "double",
+        "value": "0.6"
+      },
+      {
+        "id": "0fb84a77-02d9-471f-8cf6-cd356d942453",
+        "name": "Pbeta",
+        "type": "double",
+        "value": "0.8"
+      },
+      {
+        "id": "a4af17a7-e0a9-4add-aa58-27858413d618",
+        "name": "pr_build",
+        "type": "double",
+        "value": "0.9"
+      },
+      {
+        "id": "63beca43-625f-4f1c-ab79-6c562d56b68b",
+        "name": "Pn",
+        "type": "double",
+        "value": "0.9"
+      },
+      {
+        "id": "c50f239b-6527-4f92-a352-25ffa6c38411",
+        "name": "OnGroundPriority",
+        "type": "double",
+        "value": "0.5"
+      }
+    ],
+    "formulas": [],
+    "labels": [
+      {
+        "id": "825c1509-7595-4c54-8b4f-3828889d1e77",
+        "name": "normal",
+        "expression": "sat=0"
+      },
+      {
+        "id": "0ea2f660-a547-420d-ad2e-9013fecd4e0a",
+        "name": "Loss_Continuity",
+        "expression": "sat=1 | sat=2 | sat=4 | sat=5 | sat=7"
+      },
+      {
+        "id": "274d2c4e-0414-40a6-b584-2b9f8830f209",
+        "name": "Loss_Integrity",
+        "expression": "sat=6"
+      },
+      {
+        "id": "af456790-a07f-441a-8d88-c6caf45d6da8",
+        "name": "replace",
+        "expression": "last=1"
+      },
+      {
+        "id": "41b90104-8376-49a9-9906-ccf6d114010b",
+        "name": "manufacture",
+        "expression": "last=2"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "bf16f97b-1141-4011-aa50-c74b9e20424c",
+        "name": "Loss_Continuity",
+        "items": [
+          {
+            "id": "d153e94a-0bbc-498e-b53a-eab3e94bf97c",
+            "guard": "sat=1 | sat=2 | sat=4 | sat=5 | sat=7",
+            "reward": "1"
+          }
+        ]
+      },
+      {
+        "id": "1df6ca94-03c5-455d-a0f9-0b95e9894a16",
+        "name": "Loss_Integrity",
+        "items": [
+          {
+            "id": "3e42e924-bb43-44c5-8aa0-060e17ba0d4e",
+            "guard": "sat=6",
+            "reward": "1"
+          }
+        ]
+      },
+      {
+        "id": "490aea0d-3af7-4ebd-9a46-ad22d781517f",
+        "name": "replace",
+        "items": [
+          {
+            "id": "2a1a24b4-e739-4a07-ae55-1d9286264ec7",
+            "guard": "last=1",
+            "reward": "1"
+          }
+        ]
+      },
+      {
+        "id": "7ac72e0f-62df-44f6-a1be-1bd449c4d90d",
+        "name": "manufacture",
+        "items": [
+          {
+            "id": "4afe45b3-872c-4c46-a483-77f3ff8253c0",
+            "guard": "last=2",
+            "reward": "1"
+          }
+        ]
+      },
+      {
+        "id": "3ae1a5fd-79f2-4d1a-beb6-4f9c8db45c08",
+        "name": "replaceOrManufacture",
+        "items": [
+          {
+            "id": "9e4f818b-94b0-4ede-8101-50eab1961792",
+            "guard": "last>0",
+            "reward": "1"
+          }
+        ]
+      }
+    ],
+    "properties": [
+      {
+        "id": "8aa0d685-936f-4c11-b898-7995a3392d02",
+        "name": "PRO1 Continuity",
+        "formula": "<<env>> Pmax=? [ F (\"Loss_Continuity\" & rounds<=k) ]"
+      },
+      {
+        "id": "a41d0195-ae28-4dd8-8973-abece93d66fd",
+        "name": "PRO2 Continuity (expected)",
+        "formula": "<<env>> R{\"Loss_Continuity\"}max=? [ F rounds=k ]",
+        "description": "expected rounds without service within k rounds"
+      },
+      {
+        "id": "dd1b9aac-a4bd-4d23-9f2c-15064efa75ba",
+        "name": "PRO3 Integrity",
+        "formula": "<<env>> Pmax=? [ F (\"Loss_Integrity\" & rounds<=k) ]"
+      },
+      {
+        "id": "b6e6f38e-b107-4195-9c9b-568747d35ae7",
+        "name": "PRO4 Integrity (expected)",
+        "formula": "<<env>> R{\"Loss_Integrity\"}max=? [ F rounds=k ]"
+      },
+      {
+        "id": "5b462bf9-0c5e-4328-b67b-a7d9809d67e5",
+        "name": "PRO5 Reliability, on-orbit staff",
+        "formula": "<<env,o>> Pmax=? [ F (\"replace\" & rounds<=k) ]"
+      },
+      {
+        "id": "bb708945-925d-44c8-b89e-09dedae7b12a",
+        "name": "PRO6 Reliability, on-ground staff",
+        "formula": "<<env,g>> Pmax=? [ F (\"manufacture\" & rounds<=k) ]"
+      },
+      {
+        "id": "f760e8e7-3daa-44a5-8aa5-0d41080ca24b",
+        "name": "PRO7 Reliability, both teams",
+        "formula": "<<env,o,g>> Pmax=? [ F ((\"replace\" | \"manufacture\") & rounds<=k) ]"
+      },
+      {
+        "id": "2dec8613-a2b1-40bf-bbf8-9d3d6d64f0d0",
+        "name": "PRO8 Maintainability, on-orbit",
+        "formula": "<<env,o>> R{\"replace\"}max=? [ F rounds=k ]"
+      },
+      {
+        "id": "a3766f5b-a104-45c5-b8b1-d513e1fa311f",
+        "name": "PRO8b Maintainability, on-ground",
+        "formula": "<<env,g>> R{\"manufacture\"}max=? [ F rounds=k ]"
+      },
+      {
+        "id": "6c5465e3-2667-4f88-8142-947ced343587",
+        "name": "PRO9 Maintainability, both teams",
+        "formula": "<<env,o,g>> R{\"replaceOrManufacture\"}max=? [ F rounds=k ]"
+      },
+      {
+        "id": "856a5e00-97f2-4035-8903-0ff60c2b38f5",
+        "name": "Humans vs. environment",
+        "formula": "<<o,g>> R{\"Loss_Continuity\"}min=? [ F rounds=k ]",
+        "description": "outage the two teams can guarantee against a worst-case environment — the same zero-sum game as PRO2, hence the same value"
+      }
+    ]
+  }
+}

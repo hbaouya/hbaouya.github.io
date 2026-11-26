@@ -1,17 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useProfileData } from '../profileDataContext';
+
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+/** "September", "Sept", "sept." -> "Sep" so every news date looks the same. */
+const shortMonth = (m: string) => {
+  const key = (m || '').trim().toLowerCase().replace(/[^a-z]/g, '').slice(0, 3);
+  return MONTHS.includes(key) ? key.charAt(0).toUpperCase() + key.slice(1) : (m || '').trim();
+};
+const NEWS_VISIBLE = 6;
 
 const About: React.FC = () => {
   const { data } = useProfileData();
-  const { biography } = data;
-  const [fetchedNews, setFetchedNews] = useState<any[]>([]);
-
-  useEffect(() => {
-    fetch('https://sheetdb.io/api/v1/5hn4w7q8omlhy')
-      .then(res => res.json())
-      .then(data => setFetchedNews(data))
-      .catch(err => console.error("Failed to fetch news:", err));
-  }, []);
+  const { biography, profile } = data;
+  const fetchedNews = data.news || [];
+  const [showAllNews, setShowAllNews] = useState(false);
+  const visibleNews = showAllNews ? fetchedNews : fetchedNews.slice(0, NEWS_VISIBLE);
 
   const renderTextWithItalics = (text: string) => {
     if (!text) return null;
@@ -31,15 +34,15 @@ const About: React.FC = () => {
     const restOfFirstPara = firstPara.slice(1);
 
     return (
-      <div className="space-y-6 font-serif text-slate-800 leading-relaxed text-justify" style={{ fontFamily: 'Lora, Georgia, serif' }}>
-        <p className="text-lg md:text-[1.125rem] leading-[1.85] text-slate-800">
+      <div className="space-y-6 font-serif text-slate-800 leading-relaxed text-left md:text-justify" style={{ fontFamily: 'Lora, Georgia, serif' }}>
+        <p className="text-base md:text-[1.05rem] leading-[1.8] text-slate-800">
           <span className="float-left text-6xl font-black text-blue-600 mr-3 mt-1.5 font-serif leading-[0.75] select-none">
             {dropCap}
           </span>
           {restOfFirstPara}
         </p>
         {biography.paragraphs.slice(1).map((para, idx) => (
-          <p key={idx} className="text-base md:text-[1.05rem] leading-[1.8] text-slate-700">
+          <p key={idx} className="text-base leading-[1.75] text-slate-700">
             {para}
           </p>
         ))}
@@ -104,13 +107,15 @@ const About: React.FC = () => {
                 </div>
                 <div>
                     <h2 className="text-2xl font-bold text-slate-900 font-sans">Academic Biography</h2>
-                    <p className="text-xs text-slate-400 mt-0.5 uppercase tracking-widest font-semibold">Toulouse Jean Jaurès University & IRIT/CNRS</p>
+                    {profile.affiliation && (
+                      <p className="text-xs text-slate-400 mt-0.5 uppercase tracking-widest font-semibold">{profile.affiliation}</p>
+                    )}
                 </div>
             </div>
         </div>
         
         {/* Biography Block - Monograph style */}
-        <div className="relative border-l-4 border-blue-600 bg-slate-50/50 p-6 md:p-10 rounded-r-3xl border border-y-slate-100 border-r-slate-100 transition-all hover:bg-slate-50 duration-300">
+        <div className="relative border-l-4 border-blue-600 bg-slate-50/50 p-5 md:p-10 rounded-r-3xl border border-y-slate-100 border-r-slate-100 transition-all hover:bg-slate-50 duration-300">
             {/* Elegant academic background visual element */}
             <div className="absolute top-4 right-6 text-slate-200/40 text-7xl font-serif select-none pointer-events-none">
                 <i className="fa-solid fa-quote-right opacity-10"></i>
@@ -127,7 +132,7 @@ const About: React.FC = () => {
                       "bg-blue-50 text-blue-700 border border-blue-100/60",
                       "bg-indigo-50 text-indigo-700 border border-indigo-100/60",
                       "bg-emerald-50 text-emerald-700 border border-emerald-100/60",
-                      "bg-slate-55 text-slate-700 border border-slate-200/60"
+                      "bg-slate-50 text-slate-700 border border-slate-200/60"
                     ];
                     return (
                       <span key={idx} className={`${pillThemes[idx % pillThemes.length]} px-2.5 py-1 rounded-md font-medium`}>
@@ -143,7 +148,7 @@ const About: React.FC = () => {
         {pillars.length > 0 && (
           <div className="mt-12">
               <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6 flex items-center">
-                  <span className="w-5 h-px bg-slate-200 mr-2.5"></span> Core Research Pillars
+                  <span className="w-5 h-px bg-slate-200 mr-2.5"></span> Research Themes
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {pillars.map((pillar, idx) => {
@@ -173,19 +178,19 @@ const About: React.FC = () => {
                   <span className="w-8 h-8 rounded-full bg-white text-blue-600 flex items-center justify-center shadow-sm border border-blue-100 mr-3">
                       <i className="fas fa-bullhorn text-[11px]"></i>
                   </span>
-                  Latest News & Updates
+                  Latest News
               </h3>
               
               <ul className="relative z-10 space-y-4">
-                  {fetchedNews.map((item, idx) => (
+                  {visibleNews.map((item, idx) => (
                     <li key={idx} className="flex flex-col sm:flex-row gap-4 items-start group">
                         <div className="flex-shrink-0 mt-1 w-20 text-center sm:text-left">
-                            <span className="block font-black text-xl leading-none text-blue-600">{item.month}</span>
+                            <span className="block font-black text-xl leading-none text-blue-600">{shortMonth(item.month)}</span>
                             <span className="block text-xs text-slate-400 uppercase font-bold tracking-wider mt-1">{item.year}</span>
                         </div>
                         <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-blue-100/50 transition-all duration-300 w-full">
                             <p className="text-sm leading-relaxed text-slate-600 font-sans">
-                                {renderTextWithItalics(item.info)}{' '}
+                                {renderTextWithItalics(item.text)}{' '}
                                 {item.link && (
                                   <a 
                                     href={item.link} 
@@ -201,6 +206,17 @@ const About: React.FC = () => {
                     </li>
                   ))}
               </ul>
+              {fetchedNews.length > NEWS_VISIBLE && (
+                <div className="relative z-10 mt-6 text-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllNews((v) => !v)}
+                    className="text-sm font-semibold text-primary bg-white border border-blue-100 rounded-full px-5 py-2 shadow-sm hover:bg-blue-50 transition-colors"
+                  >
+                    {showAllNews ? 'Show fewer' : `Show all ${fetchedNews.length} news items`}
+                  </button>
+                </div>
+              )}
           </div>
         )}
 
@@ -208,7 +224,7 @@ const About: React.FC = () => {
         {biography.interests && biography.interests.length > 0 && (
           <div className="mt-12 pt-8 border-t border-slate-100">
               <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 flex items-center">
-                  <span className="w-5 h-px bg-slate-200 mr-2.5"></span> Beyond Academics & Research
+                  <span className="w-5 h-px bg-slate-200 mr-2.5"></span> Outside the Lab
               </h3>
               <div className="flex flex-wrap gap-3">
                   {biography.interests.map((interest, idx) => (

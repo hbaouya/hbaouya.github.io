@@ -1,48 +1,38 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { ProfileDataSchema } from './types';
 import defaultData from './data.json';
+import { loadCachedData, loadSheetData } from './sheetLoader';
 
 interface ProfileDataContextType {
   data: ProfileDataSchema;
-  updateData: (newData: ProfileDataSchema) => void;
-  resetData: () => void;
+  /** true while the spreadsheet content is being fetched */
+  loading: boolean;
 }
 
+const base = defaultData as ProfileDataSchema;
 const ProfileDataContext = createContext<ProfileDataContextType | undefined>(undefined);
 
 export const ProfileDataProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [data, setData] = useState<ProfileDataSchema>(() => {
-    try {
-      const saved = localStorage.getItem('academic_profile_data');
-      if (saved) {
-        return JSON.parse(saved);
-      }
-    } catch (e) {
-      console.error('Failed to parse saved profile data from localStorage', e);
-    }
-    return defaultData as ProfileDataSchema;
-  });
+  // Show data.json (or the last content loaded from the sheet) right away...
+  const [data, setData] = useState<ProfileDataSchema>(() => loadCachedData(base) ?? base);
+  const [loading, setLoading] = useState(true);
 
-  const updateData = (newData: ProfileDataSchema) => {
-    setData(newData);
-    try {
-      localStorage.setItem('academic_profile_data', JSON.stringify(newData));
-    } catch (e) {
-      console.error('Failed to save profile data to localStorage', e);
-    }
-  };
-
-  const resetData = () => {
-    setData(defaultData as ProfileDataSchema);
-    try {
-      localStorage.removeItem('academic_profile_data');
-    } catch (e) {
-      console.error('Failed to remove profile data from localStorage', e);
-    }
-  };
+  // ...then replace it with the current content of the spreadsheet.
+  useEffect(() => {
+    let alive = true;
+    loadSheetData(base)
+      .then((fromSheet) => {
+        if (alive && fromSheet) setData(fromSheet);
+      })
+      .catch((e) => console.error('Failed to load content from the spreadsheet', e))
+      .finally(() => alive && setLoading(false));
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   return (
-    <ProfileDataContext.Provider value={{ data, updateData, resetData }}>
+    <ProfileDataContext.Provider value={{ data, loading }}>
       {children}
     </ProfileDataContext.Provider>
   );

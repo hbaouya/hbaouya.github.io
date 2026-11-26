@@ -8,9 +8,12 @@ const Activities: React.FC = () => {
   const reviewersList = activities.reviewers || [];
 
   return (
-    <section className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-8">
+    <section className="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 md:p-10 mb-8">
         <h2 className="text-2xl font-bold text-slate-900 mb-8 flex items-center">
-            <span className="w-1 h-8 bg-primary rounded-full mr-3"></span>International Activities
+            <div className="w-10 h-10 rounded-xl bg-blue-50 text-primary flex items-center justify-center mr-4 text-lg shadow-sm">
+                <i className="fas fa-people-group"></i>
+            </div>
+            Academic Service
         </h2>
         
         <div className="grid grid-cols-1 gap-12">
@@ -59,7 +62,7 @@ const Activities: React.FC = () => {
             {reviewersList.length > 0 && (
               <div>
                   <h3 className="text-lg font-bold text-slate-800 mb-6 border-b border-slate-100 pb-2">
-                      Reviewer for International Journals
+                      Journal Reviewing
                   </h3>
                   <div className="grid md:grid-cols-2 gap-6">
                       {reviewersList.map((activity, idx) => (
