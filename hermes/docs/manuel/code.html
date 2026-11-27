@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>17. Génération de code · Manuel SatJam</title>
+<link rel="stylesheet" href="assets/doc.css">
+</head>
+<body>
+<input type="checkbox" id="navtoggle" class="navtoggle" aria-hidden="true">
+<header class="top">
+  <label for="navtoggle" class="burger" aria-label="Afficher le plan">☰</label>
+  <a class="brand" href="index.html">🛰️ Manuel SatJam <span>3.8.2</span></a>
+  <span class="top-note">Langage de modélisation · Sirius + Xtext · PRISM · OMNeT++</span>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Plan du manuel">
+<p class="side-group">Prise en main</p><ul>
+<li><a href="index.html">Accueil</a></li>
+<li><a href="installation.html">Installation et projets</a></li>
+<li><a href="debutant.html">Guide débutant (5 TP)</a></li>
+</ul>
+<p class="side-group">Le langage</p><ul>
+<li><a href="structure.html">1. Fichiers, lexique, système</a></li>
+<li><a href="types.html">2. Types de composants</a></li>
+<li><a href="expressions.html">3. Expressions et actions</a></li>
+<li><a href="architecture.html">4. Architecture</a></li>
+<li><a href="exigences.html">5. Exigences et scénario</a></li>
+<li><a href="grammaire.html">6. Grammaire complète</a></li>
+</ul>
+<p class="side-group">Sémantique et génération</p><ul>
+<li><a href="semantique.html">7. Sémantique formelle</a></li>
+<li><a href="prism.html">8. Génération PRISM</a></li>
+<li><a href="uppaal.html">9. Génération UPPAAL</a></li>
+<li><a href="omnetpp.html">10. Génération OMNeT++</a></li>
+<li><a href="gnuradio.html">11. GNU Radio, rapport, comparaison</a></li>
+</ul>
+<p class="side-group">Outils</p><ul>
+<li><a href="diagrammes.html">12. Diagrammes Sirius</a></li>
+<li><a href="editeur.html">13. Éditeur texte</a></li>
+<li><a href="cli.html">14. Ligne de commande</a></li>
+<li><a href="diagnostics.html">15. Messages de diagnostic</a></li>
+<li><a href="uppaal-editeur.html">16. Éditeur UPPAAL</a></li>
+<li><a href="code.html" class="here" aria-current="page">17. Génération de code</a></li>
+<li><a href="ia.html">18. Composants d&#x27;IA</a></li>
+<li><a href="tableaux.html">19. Tableaux de bord IoT (ThingsBoard)</a></li>
+</ul>
+<p class="side-group">Annexes</p><ul>
+<li><a href="exemples.html">A. Exemples commentés</a></li>
+<li><a href="glossaire.html">B. Glossaire et index</a></li>
+<li><a href="guide.html">C. Guide de modélisation (texte et Sirius)</a></li>
+<li><a href="tp.html">D. Travaux pratiques (13 TP)</a></li>
+<li><a href="xtext.html">E. Définition Xtext de SatJam</a></li>
+</ul>
+</nav>
+<main id="contenu">
+<article class="doc">
+<h1>17. Génération de code multiplateforme</h1>
+<p class="lead">SatJam produit, à partir d'un modèle système, un <strong>code source prêt à compiler</strong> pour une cible matérielle (STM32, Raspberry Pi Pico, Arduino, FreeRTOS) ou logicielle (Ubuntu Linux, Windows), dans le langage choisi : C, C++, Rust, Ada, Java, MicroPython, CircuitPython ou langage Arduino. Chaque projet généré contient ses fichiers de construction (CMake, Cargo, GNAT, Maven, croquis Arduino) et un <code>README.md</code> qui explique comment le compiler, le charger et le brancher.</p>
+
+<h2 id="principe">17.1 Principe</h2>
+<p>Le code généré embarque un <strong>moteur d'exécution</strong> de quelques centaines de lignes et les <strong>tables du modèle</strong> : instances, paramètres de chaque phase, transitions, liens et connexions. Le comportement de chaque type (gardes, délais, actions, envois, dynamiques continues) devient une fonction du langage cible. Le moteur reproduit exactement la sémantique du simulateur de SatJam (<a href="semantique.html">chapitre 7</a>) : échéancier ordonné par date puis par ordre d'insertion, jetons d'armement des transitions, pertes, latences et coupures des connexions, phases du scénario, intégration d'Euler.</p>
+<p>Le code ne fait aucune allocation dynamique sur microcontrôleur : toutes les tailles (échéancier, tampons de trace) sont calculées à la génération. Il n'utilise que la bibliothèque standard du langage, plus <code>libm</code> en Rust et le SDK du fabricant pour les cartes (HAL STM32Cube, pico-sdk, cœur Arduino, noyau FreeRTOS).</p>
+
+<h2 id="matrice">17.2 Cibles et langages</h2>
+<p>Seules les combinaisons ci-dessous sont proposées ; la boîte de dialogue et la ligne de commande refusent les autres en donnant la raison (Java demande une machine virtuelle, MicroPython n'a pas de portage FreeRTOS, une carte Arduino AVR n'a pas assez de mémoire pour MicroPython…).</p>
+<div class="tbl"><table>
+<thead><tr><th>Cible</th><th>C</th><th>C++</th><th>Rust</th><th>Ada</th><th>Java</th><th>MicroPython</th><th>CircuitPython</th><th>Arduino</th></tr></thead>
+<tbody>
+<tr><td>STM32 (Cortex-M4, Nucleo-F411RE par défaut)</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td></td><td>✓</td><td></td><td></td></tr>
+<tr><td>Raspberry Pi Pico (RP2040)</td><td>✓</td><td>✓</td><td>✓</td><td></td><td></td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Arduino (Uno, Mega, Nano…)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>✓</td></tr>
+<tr><td>FreeRTOS (STM32F4, ou POSIX pour l'essai)</td><td>✓</td><td>✓</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Ubuntu Linux</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓ (et Python 3)</td><td></td><td></td></tr>
+<tr><td>Windows</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓ (et Python 3)</td><td></td><td></td></tr>
+</tbody></table></div>
+
+<h2 id="eclipse">17.3 Dans Eclipse</h2>
+<p><em>SatJam › Générer le code (C, C++, Rust, Ada, Java, Python, Arduino)…</em>, le bouton <img src="assets/code16.png" alt="" style="vertical-align:middle"> de la barre d'outils, ou le menu contextuel <em>SatJam</em> d'un fichier <code>.satjam</code>. Le modèle est d'abord validé ; s'il contient des erreurs, elles sont listées et rien n'est généré.</p>
+<figure><img src="assets/code-dialog.png" alt="Boîte de dialogue de génération de code" style="max-width:100%"><figcaption>Choix de la cible, du langage et des réglages.</figcaption></figure>
+<ol>
+  <li><strong>Cible</strong> : la liste des langages se réduit aux langages proposés pour cette cible. Le <strong>tableau de compatibilité</strong> montre toutes les combinaisons : un clic sur une case ✓ la choisit, un clic sur une case vide affiche pourquoi elle n'est pas proposée.</li>
+  <li><strong>Réglages</strong>, en trois groupes : exécution et déploiement (communs à toutes les cibles), options de la carte, options du langage. Une bulle d'aide accompagne chaque champ ; un nombre invalide s'affiche en rouge et bloque la génération. <em>Choisir…</em> coche les composants déployés parmi les instances du modèle.</li>
+  <li><strong>Dossier</strong> : par défaut <code>gen-<var>Modèle</var>/code-<var>cible</var>-<var>langage</var></code>, à côté du modèle. Une nouvelle génération vide d'abord ce dossier (s'il a été produit par SatJam) mais garde les dossiers de compilation <code>build</code>, <code>target</code> et <code>obj</code>.</li>
+</ol>
+<p>Les choix sont retenus pour chaque fichier, et chaque combinaison cible-langage garde ses propres réglages. Après la génération, <code>README.md</code> s'ouvre (option).</p>
+
+<h2 id="modes">17.4 Simulation ou embarqué</h2>
+<div class="tbl"><table>
+<thead><tr><th>Mode</th><th>Comportement</th></tr></thead>
+<tbody>
+<tr><td><code>simulation</code> (défaut sur PC)</td><td>Temps virtuel jusqu'à la fin de la mission (ou la durée <code>hours</code>), toutes les phases, pertes et coupures tirées au hasard avec la graine <code>seed</code>. La trace est <strong>identique, ligne pour ligne</strong>, à celle du simulateur de SatJam pour la même graine (voir 17.8). Sur PC, <code>speed</code> rythme le temps virtuel : 0 aussi vite que possible, 1 temps réel, 3600 une heure par seconde.</td></tr>
+<tr><td><code>embarque</code> (défaut sur carte)</td><td>Temps réel, sans fin. Seule la phase initiale s'applique. Les transitions à taux (<code>rate</code>) décrivent l'environnement (pannes, attaques) et ne sont pas exécutées, sauf option <code>stochastic</code> ; les dynamiques continues (<code>flow</code>) sont celles du procédé réel et ne sont pas intégrées, sauf option <code>plant</code>. Les pertes et latences sont celles du support réel.</td></tr>
+</tbody></table></div>
+
+<h2 id="deploiement">17.5 Déploiement et liaisons</h2>
+<p>L'option <code>deploy</code> liste les composants exécutés par la cible (vide : tous). Un message envoyé vers un composant non déployé sort de la cible ; l'option <code>bind</code> (une liaison par ligne) dit par où :</p>
+<pre><code>ctrl.cmd = gpio:PA5              # sortie : chaque message bascule PA5 ; un message avec un champ value impose value ≠ 0
+tank.level = gpio:PC13:HIGH:LOW  # entrée : front montant → message HIGH, front descendant → LOW
+ctrl.meas = console              # messages texte sur la console série (ou l'entrée/sortie standard sur PC)</code></pre>
+<p>Sur la console, une ligne <code>ctrl.meas LEVEL h=9.5</code> remet le message <code>LEVEL</code> (champ <code>h</code> = 9,5) au port <code>meas</code> de <code>ctrl</code> ; elle est tracée <code>IN</code>. Un port de sortie sans liaison mais relié à un composant non déployé écrit <code>OUT valve.tx CLOSE</code> suivi des champs du message.</p>
+<div class="tbl"><table>
+<thead><tr><th>Cible</th><th>Broches</th></tr></thead>
+<tbody>
+<tr><td>STM32, FreeRTOS</td><td><code>PA5</code>, <code>PC13</code>… (codées 16·port + n)</td></tr>
+<tr><td>Raspberry Pi Pico</td><td><code>GP15</code> ou <code>15</code></td></tr>
+<tr><td>Arduino</td><td><code>13</code>, <code>A0</code>…</td></tr>
+</tbody></table></div>
+
+<h2 id="options">17.6 Options</h2>
+<div class="tbl"><table>
+<thead><tr><th>Option</th><th>Cibles</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>mode</code>, <code>seed</code>, <code>hours</code>, <code>trace</code></td><td>toutes</td><td>mode (17.4), graine, durée de simulation, trace des événements</td></tr>
+<tr><td><code>deploy</code>, <code>bind</code>, <code>stochastic</code>, <code>plant</code></td><td>toutes</td><td>déploiement et liaisons (17.5), taux et dynamiques continues en mode embarqué</td></tr>
+<tr><td><code>mcu</code>, <code>console</code>, <code>baud</code>, <code>led</code></td><td>STM32</td><td>STM32F411xE, STM32F401xE ou STM32F446xx ; USART2 (ST-LINK) ou USART1 ; débit ; voyant de vie</td></tr>
+<tr><td><code>board</code>, <code>console</code>, <code>baud</code>, <code>led</code></td><td>Pico</td><td>pico ou pico_w ; console USB ou UART0</td></tr>
+<tr><td><code>fqbn</code>, <code>baud</code>, <code>led</code></td><td>Arduino</td><td>carte au sens d'arduino-cli (<code>arduino:avr:uno</code>…)</td></tr>
+<tr><td><code>port</code>, <code>priority</code>, <code>stack</code>, <code>tick</code>, <code>heap</code>, <code>inputTask</code></td><td>FreeRTOS</td><td>portage (stm32f4 ou posix), tâche du moteur (priorité, pile), fréquence du tick, tas, tâche séparée de scrutation des entrées reliée au moteur par une file</td></tr>
+<tr><td><code>speed</code></td><td>Linux, Windows</td><td>rythme de la simulation</td></tr>
+<tr><td><code>package</code>, <code>crate</code>, <code>namespace</code></td><td>Java, Rust, C++</td><td>paquetage, nom du crate, espace de noms</td></tr>
+</tbody></table></div>
+
+<h2 id="produit">17.7 Ce qui est généré</h2>
+<div class="tbl"><table>
+<thead><tr><th>Langage</th><th>Fichiers</th><th>Construction</th></tr></thead>
+<tbody>
+<tr><td>C, C++</td><td><code>src/sj_model.*</code> (tables, comportement), moteur <code>sj_rt</code> / <code>sj_engine</code>, plateforme <code>sj_hal_*</code>, programme principal</td><td>CMake : PC (<code>build.sh</code>, <code>build.bat</code>, <code>build-mingw.sh</code>), STM32 (chaîne <code>arm-none-eabi</code>, script d'édition de liens généré), pico-sdk (<code>.uf2</code>), FreeRTOS (noyau, <code>FreeRTOSConfig.h</code>)</td></tr>
+<tr><td>Rust</td><td><code>src/model.rs</code>, moteur <code>engine.rs</code> (<code>no_std</code>), <code>fns.rs</code>, <code>main.rs</code> par cible</td><td>Cargo ; STM32 : <code>thumbv7em-none-eabihf</code>, <code>cortex-m-rt</code>, <code>memory.x</code>, probe-rs ; Pico : <code>thumbv6m-none-eabi</code>, <code>rp-pico</code>, elf2uf2-rs</td></tr>
+<tr><td>Ada</td><td><code>sj_config.ads</code>, <code>sj_model.ads/.adb</code>, <code>sj_engine</code>, <code>sj_fns</code>, <code>sj_hal</code>, <code>main.adb</code></td><td>GNAT (<code>.gpr</code>, <code>alire.toml</code>) ; STM32 : exécutif <code>light-stm32f4</code></td></tr>
+<tr><td>Java</td><td><code>Model.java</code>, <code>Engine</code>, <code>Platform</code>, <code>Main</code></td><td><code>build.sh</code>/<code>build.bat</code> (javac) ou Maven</td></tr>
+<tr><td>MicroPython, CircuitPython</td><td><code>sj_model.py</code>, <code>sj_engine.py</code>, <code>sj_platform.py</code>, <code>main.py</code> ou <code>code.py</code></td><td>copie sur la carte (Thonny, <code>mpremote</code>, disque CIRCUITPY) ; sur PC : <code>python3 main.py</code></td></tr>
+<tr><td>Arduino</td><td>dossier de croquis <code><var>Modèle</var>/</code> (<code>.ino</code>, moteur C++, <code>sketch.yaml</code>)</td><td>Arduino IDE ou <code>arduino-cli compile --fqbn …</code></td></tr>
+</tbody></table></div>
+
+<h2 id="garanties">17.8 Vérification</h2>
+<p>Tous les moteurs utilisent le même générateur pseudo-aléatoire que le simulateur (celui de <code>java.util.Random</code>, graine brassée par SplitMix64) et le même format de nombres. En mode simulation, la trace d'un programme généré est donc <strong>identique</strong> à celle du simulateur. Le script <code>tools/check_code.sh [heures] [modèles…]</code> génère, compile et exécute le code PC de chaque langage disponible sur la machine et compare sa trace à celle du simulateur ; il passe pour C, C++, Rust, Ada, Java et Python 3 sur <code>WaterTank</code>, <code>GalileoSAR_Scenario</code>, <code>IoT_LoRaSat</code> et <code>Rover</code> (jusqu'à 1,4 million de lignes de trace).</p>
+<p>Les compilations croisées C pour STM32 (sans système et sous FreeRTOS), Pico (pico-sdk), Arduino Uno et Windows (MinGW) ont été vérifiées. Le code Rust pour STM32 et Pico et le code Ada pour STM32 ont été vérifiés par le compilateur, sans production d'exécutable pour la carte, faute de chaîne croisée dans l'environnement de génération : signalez tout écart.</p>
+<p>Sur un microcontrôleur, la bibliothèque mathématique du fabricant peut différer de celle du PC au dernier chiffre près : une trace de simulation exécutée sur la carte peut alors s'écarter de celle du PC après de nombreux tirages.</p>
+
+<h2 id="cli">17.9 Ligne de commande</h2>
+<pre><code class="sh">java -jar satjam-gen.jar --code-targets                       # combinaisons proposées
+java -jar satjam-gen.jar WaterTank.satjam out --code stm32:c --code-opt deploy=ctrl,valve \
+     --code-opt "bind=ctrl.cmd = gpio:PA5\nctrl.meas = console"
+java -jar satjam-gen.jar WaterTank.satjam out --code linux:rust --code-opt hours=20
+java -jar satjam-gen.jar WaterTank.satjam --code-trace ref.txt --seed 1 --hours 20   # trace de référence</code></pre>
+<p><code>--code-opt</code> se répète ; <code>\n</code> sépare les lignes d'une option à plusieurs lignes. Le dossier de sortie par défaut est <code>gen-<var>Modèle</var>/code-<var>cible</var>-<var>langage</var></code>.</p>
+</article>
+<nav class="pn" aria-label="Pages voisines"><a class="prev" href="uppaal-editeur.html"><span>Précédent</span>16. Éditeur UPPAAL</a><a class="next" href="ia.html"><span>Suivant</span>18. Composants d&#x27;IA</a></nav>
+<footer class="foot">SatJam 3.8.2 · IRIT (CNRS) — Université Toulouse – Jean Jaurès · Manuel de référence</footer>
+</main>
+</div>
+<script src="assets/doc.js"></script>
+</body>
+</html>

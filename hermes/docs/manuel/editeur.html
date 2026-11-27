@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>13. Éditeur texte · Manuel SatJam</title>
+<link rel="stylesheet" href="assets/doc.css">
+</head>
+<body>
+<input type="checkbox" id="navtoggle" class="navtoggle" aria-hidden="true">
+<header class="top">
+  <label for="navtoggle" class="burger" aria-label="Afficher le plan">☰</label>
+  <a class="brand" href="index.html">🛰️ Manuel SatJam <span>3.8.2</span></a>
+  <span class="top-note">Langage de modélisation · Sirius + Xtext · PRISM · OMNeT++</span>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Plan du manuel">
+<p class="side-group">Prise en main</p><ul>
+<li><a href="index.html">Accueil</a></li>
+<li><a href="installation.html">Installation et projets</a></li>
+<li><a href="debutant.html">Guide débutant (5 TP)</a></li>
+</ul>
+<p class="side-group">Le langage</p><ul>
+<li><a href="structure.html">1. Fichiers, lexique, système</a></li>
+<li><a href="types.html">2. Types de composants</a></li>
+<li><a href="expressions.html">3. Expressions et actions</a></li>
+<li><a href="architecture.html">4. Architecture</a></li>
+<li><a href="exigences.html">5. Exigences et scénario</a></li>
+<li><a href="grammaire.html">6. Grammaire complète</a></li>
+</ul>
+<p class="side-group">Sémantique et génération</p><ul>
+<li><a href="semantique.html">7. Sémantique formelle</a></li>
+<li><a href="prism.html">8. Génération PRISM</a></li>
+<li><a href="uppaal.html">9. Génération UPPAAL</a></li>
+<li><a href="omnetpp.html">10. Génération OMNeT++</a></li>
+<li><a href="gnuradio.html">11. GNU Radio, rapport, comparaison</a></li>
+</ul>
+<p class="side-group">Outils</p><ul>
+<li><a href="diagrammes.html">12. Diagrammes Sirius</a></li>
+<li><a href="editeur.html" class="here" aria-current="page">13. Éditeur texte</a></li>
+<li><a href="cli.html">14. Ligne de commande</a></li>
+<li><a href="diagnostics.html">15. Messages de diagnostic</a></li>
+<li><a href="uppaal-editeur.html">16. Éditeur UPPAAL</a></li>
+<li><a href="code.html">17. Génération de code</a></li>
+<li><a href="ia.html">18. Composants d&#x27;IA</a></li>
+<li><a href="tableaux.html">19. Tableaux de bord IoT (ThingsBoard)</a></li>
+</ul>
+<p class="side-group">Annexes</p><ul>
+<li><a href="exemples.html">A. Exemples commentés</a></li>
+<li><a href="glossaire.html">B. Glossaire et index</a></li>
+<li><a href="guide.html">C. Guide de modélisation (texte et Sirius)</a></li>
+<li><a href="tp.html">D. Travaux pratiques (13 TP)</a></li>
+<li><a href="xtext.html">E. Définition Xtext de SatJam</a></li>
+</ul>
+</nav>
+<main id="contenu">
+<article class="doc">
+<h1>13. Éditeur texte</h1>
+<p class="lead">L'éditeur <strong>SatJam Editor</strong> (Xtext) ouvre les fichiers <code>.satjam</code>. Il propose la coloration syntaxique et sémantique, un plan avec icônes, la complétion, la navigation, la validation pendant la frappe, des corrections rapides et la mise en forme. Deux éditeurs compagnons relisent les fichiers générés PRISM et NED.</p>
+
+<h2 id="ouvrir">13.1 Ouvrir</h2>
+<p>Double-clic sur un fichier <code>.satjam</code>, ou clic droit › <span class="menu">Open With › SatJam Editor</span>. Le projet reçoit la nature Xtext à la première ouverture : acceptez la proposition pour que les références entre fichiers soient indexées.</p>
+
+<h2 id="raccourcis">13.2 Raccourcis</h2>
+<div class="tbl"><table>
+<thead><tr><th>Raccourci</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Espace</kbd></td><td>complétion : mots-clés possibles à cet endroit, types, états, ports, paramètres, instances, connexions</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd></td><td>corrections rapides du problème sous le curseur</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>F</kbd></td><td>mise en forme du fichier (ou de la sélection)</td></tr>
+<tr><td><kbd>F3</kbd> ou <kbd>Ctrl</kbd>+clic</td><td>aller à la déclaration (type d'une instance, même dans une bibliothèque ; état ; port)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>plan rapide (recherche d'un élément)</td></tr>
+<tr><td><kbd>Alt</kbd>+<kbd>Maj</kbd>+<kbd>R</kbd></td><td>renommer un élément et ses références</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>G</kbd></td><td>rechercher les références</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>/</kbd></td><td>commenter ou décommenter des lignes</td></tr>
+</tbody></table></div>
+
+<h2 id="coloration">13.3 Coloration</h2>
+<p>La coloration distingue d'abord les catégories de mots-clés, puis, grâce à l'analyse sémantique, le rôle de chaque nom : un même mot peut être un état, un port ou une instance. Les styles se règlent dans <span class="menu">Window › Preferences › SatJam › Syntax Coloring</span> (par exemple, pour des états en bleu gras ou en noir gras : style <em>État</em>, couleur, case <em>Bold</em>).</p>
+<div class="tbl"><table>
+<thead><tr><th>Style</th><th>Couleur par défaut</th><th>Exemples</th></tr></thead>
+<tbody>
+<tr><td>Mot-clé d'architecture</td><td><span style="color:#7f0055;font-weight:700">violet 127,0,85 gras</span></td><td><code>system type component connect requirement</code></td></tr>
+<tr><td>Mot-clé de comportement</td><td><span style="color:#006400;font-weight:700">vert 0,100,0 gras</span></td><td><code>state transition rate receive branch</code></td></tr>
+<tr><td>Mot-clé de scénario</td><td><span style="color:#a00000;font-weight:700">rouge 160,0,0 gras</span></td><td><code>at activate set simulation repetitions</code></td></tr>
+<tr><td>Modificateur</td><td><span style="color:#008080;font-weight:700">sarcelle 0,128,128 gras</span></td><td><code>in out inactive loss latency</code></td></tr>
+<tr><td>Flèche de connexion</td><td><span style="color:#cc6600;font-weight:700">orange 204,102,0 gras</span></td><td><code>-&gt;</code></td></tr>
+<tr><td>Unité de temps</td><td><span style="color:#008000;font-style:italic">vert italique</span></td><td><code>h</code></td></tr>
+<tr><td>Déclaration de type, système, bibliothèque</td><td><span style="color:#000080;font-weight:700">bleu marine gras</span></td><td>nom après <code>type</code>, <code>system</code></td></tr>
+<tr><td>Type d'une instance</td><td><span style="color:#000080">bleu marine</span></td><td><code>: Satellite</code></td></tr>
+<tr><td>Nature de port</td><td><span style="color:#cc6600;font-style:italic">orange italique</span></td><td><code>RF</code>, <code>LORA</code></td></tr>
+<tr><td>Paramètre</td><td><span style="color:#0000c0;font-style:italic">bleu italique</span></td><td><code>failureRate</code></td></tr>
+<tr><td>Variable</td><td><span style="color:#005aa0">bleu 0,90,160</span></td><td><code>count</code></td></tr>
+<tr><td>Port</td><td><span style="color:#804000">brun 128,64,0</span></td><td><code>rf</code></td></tr>
+<tr><td>État (déclaration, <code>from</code>, <code>to</code>, <code>branch to</code>)</td><td><span style="color:#c80000;font-weight:700">rouge 200,0,0 gras</span></td><td><code>transition fail from <b style="color:#c80000">Up</b> to <b style="color:#c80000">Down</b> rate λ;</code></td></tr>
+<tr><td>Transition</td><td><span style="color:#006400;font-style:italic">vert italique</span></td><td><code>fail</code></td></tr>
+<tr><td>Étiquette d'état</td><td><span style="color:#007a00;font-style:italic">vert italique</span></td><td><code>up</code>, <code>nominal</code></td></tr>
+<tr><td>Instance, composite</td><td><span style="color:#007070;font-weight:700">sarcelle foncé gras</span></td><td><code>E14</code>, <code>RX</code></td></tr>
+<tr><td>Connexion</td><td><span style="color:#cc6600">orange</span></td><td><code>downlink</code></td></tr>
+<tr><td>Exigence</td><td><span style="color:#a000a0;font-weight:700">magenta gras</span></td><td><code>service</code></td></tr>
+<tr><td>Message reçu</td><td><span style="color:#800080">violet 128,0,128</span></td><td><code>FRAME</code></td></tr>
+<tr><td>Expression</td><td><span style="color:#3c3c8c">indigo 60,60,140</span></td><td><code>"uniform(0, 1)"</code>, <code>"send rf FRAME()"</code></td></tr>
+</tbody></table></div>
+
+<h2 id="plan">13.4 Plan (vue Outline)</h2>
+<p>Le plan regroupe les éléments par sections, chacune avec son icône et son effectif :</p>
+<ul>
+  <li><strong>système ou bibliothèque</strong> : Imports, Types de ports, Types, Composants, Connexions, Exigences, Scénario ;</li>
+  <li><strong>type</strong> : Paramètres, Ports, Variables, États, Transitions (chaque transition résumée sur sa ligne : <code>fail  Up → Down  rate failureRate</code>, <code>*</code> pour une transition globale, nombre de branches) ;</li>
+  <li><strong>composite</strong> : Ports, Composants, Connexions.</li>
+</ul>
+<p>Un clic sélectionne l'élément dans le texte. L'option <em>Link with Editor</em> suit le curseur.</p>
+
+<h2 id="format">13.5 Mise en forme</h2>
+<p>La mise en forme (<kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>F</kbd>, et tout enregistrement depuis un diagramme) produit le même texte que le générateur autonome :</p>
+<ul>
+  <li>un élément par ligne, blocs <code>{ … }</code> indentés de quatre espaces ;</li>
+  <li>les attributs d'une connexion sur sa ligne : <code>{ outage 0.005; loss 0.01; }</code> ;</li>
+  <li>les valeurs par défaut écrites explicitement (<code>simulation 2000 h;</code>, <code>repetitions 5;</code>, <code>= 0</code> d'un paramètre ou d'une variable) ;</li>
+  <li>les chaînes entre guillemets doubles, les noms qui sont des mots-clés entre guillemets ;</li>
+  <li>une ligne vide finale.</li>
+</ul>
+
+<h2 id="validation">13.6 Validation et corrections rapides</h2>
+<p>Les problèmes apparaissent pendant la frappe : soulignés dans le texte, marqués dans la marge et listés dans la vue <em>Problems</em>. Le validateur de l'éditeur reprend les règles du générateur qui ne dépendent que du fichier. Les autres (évaluation des paramètres, abstraction PRISM) apparaissent à la génération, sous forme de marqueurs sur le fichier. Les corrections rapides proposées :</p>
+<div class="tbl"><table>
+<thead><tr><th>Problème</th><th>Correction proposée</th></tr></thead>
+<tbody>
+<tr><td>symbole manquant (<code>;</code>, <code>}</code>, <code>)</code>…)</td><td>insertion du symbole juste après le dernier jeton écrit</td></tr>
+<tr><td>mot-clé employé comme nom</td><td>le mettre entre guillemets</td></tr>
+<tr><td>référence introuvable</td><td>noms proches (distance d'édition) ; pour un type, <em>Importer « lib.satjam »</em> si un fichier du dossier le déclare</td></tr>
+<tr><td>import introuvable</td><td>fichiers <code>.satjam</code> du dossier, les plus proches d'abord</td></tr>
+<tr><td>aucun état initial</td><td>ajouter <code>initial</code> à l'un des trois premiers états</td></tr>
+<tr><td>plusieurs états initiaux</td><td>supprimer le <code>initial</code> en trop</td></tr>
+<tr><td>type de port non déclaré</td><td>nature proche, ou ajout de <code>porttype X;</code> en tête du fichier</td></tr>
+<tr><td>réception sans port</td><td>ajouter <code>on <var>port</var></code> (ports d'entrée du type)</td></tr>
+<tr><td>inférence sans port d'entrée ou de sortie</td><td>ajouter <code>on <var>port</var></code> (ports du bon sens du type)</td></tr>
+<tr><td><code>infer</code> dans un type ordinaire</td><td>écrire <code>ai type</code></td></tr>
+<tr><td>taux ou délai manquant</td><td>insérer un paramètre du type, ou <code>1</code></td></tr>
+<tr><td>multiplicité &lt; 1</td><td>remplacer par 1</td></tr>
+<tr><td>perte hors de [0, 1], valeur négative</td><td>remplacer par une valeur valide</td></tr>
+<tr><td>chemin ou étiquette inconnus dans une exigence</td><td>chemins proches, étiquettes du type</td></tr>
+</tbody></table></div>
+<p>Le <a href="diagnostics.html">chapitre 15</a> donne la liste complète des messages.</p>
+
+<h2 id="conversion">13.7 Conversion des anciens fichiers</h2>
+<p>Un fichier XMI de SatJam 2.x s'ouvre directement : la ressource le convertit en texte en mémoire et ajoute les <code>import</code> nécessaires, déduits des références vers d'autres fichiers. Le fichier est réécrit au premier enregistrement. Pour convertir sans éditer : clic droit › <span class="menu">SatJam › Convertir au format texte</span>.</p>
+
+<h2 id="compagnons">13.8 Éditeurs PRISM et NED</h2>
+<div class="tbl"><table>
+<thead><tr><th>Éditeur</th><th>Extensions</th><th>Fonctions</th></tr></thead>
+<tbody>
+<tr><td>Prism Editor</td><td><code>.sm .pm .nm .prism .smg .csl .pctl .props</code></td><td>coloration, plan, validation syntaxique, correction des symboles manquants</td></tr>
+<tr><td>Ned Editor</td><td><code>.ned</code></td><td>coloration, plan, validation syntaxique, correction des symboles manquants</td></tr>
+</tbody></table></div>
+<p>Ils servent à relire la sortie de la génération et à compléter des copies des fichiers générés. Les fichiers du dossier <code>gen-…</code> sont écrasés à chaque génération.</p>
+</article>
+<nav class="pn" aria-label="Pages voisines"><a class="prev" href="diagrammes.html"><span>Précédent</span>12. Diagrammes Sirius</a><a class="next" href="cli.html"><span>Suivant</span>14. Ligne de commande</a></nav>
+<footer class="foot">SatJam 3.8.2 · IRIT (CNRS) — Université Toulouse – Jean Jaurès · Manuel de référence</footer>
+</main>
+</div>
+<script src="assets/doc.js"></script>
+</body>
+</html>

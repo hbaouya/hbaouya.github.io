@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Installation et projets · Manuel SatJam</title>
+<link rel="stylesheet" href="assets/doc.css">
+</head>
+<body>
+<input type="checkbox" id="navtoggle" class="navtoggle" aria-hidden="true">
+<header class="top">
+  <label for="navtoggle" class="burger" aria-label="Afficher le plan">☰</label>
+  <a class="brand" href="index.html">🛰️ Manuel SatJam <span>3.8.2</span></a>
+  <span class="top-note">Langage de modélisation · Sirius + Xtext · PRISM · OMNeT++</span>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Plan du manuel">
+<p class="side-group">Prise en main</p><ul>
+<li><a href="index.html">Accueil</a></li>
+<li><a href="installation.html" class="here" aria-current="page">Installation et projets</a></li>
+<li><a href="debutant.html">Guide débutant (5 TP)</a></li>
+</ul>
+<p class="side-group">Le langage</p><ul>
+<li><a href="structure.html">1. Fichiers, lexique, système</a></li>
+<li><a href="types.html">2. Types de composants</a></li>
+<li><a href="expressions.html">3. Expressions et actions</a></li>
+<li><a href="architecture.html">4. Architecture</a></li>
+<li><a href="exigences.html">5. Exigences et scénario</a></li>
+<li><a href="grammaire.html">6. Grammaire complète</a></li>
+</ul>
+<p class="side-group">Sémantique et génération</p><ul>
+<li><a href="semantique.html">7. Sémantique formelle</a></li>
+<li><a href="prism.html">8. Génération PRISM</a></li>
+<li><a href="uppaal.html">9. Génération UPPAAL</a></li>
+<li><a href="omnetpp.html">10. Génération OMNeT++</a></li>
+<li><a href="gnuradio.html">11. GNU Radio, rapport, comparaison</a></li>
+</ul>
+<p class="side-group">Outils</p><ul>
+<li><a href="diagrammes.html">12. Diagrammes Sirius</a></li>
+<li><a href="editeur.html">13. Éditeur texte</a></li>
+<li><a href="cli.html">14. Ligne de commande</a></li>
+<li><a href="diagnostics.html">15. Messages de diagnostic</a></li>
+<li><a href="uppaal-editeur.html">16. Éditeur UPPAAL</a></li>
+<li><a href="code.html">17. Génération de code</a></li>
+<li><a href="ia.html">18. Composants d&#x27;IA</a></li>
+<li><a href="tableaux.html">19. Tableaux de bord IoT (ThingsBoard)</a></li>
+</ul>
+<p class="side-group">Annexes</p><ul>
+<li><a href="exemples.html">A. Exemples commentés</a></li>
+<li><a href="glossaire.html">B. Glossaire et index</a></li>
+<li><a href="guide.html">C. Guide de modélisation (texte et Sirius)</a></li>
+<li><a href="tp.html">D. Travaux pratiques (13 TP)</a></li>
+<li><a href="xtext.html">E. Définition Xtext de SatJam</a></li>
+</ul>
+</nav>
+<main id="contenu">
+<article class="doc">
+<h1>Installation et projets</h1>
+<p class="lead">Cette page installe l'atelier SatJam dans Obeo Designer. Elle décrit aussi les fichiers d'un projet, leurs emplacements, et la construction du générateur autonome.</p>
+
+<h2 id="prerequis">Prérequis</h2>
+<div class="tbl"><table>
+<thead><tr><th>Logiciel</th><th>Rôle</th><th>Obligatoire</th></tr></thead>
+<tbody>
+<tr><td>Obeo Designer Community 12.0 (Eclipse 2025-09, Sirius 7.5, Java 21 inclus)</td><td>atelier graphique</td><td>oui (ou Eclipse Modeling Tools 2025-09 + Sirius 7.x)</td></tr>
+<tr><td>Xtext 2.40 (<em>Xtext Complete SDK</em>)</td><td>éditeur texte</td><td>oui</td></tr>
+<tr><td>Java 17 ou plus</td><td>générateur autonome <code>satjam-gen.jar</code></td><td>pour la ligne de commande</td></tr>
+<tr><td>PRISM 4.x (commande <code>prism</code> dans le <code>PATH</code>)</td><td>vérification des modèles générés</td><td>non (pour vérifier ; PRISM-games pour les jeux CSG)</td></tr>
+<tr><td>OMNeT++ 6 (<code>source &lt;omnetpp&gt;/setenv</code>)</td><td>simulation</td><td>non</td></tr>
+<tr><td>GNU Radio 3.10 (<code>grcc</code>)</td><td>chaîne de traitement du signal</td><td>non</td></tr>
+<tr><td>Python 3</td><td><code>compare.py</code></td><td>non</td></tr>
+</tbody></table></div>
+
+<h2 id="plugins">Les plugins</h2>
+<div class="tbl"><table>
+<thead><tr><th>Projet</th><th>Contenu</th></tr></thead>
+<tbody>
+<tr><td><code>fr.irit.satjam.model</code></td><td>métamodèle <code>satjam.ecore</code> et son code EMF (tenu à la main : ne pas le régénérer depuis le <code>.genmodel</code>)</td></tr>
+<tr><td><code>fr.irit.satjam.gen</code></td><td>générateur indépendant d'Eclipse : analyse, PRISM (CTMC, MDP, PTA, CSG), UPPAAL, OMNeT++, GNU Radio, rapport</td></tr>
+<tr><td><code>fr.irit.satjam.design</code></td><td>point de vue Sirius (<code>satjam.odesign</code>), assistants, menu et boutons <strong>SatJam</strong>, régénération automatique</td></tr>
+<tr><td><code>fr.irit.satjam.xtext</code></td><td>grammaire <code>SatJam.xtext</code>, ressource, portée, validation, mise en forme ; grammaires PRISM et NED pour relire les fichiers générés</td></tr>
+<tr><td><code>fr.irit.satjam.xtext.ide</code></td><td>coloration sémantique (indépendante de l'interface)</td></tr>
+<tr><td><code>fr.irit.satjam.xtext.ui</code></td><td>éditeurs SatJam, PRISM et NED : icônes, plan, corrections rapides, préférences de couleur</td></tr>
+<tr><td><code>fr.irit.satjam.uppaal</code></td><td>éditeur graphique UPPAAL, lancement de <code>verifyta</code> (<a href="uppaal-editeur.html">chapitre 16</a>)</td></tr>
+<tr><td><code>fr.irit.satjam.doc</code></td><td>ce manuel, intégré à l'aide d'Eclipse (<a href="#aide">ci-dessous</a>)</td></tr>
+<tr><td><code>fr.irit.satjam.sample</code></td><td>exemples (Galileo SAR, IoT LoRa) et bibliothèques <code>satjam-lib.satjam</code>, <code>iot-lib.satjam</code></td></tr>
+</tbody></table></div>
+
+<h2 id="etapes">Installation pas à pas</h2>
+<ol>
+  <li><strong>Xtext.</strong> <span class="menu">Help › Install New Software › Add…</span>, adresse <code>https://download.eclipse.org/modeling/tmf/xtext/updates/releases/2.40.0/</code>, cocher <strong>Xtext Complete SDK</strong>, redémarrer. Eclipse Modeling Tools 2025-09 contient déjà Xtext 2.40.</li>
+  <li><strong>Import.</strong> <span class="menu">File › Import › General › Existing Projects into Workspace</span>, dossier <code>satjam</code>. Importer les plugins ci-dessus, <em>sans</em> <code>fr.irit.satjam.sample</code>.</li>
+  <li><strong>Génération du langage.</strong> Clic droit sur <code>fr.irit.satjam.xtext/src/fr/irit/satjam/xtext/GenerateSatJamLanguages.mwe2</code> › <span class="menu">Run As › MWE2 Workflow</span>. Si la console propose de télécharger ANTLR, répondre <code>y</code>. Puis <span class="menu">Project › Clean… › Clean all projects</span>. La vue <em>Problems</em> doit être vide.</li>
+  <li><strong>Lancement.</strong> Clic droit sur <code>fr.irit.satjam.design</code> › <span class="menu">Run As › Eclipse Application</span>. Une seconde instance d'Eclipse démarre avec SatJam installé : c'est l'espace de travail de modélisation.</li>
+  <li><strong>Exemples</strong> (facultatif). Dans la seconde instance, importer <code>fr.irit.satjam.sample</code>. Son <code>representations.aird</code> rattache déjà les modèles et active le point de vue SatJam.</li>
+</ol>
+<div class="box note"><span class="lbl">ℹ️ Note.</span> La grammaire importe le métamodèle par <code>platform:/resource/fr.irit.satjam.model/model/satjam.ecore</code> : le projet <code>fr.irit.satjam.model</code> doit être ouvert dans l'espace de travail de développement pour que l'éditeur de grammaire résolve <code>satjam.ecore</code>.</div>
+
+<h2 id="aide">Le manuel dans l'aide d'Eclipse</h2>
+<p>Le plugin <code>fr.irit.satjam.doc</code> intègre ce manuel (chapitres, annexes, guide de modélisation, 13 TP, définition Xtext, tableaux de bord IoT) au système d'aide d'Eclipse :</p>
+<ul>
+  <li><span class="menu">Help › Help Contents</span> : livre <strong>Manuel SatJam</strong> dans la table des matières, avec une entrée par chapitre et par section ;</li>
+  <li><span class="menu">Help › Search</span> : recherche plein texte dans le manuel (l'index est construit par Eclipse au premier usage) ; onglet <em>Index</em> : un mot-clé par section ;</li>
+  <li><kbd>F1</kbd> (aide contextuelle) dans l'éditeur double vue, la vue <em>Animation SatJam</em> et la boîte <em>Générer…</em>, et le bouton <strong>?</strong> de la boîte <em>Générer le code…</em> : la vue <em>Help</em> s'ouvre sur les pages correspondantes.</li>
+</ul>
+<p><strong>Installer l'aide</strong> :</p>
+<ol>
+  <li>Dans l'espace de développement, <span class="menu">File › Import › Existing Projects into Workspace</span> : importer <code>fr.irit.satjam.doc</code> avec les autres plugins.</li>
+  <li>Lancer l'instance de modélisation comme d'habitude (<span class="menu">Run As › Eclipse Application</span>) : avec la configuration par défaut (<em>all workspace and enabled target plug-ins</em>), le plugin d'aide est inclus. Si la configuration liste les plugins un par un, cocher <code>fr.irit.satjam.doc</code> et <code>org.eclipse.help</code> dans l'onglet <em>Plug-ins</em>.</li>
+  <li>Pour une installation sans espace de développement : <span class="menu">File › Export › Deployable plug-ins and fragments</span>, plugin <code>fr.irit.satjam.doc</code>, puis copier le <code>.jar</code> obtenu dans le dossier <code>dropins/</code> d'Obeo Designer ou d'Eclipse et redémarrer.</li>
+</ol>
+<p><strong>Mettre l'aide à jour</strong> après une modification du manuel : <code>python3 docs/manuel/build.py --eclipse-help</code> régénère les pages (<code>html/</code>), la table des matières (<code>toc.xml</code>), l'aide contextuelle (<code>contexts.xml</code>) et l'index (<code>index.xml</code>) du plugin, puis <span class="menu">Refresh</span> (F5) dans Eclipse. Les sources du manuel sont dans <code>docs/manuel/src/</code> ; une page source commence par <code>&lt;!-- title: … --&gt;</code> et sa place dans le plan est donnée par la liste <code>NAV</code> de <code>build.py</code>.</p>
+<p>Structure du plugin, pour qui veut écrire sa propre aide : l'extension <code>org.eclipse.help.toc</code> déclare <code>toc.xml</code> (<code>primary="true"</code> : livre de premier niveau), <code>org.eclipse.help.contexts</code> déclare <code>contexts.xml</code> pour les identifiants du plugin <code>fr.irit.satjam.design</code> (classe <code>fr.irit.satjam.design.Help</code>, qui appelle <code>PlatformUI.getWorkbench().getHelpSystem().setHelp(contrôle, id)</code>), et <code>org.eclipse.help.index</code> déclare <code>index.xml</code>.</p>
+
+<h2 id="projet">Créer un projet de modélisation</h2>
+<p>Les assistants sont dans <span class="menu">File › New › Other… › SatJam — systèmes cyber-physiques</span> :</p>
+<div class="tbl"><table>
+<thead><tr><th>Assistant</th><th>Produit</th></tr></thead>
+<tbody>
+<tr><td><strong>Projet cyber-physique</strong></td><td>un <em>Modeling Project</em> générique contenant <code>&lt;modèle&gt;.satjam</code>, les bibliothèques <code>cps-lib.satjam</code>, <code>iot-lib.satjam</code> et <code>satjam-lib.satjam</code>, <code>representations.aird</code> (point de vue SatJam activé) et <code>docs/LISEZMOI.md</code>. La deuxième page propose le point de départ du modèle : modèle vide important <code>cps-lib</code>, l'un des seize cas d'usage ThingsBoard avec son tableau de bord (§ 19.8), le réservoir sous attaque, ou le brouillage Galileo SAR. Choisir un cas propose son nom comme nom de modèle. Option : <code>autogenerate</code>.</td></tr>
+<tr><td><strong>Modèle de système cyber-physique</strong></td><td>un fichier <code>.satjam</code> (<code>Systeme.satjam</code> par défaut) contenant <code>system <var>Nom</var> { … }</code>, avec <code>import "cps-lib.satjam";</code> (à défaut <code>satjam-lib.satjam</code>) si la bibliothèque est dans le dossier</td></tr>
+<tr><td><strong>Bibliothèque de types de composants</strong></td><td>un fichier <code>library <var>Nom</var> { … }</code></td></tr>
+</tbody></table></div>
+
+<h3 id="arbo">Arborescence d'un projet</h3>
+<pre><code class="sh">MonProjet/
+├── MonModele.satjam          # modèle système (texte, lu aussi par les diagrammes)
+├── satjam-lib.satjam         # bibliothèque : Satellite, Jammer, AntennaArray, NullingController…
+├── iot-lib.satjam            # bibliothèque IoT : capteurs, passerelles, satellites LEO…
+├── representations.aird      # session Sirius : diagrammes et liste des ressources
+├── docs/LISEZMOI.md
+└── gen-MonModele/            # sortie de la génération (recréée à chaque fois)
+    ├── prism/                # MonModele.sm|.nm|.prism (un seul fichier), propriétés, run_prism.sh
+    ├── uppaal/               # MonModele.xml, MonModele.q, MonModele-uppaal.html, run_uppaal.sh
+    ├── omnetpp/              # MonModele.ned, SatJamTypes.ned, Type.cc, Supervisor.cc,
+    │                         # SatJamRuntime.h, omnetpp.ini, build.sh, results/
+    ├── gnuradio/             # monmodele.grc, satjam_nulling.py, run_grc.sh, README.md
+    ├── report.md             # rapport : types, phases, exigences (sans valeurs), avertissements
+    ├── compare.py            # comparaison PRISM / OMNeT++
+    └── run_all.sh            # enchaîne simulation, vérification, comparaison</code></pre>
+<p>Le dossier de sortie est toujours <code>gen-<var>modèle</var>/</code>, à côté du fichier <code>.satjam</code>. Il est entièrement régénéré : n'y modifiez rien à la main.</p>
+
+<h3 id="session">La session Sirius (<code>.aird</code>)</h3>
+<ul>
+  <li>Un fichier n'a de diagrammes que s'il est rattaché à la session : clic droit sur <code>representations.aird</code> › <strong>Add Model</strong>. Une bibliothèque doit être dans la même session que les modèles qui l'importent.</li>
+  <li>Le point de vue s'active par clic droit sur le projet › <strong>Viewpoints Selection</strong> › <strong>SatJam</strong>.</li>
+  <li>Un projet ordinaire se convertit par clic droit › <span class="menu">Configure › Convert to Modeling Project</span>.</li>
+</ul>
+
+<h2 id="generer">Générer</h2>
+<p>Le menu et la barre d'outils <strong>SatJam</strong> proposent les commandes suivantes. Elles s'appliquent au fichier <code>.satjam</code> sélectionné ou au modèle du diagramme actif.</p>
+<div class="tbl"><table>
+<thead><tr><th>Commande</th><th>Sortie</th></tr></thead>
+<tbody>
+<tr><td>Générer…</td><td>boîte de dialogue : cibles, formalisme PRISM (CTMC, MDP, PTA, CSG), UPPAAL avec ou sans contraintes temporelles ; le choix est retenu pour le fichier</td></tr>
+<tr><td>Générer le modèle PRISM</td><td><code>prism/</code> + rapport</td></tr>
+<tr><td>Générer le modèle UPPAAL</td><td><code>uppaal/</code> + rapport</td></tr>
+<tr><td>Générer le code OMNeT++</td><td><code>omnetpp/</code> + rapport</td></tr>
+<tr><td>Générer le squelette GNU Radio</td><td><code>gnuradio/</code> + rapport</td></tr>
+<tr><td>Tout générer</td><td>les quatre, avec les options retenues</td></tr>
+<tr><td>Animer le modèle</td><td>ouvre la vue Animation SatJam : exécution pas à pas sur les diagrammes ouverts (<a href="diagrammes.html#animation">§ 12.6</a>)</td></tr>
+</tbody></table></div>
+<p>Aucune vérification n'est lancée pendant la conception ni à la génération : exécutez ensuite <code>prism/run_prism.sh</code>, <code>uppaal/run_uppaal.sh</code> ou <code>run_all.sh</code>. Les erreurs et avertissements de l'analyse deviennent des marqueurs de la vue <em>Problems</em> sur le fichier. Avec <code>autogenerate;</code> dans le modèle, chaque enregistrement d'un fichier <code>.satjam</code> du projet régénère, en arrière-plan, les modèles concernés : le fichier enregistré lui-même, ou un système qui l'importe.</p>
+
+<h2 id="jar">Générateur autonome</h2>
+<pre><code class="sh">cd satjam
+./build_gen.sh                     # compile fr.irit.satjam.gen, crée target/satjam-gen.jar, lance les contrôles
+java -jar fr.irit.satjam.gen/target/satjam-gen.jar modele.satjam [sortie]</code></pre>
+<p>Voir <a href="cli.html">Ligne de commande</a> pour toutes les options.</p>
+
+<h2 id="depannage">Dépannage</h2>
+<div class="tbl"><table>
+<thead><tr><th>Symptôme</th><th>Cause probable</th><th>Remède</th></tr></thead>
+<tbody>
+<tr><td>Pas de « New Representation »</td><td>pas de <code>.aird</code> ou modèle non rattaché</td><td>Convertir en <em>Modeling Project</em> ; <strong>Add Model</strong> ; <strong>Viewpoints Selection › SatJam</strong></td></tr>
+<tr><td>SatJam absent de <em>Viewpoints Selection</em></td><td><code>fr.irit.satjam.design</code> non chargé</td><td><span class="menu">Run Configurations › Plug-ins</span> : cocher les plugins <code>fr.irit.satjam.*</code> ; consulter <em>Error Log</em></td></tr>
+<tr><td>« Couldn't resolve reference to EPackage » dans <code>SatJam.xtext</code></td><td><code>fr.irit.satjam.model</code> fermé</td><td>ouvrir le projet, relancer le workflow MWE2</td></tr>
+<tr><td>Erreurs de compilation après mise à jour</td><td>code Xtext périmé</td><td>relancer <code>GenerateSatJamLanguages.mwe2</code>, puis <em>Clean all projects</em></td></tr>
+<tr><td>Le dossier <code>gen-…</code> n'apparaît pas</td><td>vue non rafraîchie</td><td><kbd>F5</kbd> sur le projet</td></tr>
+<tr><td><code>run_prism.sh</code> : « prism: command not found »</td><td>PRISM hors du <code>PATH</code></td><td><code>PRISM=/chemin/bin/prism ./run_prism.sh</code></td></tr>
+<tr><td><code>build.sh</code> : « OMNeT++ introuvable »</td><td>environnement OMNeT++ non chargé</td><td><code>source &lt;omnetpp&gt;/setenv</code></td></tr>
+</tbody></table></div>
+</article>
+<nav class="pn" aria-label="Pages voisines"><a class="prev" href="index.html"><span>Précédent</span>Accueil</a><a class="next" href="debutant.html"><span>Suivant</span>Guide débutant (5 TP)</a></nav>
+<footer class="foot">SatJam 3.8.2 · IRIT (CNRS) — Université Toulouse – Jean Jaurès · Manuel de référence</footer>
+</main>
+</div>
+<script src="assets/doc.js"></script>
+</body>
+</html>

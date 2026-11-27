@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>7. Sémantique formelle · Manuel SatJam</title>
+<link rel="stylesheet" href="assets/doc.css">
+</head>
+<body>
+<input type="checkbox" id="navtoggle" class="navtoggle" aria-hidden="true">
+<header class="top">
+  <label for="navtoggle" class="burger" aria-label="Afficher le plan">☰</label>
+  <a class="brand" href="index.html">🛰️ Manuel SatJam <span>3.8.2</span></a>
+  <span class="top-note">Langage de modélisation · Sirius + Xtext · PRISM · OMNeT++</span>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Plan du manuel">
+<p class="side-group">Prise en main</p><ul>
+<li><a href="index.html">Accueil</a></li>
+<li><a href="installation.html">Installation et projets</a></li>
+<li><a href="debutant.html">Guide débutant (5 TP)</a></li>
+</ul>
+<p class="side-group">Le langage</p><ul>
+<li><a href="structure.html">1. Fichiers, lexique, système</a></li>
+<li><a href="types.html">2. Types de composants</a></li>
+<li><a href="expressions.html">3. Expressions et actions</a></li>
+<li><a href="architecture.html">4. Architecture</a></li>
+<li><a href="exigences.html">5. Exigences et scénario</a></li>
+<li><a href="grammaire.html">6. Grammaire complète</a></li>
+</ul>
+<p class="side-group">Sémantique et génération</p><ul>
+<li><a href="semantique.html" class="here" aria-current="page">7. Sémantique formelle</a></li>
+<li><a href="prism.html">8. Génération PRISM</a></li>
+<li><a href="uppaal.html">9. Génération UPPAAL</a></li>
+<li><a href="omnetpp.html">10. Génération OMNeT++</a></li>
+<li><a href="gnuradio.html">11. GNU Radio, rapport, comparaison</a></li>
+</ul>
+<p class="side-group">Outils</p><ul>
+<li><a href="diagrammes.html">12. Diagrammes Sirius</a></li>
+<li><a href="editeur.html">13. Éditeur texte</a></li>
+<li><a href="cli.html">14. Ligne de commande</a></li>
+<li><a href="diagnostics.html">15. Messages de diagnostic</a></li>
+<li><a href="uppaal-editeur.html">16. Éditeur UPPAAL</a></li>
+<li><a href="code.html">17. Génération de code</a></li>
+<li><a href="ia.html">18. Composants d&#x27;IA</a></li>
+<li><a href="tableaux.html">19. Tableaux de bord IoT (ThingsBoard)</a></li>
+</ul>
+<p class="side-group">Annexes</p><ul>
+<li><a href="exemples.html">A. Exemples commentés</a></li>
+<li><a href="glossaire.html">B. Glossaire et index</a></li>
+<li><a href="guide.html">C. Guide de modélisation (texte et Sirius)</a></li>
+<li><a href="tp.html">D. Travaux pratiques (13 TP)</a></li>
+<li><a href="xtext.html">E. Définition Xtext de SatJam</a></li>
+</ul>
+</nav>
+<main id="contenu">
+<article class="doc">
+<h1>7. Sémantique formelle</h1>
+<p class="lead">Ce chapitre définit ce que <em>signifie</em> un modèle SatJam pour la vérification. Pour chaque phase, le modèle est une chaîne de Markov à temps continu (CTMC) obtenue par composition parallèle des automates des instances, synchronisés par les messages. Il précise aussi ce que l'abstraction conserve et ce qu'elle laisse à la simulation.</p>
+
+<h2 id="notations">7.1 Notations</h2>
+<dl class="defs">
+  <dt>Type <var>T</var></dt>
+  <dd>états <var>S<sub>T</sub></var> = {0, …, <var>n</var>−1} (ordre de déclaration), état initial <var>s⁰<sub>T</sub></var>, transitions <var>Δ<sub>T</sub></var>, paramètres <var>P<sub>T</sub></var>. Un type sans état a <var>S<sub>T</sub></var> = {Op}.</dd>
+  <dt>Phase <var>k</var></dt>
+  <dd>intervalle [<var>a<sub>k</sub></var>, <var>b<sub>k</sub></var>[ ; instances actives <var>I<sub>k</sub></var> ; connexions actives <var>C<sub>k</sub></var> ; valuation des paramètres <var>v<sub>k</sub></var>(<var>i</var>, <var>p</var>) ∈ ℝ ; liens <var>L<sub>k</sub></var> (<a href="architecture.html#aplatissement">§ 4.5</a>).</dd>
+  <dt>Expression constante</dt>
+  <dd>expression dont les identifiants sont des paramètres (ou <code>pi</code>). Sa valeur pour l'instance <var>i</var> en phase <var>k</var> est notée ⟦<var>e</var>⟧<sub><var>i</var>,<var>k</var></sub>.</dd>
+</dl>
+
+<h2 id="instance">7.2 Une instance isolée</h2>
+<div class="box rule"><span class="lbl">∑ Règle R1 (taux).</span> Pour toute transition <code>transition t from u to w rate λ</code> de <var>T</var>, avec λ<sub>i</sub> = ⟦λ⟧<sub><var>i</var>,<var>k</var></sub> &gt; 0 et une garde absente ou constante non nulle, la CTMC de l'instance <var>i</var> contient
+<span class="eq math">u ──λ<sub>i</sub>──▶ w</span>
+Sans <code>from</code>, la règle s'applique à chaque <var>u</var> ∈ <var>S<sub>T</sub></var>. Sans <code>to</code> (ou avec <code>to u</code>), <var>w</var> = <var>u</var> : c'est une boucle, sans effet sur la distribution, mais elle compte pour les synchronisations.</div>
+<div class="box rule"><span class="lbl">∑ Règle R2 (branches).</span> Si <var>t</var> a des branches <var>b</var> = 0…<var>m</var>−1, de cibles <var>w<sub>b</sub></var> et de probabilités <var>p<sub>b</sub></var> (la dernière sans <code>prob</code> valant 1 − Σ<sub>b'&lt;b</sub> <var>p<sub>b'</sub></var>), alors
+<span class="eq math">u ──λ<sub>i</sub>·p<sub>b</sub>──▶ w<sub>b</sub>   pour tout b tel que p<sub>b</sub> &gt; 0</span>
+avec la contrainte Σ<sub>b</sub> <var>p<sub>b</sub></var> = 1 (sinon : erreur « les probabilités des branches somment à … »).</div>
+<p>La disponibilité d'un composant réparable à deux états (TP 1) est le classique μ / (λ + μ) :</p>
+<span class="eq math">π(Up) · λ = π(Down) · μ,   π(Up) + π(Down) = 1   ⇒   π(Up) = μ / (λ + μ) = 0,5 / 0,51 ≈ 0,980392</span>
+
+<h2 id="sync">7.3 Composition et synchronisation par messages</h2>
+<p>Le modèle d'une phase est la composition parallèle, au sens de PRISM, des modules des instances actives. Les commandes sans étiquette s'entrelacent. Les commandes de même étiquette se synchronisent : le taux de la commande jointe est le <strong>produit</strong> des taux, et les issues se combinent.</p>
+<div class="box rule"><span class="lbl">∑ Règle R3 (émission stochastique).</span> Soit <var>t</var> une transition <code>rate</code> de l'instance <var>i</var> (ou l'une de ses branches) dont les actions contiennent <code>send p M(…)</code>. On calcule l'ensemble des <em>livraisons</em> <var>D</var>(<var>t</var>) :
+<ol>
+  <li>pour chaque lien actif (<var>i</var>, <var>p</var>) → (<var>j</var>, <var>q</var>) de <var>L<sub>k</sub></var> avec <var>j</var> ∈ <var>I<sub>k</sub></var>, si <var>T<sub>j</sub></var> a au moins une transition <code>receive M on q</code>, alors (<var>j</var>, <var>q</var>, <var>M</var>, σ) ∈ <var>D</var>(<var>t</var>), où σ est le produit des (1 − <code>loss</code>) des connexions traversées ;</li>
+  <li>récursivement, les <code>send</code> des transitions de réception de <var>j</var> prolongent la chaîne, ce qui permet de traverser les relais sans état, avec σ multiplié le long du chemin.</li>
+</ol>
+Si <var>D</var>(<var>t</var>) ne contient aucune instance modélisée, la commande de <var>i</var> reste sans étiquette (R1). Sinon, elle reçoit l'étiquette <code>a_<var>i</var>_<var>t</var></code> (<code>…_b<var>b</var></code> par branche), et chaque destinataire modélisé <var>j</var> reçoit, pour <strong>chaque</strong> état local <var>w</var>, une commande de même étiquette et de taux total 1 :</div>
+<div class="box rule"><span class="lbl">∑ Règle R4 (réception synchronisée).</span> Dans l'état <var>w</var> de <var>j</var>, on choisit la première transition <code>receive M on q</code> de source <var>w</var> dont la garde est constante non nulle (ou non constante, alors ignorée), puis à défaut la première transition globale.
+<ul>
+  <li>Aucune transition : <code>[a] s_j=w -&gt; 1.0 : true</code> (le message est ignoré).</li>
+  <li>Transition vers <var>w'</var> : <code>[a] s_j=w -&gt; σ : (s_j'=w') + (1−σ) : true</code> (le message est perdu avec 1 − σ). Si σ = 1, il ne reste que <code>1.0 : (s_j'=w')</code>.</li>
+  <li>Transition à branches : chaque issue <var>w<sub>b</sub></var> reçoit σ·<var>p<sub>b</sub></var>, et la perte 1 − σ reste sur place. Les issues de même cible sont fusionnées.</li>
+</ul>
+La synchronisation ajoute donc au saut λ de l'émetteur la réaction instantanée de chaque destinataire. Comme les destinataires ont une commande dans <em>tous</em> leurs états, l'émetteur n'est jamais bloqué.</div>
+<p>Exemple du TP 2 : l'émetteur émet à 360 h⁻¹, le récepteur se synchronise à la première trame et perd la synchronisation à 1 h⁻¹. Disponibilité : 360 / 361 ≈ 0,997230.</p>
+<pre><code class="prism">module M_sat
+  s_sat : [0..1] init 0;
+  [a_sat_tx] s_sat=0 -> r_sat_tx : true;            // tx
+endmodule
+module M_sol
+  s_sol : [0..1] init 0;
+  [a_sat_tx] s_sol=0 -> 1.0 : (s_sol'=1);           // rx
+  [a_sat_tx] s_sol=1 -> 1.0 : true;                 // ignore FRAME
+  [] s_sol=1 -> r_sol_lose : (s_sol'=0);            // lose
+endmodule</code></pre>
+<p>Avec <code>loss 0.1</code> sur la connexion, la première commande de <code>M_sol</code> devient <code>[a_sat_tx] s_sol=0 -&gt; 0.9 : (s_sol'=1) + 0.1 : true;</code>.</p>
+
+<h2 id="liens">7.4 Connexions avec coupures</h2>
+<div class="box rule"><span class="lbl">∑ Règle R5.</span> Toute connexion <var>c</var> ∈ <var>C<sub>k</sub></var> avec <code>outage</code> λ<sub>c</sub> &gt; 0 donne un module indépendant à deux états :
+<span class="eq math">up ──λ<sub>c</sub>──▶ down,   down ──μ<sub>c</sub>──▶ up</span>
+L'atome <code>c:up</code> vaut <code>l_c=0</code>, et <code>c:down</code> vaut <code>l_c=1</code>. Une connexion active sans coupure a <code>c:up</code> ≡ vrai. Une connexion inactive dans la phase a <code>c:up</code> ≡ faux.</div>
+<div class="box warn"><span class="lbl">⚠️ Approximation.</span> L'état du module de lien ne conditionne pas la livraison des messages dans PRISM : un message est supposé délivré, et le générateur l'indique par « coupures ignorées pour le message M dans PRISM ». Pour qu'une exigence tienne compte de la coupure, combinez-la : <code>"sol:up &amp; downlink:up"</code>. La simulation, elle, supprime réellement les messages pendant les coupures.</div>
+
+<h2 id="comptage">7.5 Abstraction de comptage</h2>
+<p>Une instance multiple <code>g[N]</code> de type <var>T</var> à <var>m</var> états produit naïvement <var>m<sup>N</sup></var> états : 2<sup>20</sup> = 1 048 576 pour 20 capteurs à deux états. Quand les copies sont interchangeables, on peut ne compter que <em>combien</em> de copies sont dans chaque état.</p>
+<div class="box rule"><span class="lbl">∑ Condition d'agrégation.</span> Dans la phase <var>k</var>, le groupe <var>g</var> est agrégé si aucune exigence ne désigne une copie précise (<code>g[j]:L</code>), si aucune copie n'est la cible d'un lien de <var>L<sub>k</sub></var>, et si les copies n'émettent que vers des instances simples. Sinon, chaque copie est un module <code>M_g_<var>j</var></code>.</div>
+<div class="box rule"><span class="lbl">∑ Règle R6 (comptage).</span> L'état du groupe est un vecteur <var>n</var> = (<var>n<sub>s</sub></var>)<sub><var>s</var>∈<var>S<sub>T</sub></var></sub> avec Σ<var>n<sub>s</sub></var> = <var>N</var>, et <var>n</var>(0) = <var>N</var>·𝟙<sub><var>s⁰</var></sub>. Chaque commande locale <var>u</var> ──λ──▶ <var>w</var> d'une copie devient
+<span class="eq math">n ──n<sub>u</sub>·λ──▶ n − e<sub>u</sub> + e<sub>w</sub>   (si n<sub>u</sub> &gt; 0)</span>
+Les copies étant indépendantes et identiques, la chaîne agrégée est une agrégation exacte (<em>lumpable</em>) de la chaîne produit. Toute exigence qui ne dépend que des effectifs (<code>g:L</code>, <code>g:L&gt;=k</code>) a la même valeur dans les deux. Le nombre d'états tombe à C(<var>N</var>+<var>m</var>−1, <var>m</var>−1) : 21 pour 20 copies à deux états.</div>
+<pre><code class="prism">module C_capteurs
+  n_capteurs_Ok : [0..20] init 20;
+  n_capteurs_Failed : [0..20] init 0;
+  [] n_capteurs_Ok>0 -> r_capteurs_report*n_capteurs_Ok : true;     // report (la passerelle n'est pas modélisée)
+  [] n_capteurs_Ok>0 -> r_capteurs_fail*n_capteurs_Ok : (n_capteurs_Ok'=n_capteurs_Ok-1) & (n_capteurs_Failed'=n_capteurs_Failed+1);
+  [] n_capteurs_Failed>0 -> r_capteurs_replace*n_capteurs_Failed : (n_capteurs_Failed'=n_capteurs_Failed-1) & (n_capteurs_Ok'=n_capteurs_Ok+1);
+endmodule</code></pre>
+<p>La passerelle, à un seul état et sans taux, n'a pas de module : l'émission <code>report</code> reste donc sans étiquette. Pour des copies indépendantes, la disponibilité « toutes en marche » vaut <var>q<sup>N</sup></var>, avec <var>q</var> = μ/(λ+μ) = 0,05/0,051. Pour 20 copies : <var>q</var><sup>20</sup> ≈ 0,672971, valeur du TP 5.</p>
+<div class="box warn"><span class="lbl">⚠️ Copies désignées.</span> Une exigence qui cite une copie précise (<code>capteurs[3]:up</code>) désactive l'agrégation de ce groupe dans toutes les phases : chaque copie redevient un module, et l'espace d'états grandit en <var>m<sup>N</sup></var>. Préférez <code>capteurs:up&gt;=k</code> quand c'est possible.</div>
+
+<h2 id="restrictions">7.6 Ce que l'abstraction ne conserve pas</h2>
+<div class="tbl"><table>
+<thead><tr><th>Élément</th><th>Traitement dans PRISM</th><th>Avertissement</th></tr></thead>
+<tbody>
+<tr><td>transition <code>timer</code> qui change d'état</td><td>supprimée</td><td>« transition temporisée t (délai déterministe) ignorée dans PRISM »</td></tr>
+<tr><td>réception jamais déclenchée par une émission <code>rate</code></td><td>supprimée</td><td>« réception M de i jamais déclenchée par un événement stochastique »</td></tr>
+<tr><td>taux ou probabilité qui dépend d'une variable</td><td>transition supprimée</td><td>« … dépend de « x » (non constant) : transition ignorée »</td></tr>
+<tr><td>garde non constante</td><td>supposée vraie</td><td>« garde … ignorée dans PRISM »</td></tr>
+<tr><td>variables, <code>emit</code>, champs de messages</td><td>absents</td><td>—</td></tr>
+<tr><td><code>latency</code>, <code>datarate</code></td><td>absents (réaction instantanée)</td><td>—</td></tr>
+<tr><td>coupure d'un lien pendant un message</td><td>message délivré</td><td>« coupures ignorées pour le message … »</td></tr>
+<tr><td>plusieurs messages reçus par la même instance pour un même événement</td><td>seul le premier est modélisé</td><td>« reçoit plusieurs messages pour un même événement »</td></tr>
+<tr><td>régime transitoire entre phases</td><td>chaque phase part de son état initial (<a href="exigences.html#mesure">§ 5.3</a>)</td><td>—</td></tr>
+</tbody></table></div>
+
+<h2 id="solveur">7.7 Pas de solveur pendant la conception</h2>
+<p>Depuis la version 3.4, ni l'éditeur, ni la génération, ni le rapport ne calculent de valeur : la vérification est lancée par l'utilisateur avec PRISM, PRISM-games ou UPPAAL. Le générateur garde un solveur CTMC interne, réservé à ses contrôles automatiques (<code>build_gen.sh</code>) :</p>
+<ol>
+  <li>exploration de l'espace atteignable du produit synchronisé, limitée à 200 000 états. Un groupe agrégé de plus de 50 000 configurations est laissé à PRISM ;</li>
+  <li>si la chaîne est irréductible et a au plus 1 500 états, résolution directe de π<var>Q</var> = 0, Σπ = 1, par élimination de Gauss ;</li>
+  <li>sinon, itération de puissance sur la chaîne uniformisée à partir de l'état initial, jusqu'à un écart maximal de 10⁻¹³, avec au plus 2·10⁶ itérations. La note « méthode itérative » apparaît alors dans le rapport.</li>
+</ol>
+<p><code>run_prism.sh</code> appelle PRISM avec <code>-gaussseidel -maxiters 1000000</code> pour une CTMC.</p>
+
+<h2 id="simulation">7.8 Sémantique de simulation</h2>
+<p>La simulation OMNeT++ exécute le modèle complet : délais exponentiels <code>exponential(3600/λ)</code> secondes, temporisations, gardes, variables, messages à champs, pertes, latences, coupures des liens et scénario. Ses règles d'exécution (armement, choix des réceptions, branches par <code>when</code>) sont décrites au <a href="types.html#transitions">§ 2.6</a>. Le code produit est décrit au <a href="omnetpp.html#runtime">§ 10.4</a>.</p>
+</article>
+<nav class="pn" aria-label="Pages voisines"><a class="prev" href="grammaire.html"><span>Précédent</span>6. Grammaire complète</a><a class="next" href="prism.html"><span>Suivant</span>8. Génération PRISM</a></nav>
+<footer class="foot">SatJam 3.8.2 · IRIT (CNRS) — Université Toulouse – Jean Jaurès · Manuel de référence</footer>
+</main>
+</div>
+<script src="assets/doc.js"></script>
+</body>
+</html>

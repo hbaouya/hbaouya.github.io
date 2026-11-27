@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>14. Ligne de commande · Manuel SatJam</title>
+<link rel="stylesheet" href="assets/doc.css">
+</head>
+<body>
+<input type="checkbox" id="navtoggle" class="navtoggle" aria-hidden="true">
+<header class="top">
+  <label for="navtoggle" class="burger" aria-label="Afficher le plan">☰</label>
+  <a class="brand" href="index.html">🛰️ Manuel SatJam <span>3.8.2</span></a>
+  <span class="top-note">Langage de modélisation · Sirius + Xtext · PRISM · OMNeT++</span>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Plan du manuel">
+<p class="side-group">Prise en main</p><ul>
+<li><a href="index.html">Accueil</a></li>
+<li><a href="installation.html">Installation et projets</a></li>
+<li><a href="debutant.html">Guide débutant (5 TP)</a></li>
+</ul>
+<p class="side-group">Le langage</p><ul>
+<li><a href="structure.html">1. Fichiers, lexique, système</a></li>
+<li><a href="types.html">2. Types de composants</a></li>
+<li><a href="expressions.html">3. Expressions et actions</a></li>
+<li><a href="architecture.html">4. Architecture</a></li>
+<li><a href="exigences.html">5. Exigences et scénario</a></li>
+<li><a href="grammaire.html">6. Grammaire complète</a></li>
+</ul>
+<p class="side-group">Sémantique et génération</p><ul>
+<li><a href="semantique.html">7. Sémantique formelle</a></li>
+<li><a href="prism.html">8. Génération PRISM</a></li>
+<li><a href="uppaal.html">9. Génération UPPAAL</a></li>
+<li><a href="omnetpp.html">10. Génération OMNeT++</a></li>
+<li><a href="gnuradio.html">11. GNU Radio, rapport, comparaison</a></li>
+</ul>
+<p class="side-group">Outils</p><ul>
+<li><a href="diagrammes.html">12. Diagrammes Sirius</a></li>
+<li><a href="editeur.html">13. Éditeur texte</a></li>
+<li><a href="cli.html" class="here" aria-current="page">14. Ligne de commande</a></li>
+<li><a href="diagnostics.html">15. Messages de diagnostic</a></li>
+<li><a href="uppaal-editeur.html">16. Éditeur UPPAAL</a></li>
+<li><a href="code.html">17. Génération de code</a></li>
+<li><a href="ia.html">18. Composants d&#x27;IA</a></li>
+<li><a href="tableaux.html">19. Tableaux de bord IoT (ThingsBoard)</a></li>
+</ul>
+<p class="side-group">Annexes</p><ul>
+<li><a href="exemples.html">A. Exemples commentés</a></li>
+<li><a href="glossaire.html">B. Glossaire et index</a></li>
+<li><a href="guide.html">C. Guide de modélisation (texte et Sirius)</a></li>
+<li><a href="tp.html">D. Travaux pratiques (13 TP)</a></li>
+<li><a href="xtext.html">E. Définition Xtext de SatJam</a></li>
+</ul>
+</nav>
+<main id="contenu">
+<article class="doc">
+<h1>14. Ligne de commande</h1>
+<p class="lead">Le générateur <code>satjam-gen.jar</code> fonctionne sans Eclipse. Il lit un fichier <code>.satjam</code> (texte ou ancien XMI) et ses bibliothèques, puis valide et génère. On peut l'intégrer à un script ou à une chaîne d'intégration continue.</p>
+
+<h2 id="construire">14.1 Construire</h2>
+<pre><code class="sh">cd satjam
+./build_gen.sh          # compile (Java 17+), crée fr.irit.satjam.gen/target/satjam-gen.jar,
+                        # puis lance les contrôles de cohérence sur fr.irit.satjam.sample</code></pre>
+
+<h2 id="usage">14.2 Usage</h2>
+<div class="syntax"><div class="hd">Synopsis</div><pre><code class="sh">java -jar satjam-gen.jar MODELE.satjam [SORTIE] [--prism] [--uppaal] [--omnet] [--gnuradio] [--watch]
+                         [--prism-type ctmc|mdp|pta|csg] [--uppaal-timed | --uppaal-untimed]
+java -jar satjam-gen.jar --to-text MODELE.satjam [FICHIER]
+java -jar satjam-gen.jar --simulate MODELE.satjam [--hours H] [--seed N] [--trace] [--sequence F.puml|.svg|.html] [--hide M1,M2 | --show-all]
+java -jar satjam-gen.jar MODELE.satjam [SORTIE] --code CIBLE:LANGAGE [--code-opt CLE=VALEUR]…
+java -jar satjam-gen.jar MODELE.satjam --code-trace FICHIER [--seed N] [--hours H]
+java -jar satjam-gen.jar --code-targets
+java -jar satjam-gen.jar MODELE.satjam --ai-report
+java -jar satjam-gen.jar MODELE.satjam --dashboard F.html [--dashboard-name D] [--control W[=V]@H]… [--period H] [--hours H] [--seed N]</code></pre></div>
+<div class="tbl"><table>
+<thead><tr><th>Argument</th><th>Effet</th></tr></thead>
+<tbody>
+<tr><td><code>MODELE.satjam</code></td><td>modèle système à générer ; ses <code>import</code> sont cherchés à partir de son dossier</td></tr>
+<tr><td><code>SORTIE</code></td><td>dossier de sortie ; défaut <code>gen-<var>MODELE</var></code> dans le dossier courant</td></tr>
+<tr><td><code>--prism-type <var>f</var></code></td><td>formalisme du modèle PRISM (<code>ctmc</code>, <code>mdp</code>, <code>pta</code>, <code>csg</code>) ; défaut : celui du modèle (<a href="prism.html#choix">§ 8.2</a>)</td></tr>
+<tr><td><code>--uppaal-timed</code>, <code>--uppaal-untimed</code></td><td>UPPAAL avec ou sans contraintes temporelles ; défaut : celui du modèle (<a href="uppaal.html">chapitre 9</a>)</td></tr>
+<tr><td><code>--prism</code>, <code>--uppaal</code>, <code>--omnet</code>, <code>--gnuradio</code></td><td>ne génère que ces cibles (cumulables) ; sans option, toutes. <code>report.md</code>, <code>compare.py</code> et <code>run_all.sh</code> sont toujours écrits.</td></tr>
+<tr><td><code>--watch</code></td><td>surveille le modèle et ses bibliothèques (toutes les secondes) et régénère à chaque modification ; <kbd>Ctrl</kbd>+<kbd>C</kbd> pour arrêter</td></tr>
+<tr id="simulate"><td><code>--simulate</code> [<code>--hours H</code>] [<code>--seed N</code>] [<code>--trace</code>] [<code>--sequence F</code>] [<code>--hide M1,M2</code> | <code>--show-all</code>]</td><td>exécute le modèle avec le simulateur pas à pas de l'animation (<a href="diagrammes.html#animation">§ 12.6</a>), jusqu'à <code>H</code> heures (par défaut, la durée <code>simulation</code>). Affiche la fraction du temps simulé où chaque exigence est vraie. <code>--trace</code> liste tous les événements. <code>--sequence</code> écrit le diagramme de séquence de l'exécution : <code>.puml</code> (PlantUML), <code>.svg</code> ou <code>.html</code> (rapport). Les messages périodiques sont masqués par défaut ; <code>--hide</code> donne une autre liste, <code>--show-all</code> les montre tous.</td></tr>
+<tr id="code"><td><code>--code <var>cible</var>:<var>langage</var></code> [<code>--code-opt <var>clé</var>=<var>valeur</var></code>]…</td><td>génère le code source de la cible (<code>stm32</code>, <code>rp2040</code>, <code>arduino</code>, <code>freertos</code>, <code>linux</code>, <code>windows</code>) dans le langage (<code>c</code>, <code>cpp</code>, <code>rust</code>, <code>ada</code>, <code>java</code>, <code>micropython</code>, <code>circuitpython</code>, <code>arduino</code>), avec ses fichiers de construction ; défaut <code>gen-<var>MODELE</var>/code-<var>cible</var>-<var>langage</var></code>. <code>--code-targets</code> liste les combinaisons, <code>--code-trace</code> écrit la trace de référence du simulateur (<a href="code.html">chapitre 17</a>)</td></tr>
+<tr id="ai-report"><td><code>--ai-report</code></td><td>rapport des composants d'IA : réseau, inférences, écart maximal de chaque sortie au contrat sur le domaine des entrées (<a href="ia.html">chapitre 18</a>)</td></tr>
+<tr id="dashboard"><td><code>--dashboard <var>F</var>.html</code> [<code>--dashboard-name D</code>] [<code>--control <var>widget</var>[=<var>valeur</var>]@<var>heures</var></code>]… [<code>--period H</code>]</td><td>simule le modèle et écrit la page HTML de relecture du tableau de bord <code>D</code> (par défaut le premier). Chaque <code>--control</code> actionne un widget de contrôle à l'heure donnée : <code>seuil=0.7@50</code> règle un curseur, <code>ouvrir@120</code> presse un bouton. <code>--period</code> est l'intervalle des relevés, en heures (par défaut, 1/2000 de la durée). Voir le <a href="tableaux.html#cli">§ 19.7</a> ; les tableaux de bord ne changent aucun fichier généré.</td></tr>
+<tr id="totext"><td><code>--to-text</code></td><td>écrit le modèle dans la syntaxe textuelle canonique, sur la sortie standard ou dans <code>FICHIER</code> ; convertit un ancien XMI ou normalise un fichier texte</td></tr>
+</tbody></table></div>
+
+<h2 id="sorties">14.3 Sorties et codes de retour</h2>
+<pre><code class="sh">$ java -jar satjam-gen.jar docs/tp/TP4_Brouillage.satjam --prism-type mdp --uppaal-untimed
+PRISM : MDP ; vérification à lancer avec les scripts générés (run_prism.sh, run_uppaal.sh)
+26 fichiers générés dans /home/…/gen-TP4_Brouillage</code></pre>
+<ul>
+  <li>Les avertissements s'affichent d'abord, un par ligne : <code>AVERTISSEMENT <var>Classe</var> <var>élément</var> : <var>message</var></code>.</li>
+  <li>Aucune valeur n'est calculée : lancez <code>prism/run_prism.sh</code>, <code>uppaal/run_uppaal.sh</code> ou <code>run_all.sh</code>.</li>
+  <li>Code de retour <strong>0</strong> : génération réussie.</li>
+  <li>Code <strong>1</strong> : modèle invalide (« Modèle invalide, rien n'a été généré : », suivi des lignes <code>- ERREUR …</code> et <code>- AVERTISSEMENT …</code>) ou échec d'écriture.</li>
+  <li>Code <strong>2</strong> : arguments manquants (affiche l'usage).</li>
+</ul>
+<pre><code class="sh">$ java -jar satjam-gen.jar --simulate --trace --hours 0.01 fr.irit.satjam.sample/GalileoSAR.satjam
+    0.0006 h  SEND       SAT_FRAME : E14.rf → RX.array.sat
+    0.0006 h  FIRE       E14.frame : Up
+    0.0006 h  DELIVER    SAT_FRAME reçu par RX.array.sat
+    0.0006 h  SEND       FRAME : RX.array.iq → RX.sar.iq
+    0.0006 h  FIRE       RX.array.rxFrame : Op
+    …
+$ java -jar satjam-gen.jar --simulate fr.irit.satjam.sample/GalileoSAR_Scenario.satjam --seed 2 --sequence galileo.html
+7132531 événements simulés sur 2000.0 h (graine 2)
+diagramme de séquence : galileo.html (8202 lignes, messages masqués : SAT_FRAME, FRAME)
+phase  exigence       temps vrai (sim.)
+0      D                      0.982010
+0      service                0.974646
+…</code></pre>
+<p>Ces fractions sont des mesures sur <em>une</em> exécution simulée, pas des résultats de vérification : la vérification se fait avec PRISM (<a href="prism.html#executer">§ 8.5</a>).</p>
+<div class="box note"><span class="lbl">ℹ️ Accents.</span> Si les accents s'affichent mal dans un terminal, ajoutez <code>-Dstdout.encoding=UTF-8</code> : <code>java -Dstdout.encoding=UTF-8 -jar satjam-gen.jar …</code>.</div>
+<div class="box tip"><span class="lbl">💡 Intégration continue.</span> Pour vérifier qu'un dépôt de modèles reste valide :
+<pre><code class="sh">for f in modeles/*.satjam; do
+  grep -q '^library' "$f" || java -jar satjam-gen.jar "$f" "/tmp/gen-$(basename "$f" .satjam)" --prism || exit 1
+done</code></pre></div>
+
+<h2 id="eclipse">14.4 Équivalents dans Eclipse</h2>
+<div class="tbl"><table>
+<thead><tr><th>Ligne de commande</th><th>Eclipse</th></tr></thead>
+<tbody>
+<tr><td><code>satjam-gen.jar m.satjam</code></td><td>menu SatJam › Tout générer (sortie <code>gen-m/</code> à côté du modèle)</td></tr>
+<tr><td><code>--prism</code> / <code>--omnet</code> / <code>--gnuradio</code></td><td>Générer le modèle PRISM / le code OMNeT++ / le squelette GNU Radio</td></tr>
+<tr><td><code>--watch</code></td><td><code>autogenerate;</code> dans le modèle</td></tr>
+<tr><td><code>--to-text</code></td><td>clic droit › SatJam › Convertir au format texte</td></tr>
+<tr><td><code>--simulate</code>, <code>--sequence</code></td><td>SatJam › Animer le modèle (vue Animation SatJam), onglet Diagramme de séquence › Exporter…</td></tr>
+</tbody></table></div>
+</article>
+<nav class="pn" aria-label="Pages voisines"><a class="prev" href="editeur.html"><span>Précédent</span>13. Éditeur texte</a><a class="next" href="diagnostics.html"><span>Suivant</span>15. Messages de diagnostic</a></nav>
+<footer class="foot">SatJam 3.8.2 · IRIT (CNRS) — Université Toulouse – Jean Jaurès · Manuel de référence</footer>
+</main>
+</div>
+<script src="assets/doc.js"></script>
+</body>
+</html>

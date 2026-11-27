@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>A. Exemples commentés · Manuel SatJam</title>
+<link rel="stylesheet" href="assets/doc.css">
+</head>
+<body>
+<input type="checkbox" id="navtoggle" class="navtoggle" aria-hidden="true">
+<header class="top">
+  <label for="navtoggle" class="burger" aria-label="Afficher le plan">☰</label>
+  <a class="brand" href="index.html">🛰️ Manuel SatJam <span>3.8.2</span></a>
+  <span class="top-note">Langage de modélisation · Sirius + Xtext · PRISM · OMNeT++</span>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Plan du manuel">
+<p class="side-group">Prise en main</p><ul>
+<li><a href="index.html">Accueil</a></li>
+<li><a href="installation.html">Installation et projets</a></li>
+<li><a href="debutant.html">Guide débutant (5 TP)</a></li>
+</ul>
+<p class="side-group">Le langage</p><ul>
+<li><a href="structure.html">1. Fichiers, lexique, système</a></li>
+<li><a href="types.html">2. Types de composants</a></li>
+<li><a href="expressions.html">3. Expressions et actions</a></li>
+<li><a href="architecture.html">4. Architecture</a></li>
+<li><a href="exigences.html">5. Exigences et scénario</a></li>
+<li><a href="grammaire.html">6. Grammaire complète</a></li>
+</ul>
+<p class="side-group">Sémantique et génération</p><ul>
+<li><a href="semantique.html">7. Sémantique formelle</a></li>
+<li><a href="prism.html">8. Génération PRISM</a></li>
+<li><a href="uppaal.html">9. Génération UPPAAL</a></li>
+<li><a href="omnetpp.html">10. Génération OMNeT++</a></li>
+<li><a href="gnuradio.html">11. GNU Radio, rapport, comparaison</a></li>
+</ul>
+<p class="side-group">Outils</p><ul>
+<li><a href="diagrammes.html">12. Diagrammes Sirius</a></li>
+<li><a href="editeur.html">13. Éditeur texte</a></li>
+<li><a href="cli.html">14. Ligne de commande</a></li>
+<li><a href="diagnostics.html">15. Messages de diagnostic</a></li>
+<li><a href="uppaal-editeur.html">16. Éditeur UPPAAL</a></li>
+<li><a href="code.html">17. Génération de code</a></li>
+<li><a href="ia.html">18. Composants d&#x27;IA</a></li>
+<li><a href="tableaux.html">19. Tableaux de bord IoT (ThingsBoard)</a></li>
+</ul>
+<p class="side-group">Annexes</p><ul>
+<li><a href="exemples.html" class="here" aria-current="page">A. Exemples commentés</a></li>
+<li><a href="glossaire.html">B. Glossaire et index</a></li>
+<li><a href="guide.html">C. Guide de modélisation (texte et Sirius)</a></li>
+<li><a href="tp.html">D. Travaux pratiques (13 TP)</a></li>
+<li><a href="xtext.html">E. Définition Xtext de SatJam</a></li>
+</ul>
+</nav>
+<main id="contenu">
+<article class="doc">
+<h1>Annexe A. Exemples commentés</h1>
+<p class="lead">Les exemples fournis avec SatJam, dans <code>fr.irit.satjam.sample</code>, couvrent l'ensemble du langage. Les valeurs ci-dessous viennent du générateur (solveur interne, identique à PRISM).</p>
+
+<h2 id="tp">A.1 Les cinq travaux pratiques</h2>
+<p>Les corrections sont dans <code>docs/tp/</code>. Les énoncés et explications sont dans le <a href="debutant.html#tp">guide débutant</a>.</p>
+<div class="tbl"><table>
+<thead><tr><th>TP</th><th>Notions</th><th>Résultats</th></tr></thead>
+<tbody>
+<tr><td>TP1_Satellite</td><td>type, états, <code>rate</code>, exigence</td><td><code>dispo</code> = 0.980392</td></tr>
+<tr><td>TP2_Liaison</td><td>ports, <code>send</code>/<code>receive</code>, synchronisation PRISM</td><td><code>synchro</code> = 0.997230</td></tr>
+<tr><td>TP3_Station</td><td>composite, ports de frontière, <code>outage</code>/<code>restore</code></td><td><code>service</code> = 0.975515</td></tr>
+<tr><td>TP4_Brouillage</td><td><code>inactive</code>, scénario, phases</td><td><code>nominal</code> = 0.952381 / 0.666667 / 0.952381</td></tr>
+<tr><td>TP5_IoT</td><td><code>porttype</code>, <code>[N]</code>, <code>loss</code>, comptage</td><td><code>tous</code> = 0.672971, <code>assez</code> = 0.993306</td></tr>
+</tbody></table></div>
+
+<h2 id="iot">A.2 IoT par satellite (<code>IoT_LoRaSat.satjam</code>)</h2>
+<pre><span class="fname">fr.irit.satjam.sample/IoT_LoRaSat.satjam</span><code class="sj">system IoT_LoRaSat "Réseau IoT par satellite : 50 capteurs LoRa, une passerelle, un satellite LEO et le serveur." {
+    import "iot-lib.satjam";
+    simulation 1000 h;
+    repetitions 3;
+    component capteurs[50] : Sensor;
+    component gw : Gateway;
+    component leo : LeoPass;
+    component serveur : NetworkServer;
+    connect lora: capteurs.uplink -> gw.lora { loss 0.05; latency 0.2; datarate 5470; }
+    connect montante: gw.sat -> leo.up { outage 0.01; restore 2; loss 0.02; latency 0.004; datarate 100000; }
+    connect descendante: leo.down -> serveur.sat { latency 0.03; }
+    requirement couverture "Au moins 45 capteurs et la chaîne passerelle–satellite" : "capteurs:up>=45 & gw:up & leo:visible & montante:up";
+    requirement capteurs_ok "Tous les capteurs en service" : "capteurs:up";
+    requirement passerelle "Passerelle en service" : "gw:up";
+    event "maintenance passerelle": at 500 h set repairRate of gw = 1;
+}</code></pre>
+<p>Ce qu'il faut remarquer :</p>
+<ul>
+  <li><strong>Bibliothèque.</strong> Les types viennent de <code>iot-lib.satjam</code>, qui déclare trois natures (<code>LORA</code>, <code>SAT</code>, <code>IP</code>) et quatre types. <code>LeoPass</code> modélise la visibilité intermittente d'un satellite LEO : passages de 10 min environ (<code>hideRate = 6</code>) toutes les 1,7 h environ (<code>passRate = 0.6</code>).</li>
+  <li><strong>Comptage.</strong> Les 50 capteurs n'émettent que vers la passerelle, une instance simple, et ne reçoivent rien : ils sont agrégés dans <code>C_capteurs</code> (51 configurations au lieu de 2<sup>50</sup>).</li>
+  <li><strong>Relais.</strong> L'émission <code>report</code> des capteurs se propage : la passerelle la relaie (<code>relay</code>) vers le satellite, qui la relaie (<code>forward</code>) vers le serveur. D'où l'action <code>a_capteurs_report</code> partagée par <code>C_capteurs</code>, <code>M_gw</code> et <code>M_leo</code>. Le serveur, sans état ni taux, n'a pas de module.</li>
+  <li><strong>Avertissement attendu.</strong> « coupures ignorées pour le message FORWARD dans PRISM » : la coupure de <code>montante</code> est prise en compte par l'atome <code>montante:up</code> de l'exigence, pas dans la livraison des messages.</li>
+  <li><strong>Scénario.</strong> La maintenance à 500 h quadruple le taux de réparation de la passerelle. Il y a donc deux phases.</li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th>Exigence</th><th>Phase 0 [0, 500 h[</th><th>Phase 1 [500, 1000 h[</th></tr></thead>
+<tbody>
+<tr><td><code>couverture</code></td><td>0.089700</td><td>0.090237</td></tr>
+<tr><td><code>capteurs_ok</code></td><td>0.371528</td><td>0.371528</td></tr>
+<tr><td><code>passerelle</code></td><td>0.992063</td><td>0.998004</td></tr>
+</tbody></table></div>
+<p><code>capteurs_ok</code> vaut <var>q</var><sup>50</sup> avec <var>q</var> = 0,05/0,051. <code>couverture</code> est faible parce que le satellite n'est visible que 9 % du temps (0,6/6,6) : le modèle montre que la contrainte de visibilité domine.</p>
+
+<h2 id="galileo">A.3 Récepteur Galileo SAR anti-brouillage (<code>GalileoSAR.satjam</code>)</h2>
+<p>C'est l'exemple de référence de l'article : un satellite Galileo émet vers une station composée d'un réseau à deux antennes, d'un contrôleur de nulling à MLP et d'un récepteur SAR. Un brouilleur s'allume et se déplace. Le contrôleur réagit et, s'il échoue, isole le brouilleur.</p>
+<pre><span class="fname">fr.irit.satjam.sample/GalileoSAR.satjam (extrait)</span><code class="sj">composite RX {
+    port rfSat in RF;
+    port rfJam in RF;
+    port stopOut out CONTROL;
+    component array : AntennaArray;
+    component mlp : NullingController {
+        satAngleDeg = E14.angleDeg;
+        jamPowerDbw = J1.powerDbw;
+        noiseDbw = RX.array.noiseDbw;
+        sinrThresholdDb = RX.sar.sinrThresholdDb;
+    }
+    component sar : SarReceiver;
+    connect satIn: rfSat -> array.sat;
+    connect jamIn: rfJam -> array.jam;
+    connect doa: array.doa -> mlp.doa;
+    connect weights: mlp.w -> array.w;
+    connect iq: array.iq -> sar.iq;
+    connect stop: mlp.stop -> stopOut;
+}
+connect downlink: E14.rf -> RX.rfSat { outage 0.005; restore 1.5; }
+connect jamming: J1.rf -> RX.rfJam;
+connect stopJ1: RX.stopOut -> J1.ctl;
+requirement D "Disponibilité du nulling (Safe ∪ Defended)" : "RX.mlp:nominal";
+requirement service : "RX.mlp:nominal & E14:up & downlink:up";</code></pre>
+<ul>
+  <li><strong>Références croisées</strong> : le contrôleur lit la géométrie et les puissances du satellite, du brouilleur et de l'antenne. Un <code>set powerDbw of J1</code> se propage à <code>RX.mlp.jamPowerDbw</code>.</li>
+  <li><strong>Double sémantique des branches</strong> (<a href="types.html#branches">§ 2.7</a>) : en simulation, <code>react</code> calcule un poids W₂ perturbé et teste <code>sinr &gt;= sinrThresholdDb</code>. Dans PRISM, la branche « défendu » a pour probabilité <code>psucc(…)</code> = 0,7188, la mesure certifiée de la région sûre.</li>
+  <li><strong>Relais sans état</strong> : <code>AntennaArray</code> reçoit <code>JAM_ON</code>/<code>JAM_UPDATE</code> du brouilleur et émet <code>DOA_ON</code>/<code>DOA_UPDATE</code> vers le contrôleur. PRISM suit cette chaîne : action <code>a_J1_start</code> partagée par <code>M_J1</code> et <code>M_RX_mlp</code>.</li>
+  <li><strong>Boucle de commande</strong> : <code>reset</code> et <code>recover</code> du contrôleur envoient <code>STOP</code> au brouilleur par <code>stopOut</code> → <code>J1.ctl</code>, ce qui le ramène à <code>Idle</code>.</li>
+  <li><strong>Configuration WorstCase</strong> : le paramètre <code>worstCase</code> du contrôleur produit une configuration OMNeT++ où l'erreur du MLP est maximale, à comparer à la borne de PRISM.</li>
+</ul>
+<p>Résultats (phase unique) : <code>D</code> = 0.965317, <code>service</code> = 0.952584 (PRISM 4.9). En simulation <code>WorstCase</code> (5 × 2000 h), <code>D</code> = 0.96612 ± 0.00157 : voir la comparaison complète au <a href="gnuradio.html#compare">§ 11.3</a>.</p>
+
+<h2 id="scenario">A.4 Scénario Galileo (<code>GalileoSAR_Scenario.satjam</code>)</h2>
+<p>Même architecture, plus deux événements : <code>at 700 h set powerDbw of J1 = -107</code> (brouilleur +3 dB) et <code>at 1400 h disconnect jamming</code> (brouilleur isolé). Trois phases :</p>
+<div class="tbl"><table>
+<thead><tr><th>Phase</th><th>Configuration</th><th><code>D</code></th><th><code>service</code></th></tr></thead>
+<tbody>
+<tr><td>0 [0, 700 h[</td><td>nominale</td><td>0.965317</td><td>0.952584</td></tr>
+<tr><td>1 [700, 1400 h[</td><td>brouilleur à −107 dBW : <code>psucc</code> passe de 0,7188 à 0,6408</td><td>0.959372</td><td>0.946718</td></tr>
+<tr><td>2 [1400, 2000 h[</td><td>liaison de brouillage coupée</td><td>1.000000</td><td>0.986810</td></tr>
+</tbody></table></div>
+<p>En phase 2, les messages du brouilleur n'atteignent plus le contrôleur. Les réceptions <code>attack</code> et <code>readapt</code> ne sont plus déclenchées, ce que signalent deux avertissements. Le contrôleur reste en <code>Safe</code>, d'où <code>D</code> = 1. <code>service</code> ne dépend plus que du satellite et de la liaison descendante : (1/1,01) × (1,5/1,505) ≈ 0,986810.</p>
+</article>
+<nav class="pn" aria-label="Pages voisines"><a class="prev" href="tableaux.html"><span>Précédent</span>19. Tableaux de bord IoT (ThingsBoard)</a><a class="next" href="glossaire.html"><span>Suivant</span>B. Glossaire et index</a></nav>
+<footer class="foot">SatJam 3.8.2 · IRIT (CNRS) — Université Toulouse – Jean Jaurès · Manuel de référence</footer>
+</main>
+</div>
+<script src="assets/doc.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>4. Architecture · Manuel SatJam</title>
+<link rel="stylesheet" href="assets/doc.css">
+</head>
+<body>
+<input type="checkbox" id="navtoggle" class="navtoggle" aria-hidden="true">
+<header class="top">
+  <label for="navtoggle" class="burger" aria-label="Afficher le plan">☰</label>
+  <a class="brand" href="index.html">🛰️ Manuel SatJam <span>3.8.2</span></a>
+  <span class="top-note">Langage de modélisation · Sirius + Xtext · PRISM · OMNeT++</span>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Plan du manuel">
+<p class="side-group">Prise en main</p><ul>
+<li><a href="index.html">Accueil</a></li>
+<li><a href="installation.html">Installation et projets</a></li>
+<li><a href="debutant.html">Guide débutant (5 TP)</a></li>
+</ul>
+<p class="side-group">Le langage</p><ul>
+<li><a href="structure.html">1. Fichiers, lexique, système</a></li>
+<li><a href="types.html">2. Types de composants</a></li>
+<li><a href="expressions.html">3. Expressions et actions</a></li>
+<li><a href="architecture.html" class="here" aria-current="page">4. Architecture</a></li>
+<li><a href="exigences.html">5. Exigences et scénario</a></li>
+<li><a href="grammaire.html">6. Grammaire complète</a></li>
+</ul>
+<p class="side-group">Sémantique et génération</p><ul>
+<li><a href="semantique.html">7. Sémantique formelle</a></li>
+<li><a href="prism.html">8. Génération PRISM</a></li>
+<li><a href="uppaal.html">9. Génération UPPAAL</a></li>
+<li><a href="omnetpp.html">10. Génération OMNeT++</a></li>
+<li><a href="gnuradio.html">11. GNU Radio, rapport, comparaison</a></li>
+</ul>
+<p class="side-group">Outils</p><ul>
+<li><a href="diagrammes.html">12. Diagrammes Sirius</a></li>
+<li><a href="editeur.html">13. Éditeur texte</a></li>
+<li><a href="cli.html">14. Ligne de commande</a></li>
+<li><a href="diagnostics.html">15. Messages de diagnostic</a></li>
+<li><a href="uppaal-editeur.html">16. Éditeur UPPAAL</a></li>
+<li><a href="code.html">17. Génération de code</a></li>
+<li><a href="ia.html">18. Composants d&#x27;IA</a></li>
+<li><a href="tableaux.html">19. Tableaux de bord IoT (ThingsBoard)</a></li>
+</ul>
+<p class="side-group">Annexes</p><ul>
+<li><a href="exemples.html">A. Exemples commentés</a></li>
+<li><a href="glossaire.html">B. Glossaire et index</a></li>
+<li><a href="guide.html">C. Guide de modélisation (texte et Sirius)</a></li>
+<li><a href="tp.html">D. Travaux pratiques (13 TP)</a></li>
+<li><a href="xtext.html">E. Définition Xtext de SatJam</a></li>
+</ul>
+</nav>
+<main id="contenu">
+<article class="doc">
+<h1>4. Architecture</h1>
+<p class="lead">L'architecture assemble des instances de types, éventuellement regroupées dans des composites, et les relie par des connexions entre ports. C'est la partie que représente le diagramme « Architecture SatJam ».</p>
+
+<h2 id="instances">4.1 Instances</h2>
+<div class="syntax"><div class="hd">Syntaxe</div><pre><code class="ebnf">ComponentInstance ::= 'component' Name ( '[' INT ']' )? ':' QualifiedName
+                        ( 'player' Name )? 'inactive'? STRING?
+                        ( '{' ParameterValue* '}' | ';' )</code></pre></div>
+<div class="tbl"><table>
+<thead><tr><th>Élément</th><th>Sens</th></tr></thead>
+<tbody>
+<tr><td><code>Name</code></td><td>nom unique dans le conteneur (système ou composite)</td></tr>
+<tr><td><code>player <var>p</var></code></td><td>joueur qui contrôle l'instance dans un jeu concurrent (CSG, <a href="prism.html#csg">§ 8.7</a>) ; sans effet sur les autres cibles</td></tr>
+<tr><td><code>[N]</code></td><td>multiplicité : N copies identiques (<a href="#multiples">§ 4.3</a>), N ≥ 1, défaut 1</td></tr>
+<tr><td><code>: Type</code></td><td>type de l'instance (<a href="structure.html#imports">résolution</a>) ; <code>Lib.Type</code> pour qualifier</td></tr>
+<tr><td><code>inactive</code></td><td>l'instance est éteinte au départ : pas de transitions, pas de messages, étiquettes fausses, jusqu'à un <code>activate</code> du scénario</td></tr>
+<tr><td><code>STRING</code></td><td>description</td></tr>
+<tr><td><code>{ … }</code></td><td>valeurs de paramètres propres à l'instance</td></tr>
+</tbody></table></div>
+<pre><code class="sj">component E14 : Satellite { angleDeg = 20; powerDbw = -155; }
+component J2 : Jammer inactive "brouilleur de réserve";
+component capteurs[50] : IoTLib.Sensor;</code></pre>
+
+<h2 id="valeurs">4.2 Valeurs de paramètres</h2>
+<div class="syntax"><div class="hd">Syntaxe</div><pre><code class="ebnf">ParameterValue ::= Name '=' Value ';'</code></pre></div>
+<p>Le nom est celui d'un paramètre du type de l'instance. La valeur est une expression constante : nombre, expression entre guillemets, ou référence à un paramètre d'une autre instance par son chemin depuis la racine.</p>
+<pre><code class="sj">composite RX {
+    component array : AntennaArray;
+    component mlp : NullingController {
+        satAngleDeg = E14.angleDeg;          // instance de la racine
+        jamPowerDbw = J1.powerDbw;
+        noiseDbw    = RX.array.noiseDbw;     // instance d'un composite
+        spacing     = "RX.array.spacing";    // même chose, entre guillemets
+        errorBound  = "0.5 * 0.68";          // expression
+    }
+}</code></pre>
+<div class="box rule"><span class="lbl">∑ Résolution des références.</span> Dans une valeur, un nom sans point désigne un paramètre de la même instance. <code><var>chemin</var>.<var>p</var></code> désigne le paramètre <var>p</var> de l'instance <var>chemin</var> (pour une instance multiple, de sa première copie). La valeur référencée est elle-même résolue (scénario, instance, défaut) dans la même phase. Un changement par <code>set</code> sur <code>E14.angleDeg</code> se propage donc à <code>mlp.satAngleDeg</code>. Les cycles sont détectés.</div>
+
+<h2 id="multiples">4.3 Instances multiples</h2>
+<p><code>component capteurs[N] : T;</code> crée N copies, numérotées de 0 à N−1, qui partagent le type et les valeurs de paramètres. Elles évoluent indépendamment.</p>
+<div class="tbl"><table>
+<thead><tr><th>Où</th><th>Comment on les désigne</th></tr></thead>
+<tbody>
+<tr><td>exigences</td><td><code>capteurs:up</code> (toutes), <code>capteurs:up&gt;=45</code> (au moins 45), <code>capteurs[3]:up</code> (une copie ; le groupe n'est alors pas agrégé par comptage)</td></tr>
+<tr><td>scénario</td><td><code>activate capteurs</code>, <code>set p of capteurs = v</code> : s'applique à toutes les copies</td></tr>
+<tr><td>OMNeT++</td><td>vecteur de sous-modules <code>capteurs[N]: T</code>, paramètres <code>Réseau.capteurs[*].p</code></td></tr>
+<tr><td>PRISM</td><td>un module par copie (<code>M_capteurs_3</code>), ou un module de comptage <code>C_capteurs</code> (<a href="semantique.html#comptage">§ 7.5</a>)</td></tr>
+</tbody></table></div>
+<h3 id="multconn">Connexions d'instances multiples</h3>
+<div class="tbl"><table>
+<thead><tr><th>Source</th><th>Cible</th><th>Liens réels</th><th>NED</th></tr></thead>
+<tbody>
+<tr><td>simple</td><td>simple</td><td>1</td><td>une connexion</td></tr>
+<tr><td>N copies</td><td>simple</td><td>N (concentration : chaque copie vers la cible)</td><td><code>for i=0..N-1 { a[i].p++ --&gt; … --&gt; b.q++; }</code></td></tr>
+<tr><td>simple</td><td>N copies</td><td>N (diffusion : la source vers chaque copie)</td><td><code>for i=0..N-1 { a.p++ --&gt; … --&gt; b[i].q++; }</code></td></tr>
+<tr><td>N copies</td><td>N copies</td><td>N (copie i vers copie i)</td><td><code>for i=0..N-1 { a[i].p++ --&gt; … --&gt; b[i].q++; }</code></td></tr>
+<tr><td>N copies</td><td>M ≠ N copies</td><td colspan="2">erreur : « instances multiples de tailles différentes »</td></tr>
+</tbody></table></div>
+<div class="box warn"><span class="lbl">⚠️ Composites.</span> Un port de frontière de composite ne se connecte pas à une instance multiple. Placez les copies et leurs correspondants dans le même conteneur.</div>
+
+<h2 id="composites">4.4 Composites</h2>
+<div class="syntax"><div class="hd">Syntaxe</div><pre><code class="ebnf">CompositeComponent ::= 'composite' Name ( 'player' Name )? STRING? '{'
+                         ( CompositePort | Component | Connection )*
+                       '}'
+CompositePort      ::= 'port' Name Direction Name STRING? ';'</code></pre></div>
+<p>Un composite regroupe des instances (et d'autres composites) derrière des <strong>ports de frontière</strong>. Il n'a pas de comportement propre : à l'analyse, la hiérarchie est aplatie en liens directs entre ports d'instances.</p>
+<pre><code class="sj">composite RX "Station de réception" {
+    port rfSat in RF;                       // entrée de la frontière
+    port stopOut out CONTROL;               // sortie de la frontière
+    component array : AntennaArray;
+    component mlp : NullingController;
+    connect satIn: rfSat -> array.sat;      // frontière (in)  → intérieur
+    connect stop:  mlp.stop -> stopOut;     // intérieur → frontière (out)
+    connect doa:   array.doa -> mlp.doa;    // intérieur → intérieur
+}
+connect downlink: E14.rf -> RX.rfSat;       // extérieur → frontière</code></pre>
+<div class="box rule"><span class="lbl">∑ Sens des ports de frontière.</span> Vu de l'intérieur, un port <code>in</code> de frontière se comporte comme une sortie : il est <em>source</em> des connexions intérieures. Un port <code>out</code> se comporte comme une entrée : il est <em>cible</em>. Vu de l'extérieur, c'est l'inverse, comme pour un port d'instance. Chaque port de frontière a au plus une connexion de chaque côté : prévoyez un port par flux.</div>
+<p>Le chemin d'une instance intérieure s'écrit avec des points : <code>RX.mlp</code>. Dans OMNeT++, chaque composite devient un module composé <code><var>Chemin</var>Composite</code> (<code>RXComposite</code>, <code>StationComposite</code>).</p>
+
+<h2 id="connexions">4.5 Connexions</h2>
+<div class="syntax"><div class="hd">Syntaxe</div><pre><code class="ebnf">Connection ::= 'connect' ( Name ':' )? QualifiedName '->' QualifiedName
+                 'disabled'? STRING?
+                 ( '{' ( 'outage'   Double ';' )?
+                       ( 'restore'  Double ';' )?
+                       ( 'loss'     Double ';' )?
+                       ( 'latency'  Double ';' )?
+                       ( 'datarate' Double ';' )?
+                   '}'
+                 | ';' )</code></pre></div>
+<h3 id="extremites">Extrémités</h3>
+<p>Une extrémité s'écrit <code><var>composant</var>.<var>port</var></code> pour un composant du même conteneur (instance ou composite), ou <code><var>port</var></code> pour un port de frontière du composite englobant. Une connexion va d'une sortie vers une entrée, au même niveau de hiérarchie, entre ports de même nature.</p>
+<h3 id="nom">Nom</h3>
+<p>Le nom est facultatif mais recommandé : il sert aux exigences (<code>downlink:up</code>), au scénario (<code>disconnect downlink</code>) et à l'identification des canaux. L'identifiant généré est le nom, préfixé par le chemin du composite s'il y a lieu (<code>station_entree</code>), ou <code>link</code> pour une connexion sans nom.</p>
+<h3 id="attributs">Attributs</h3>
+<p>Les attributs s'écrivent dans l'ordre ci-dessous. Tous sont facultatifs et valent 0 par défaut.</p>
+<div class="tbl"><table>
+<thead><tr><th>Attribut</th><th>Unité</th><th>Contrainte</th><th>Simulation</th><th>PRISM</th></tr></thead>
+<tbody>
+<tr><td><code>outage λ</code></td><td>h⁻¹</td><td>≥ 0 ; si &gt; 0, <code>restore</code> &gt; 0</td><td>coupures à intervalles exponentiels de taux λ</td><td>module <code>Link_<var>id</var></code> à deux états</td></tr>
+<tr><td><code>restore μ</code></td><td>h⁻¹</td><td>≥ 0</td><td>rétablissements de taux μ</td><td>idem</td></tr>
+<tr><td><code>loss p</code></td><td>probabilité</td><td>0 ≤ p ≤ 1</td><td>chaque message est perdu avec la probabilité p</td><td>chaque réception réussit avec 1 − p</td></tr>
+<tr><td><code>latency τ</code></td><td>s</td><td>≥ 0</td><td>délai de propagation τ</td><td>ignorée (pas de temps déterministe)</td></tr>
+<tr><td><code>datarate r</code></td><td>bit/s</td><td>≥ 0</td><td>délai de sérialisation <code>frameBits / r</code> (frameBits = 1024 par défaut)</td><td>ignorée</td></tr>
+</tbody></table></div>
+<p>Disponibilité stationnaire d'un lien avec coupures : μ / (λ + μ). <code>{ outage 0.01; restore 2; }</code> donne ainsi 2 / 2,01 ≈ 0,995.</p>
+<h3 id="disabled"><code>disabled</code></h3>
+<p>La connexion existe, mais elle est coupée au départ : aucun message ne passe et <code>c:up</code> est faux. Elle s'ouvre par <code>at <var>t</var> h connect <var>c</var>;</code>. Inversement, <code>disconnect</code> coupe une connexion active.</p>
+<h3 id="aplatissement">Aplatissement</h3>
+<div class="box rule"><span class="lbl">∑ Liens.</span> L'analyse suit chaque port de sortie d'instance à travers les connexions et les ports de frontière, jusqu'aux ports d'entrée d'instances. Chaque chemin forme un <em>lien</em> (source, port, cible, port, connexions traversées). Dans une phase, un lien n'existe que si toutes ses connexions sont actives. Sa probabilité de transmission est le produit des (1 − <code>loss</code>) traversés.</div>
+
+<h2 id="contraintes">4.6 Récapitulatif des contraintes</h2>
+<div class="tbl"><table>
+<thead><tr><th>Contrainte</th><th>Message</th></tr></thead>
+<tbody>
+<tr><td>noms d'instances, de composites et de connexions uniques par conteneur</td><td>« composant « x » en double », « connexion « c » en double »</td></tr>
+<tr><td>multiplicité ≥ 1</td><td>« multiplicité 0 : elle doit être ≥ 1 »</td></tr>
+<tr><td>même nature aux deux bouts</td><td>« types de ports différents : RF → DATA »</td></tr>
+<tr><td>sortie → entrée (avec la règle des frontières)</td><td>« la source doit être un port de sortie », « la cible doit être un port d'entrée »…</td></tr>
+<tr><td>pas de boucle sur un même port</td><td>« connexion d'un port à lui-même »</td></tr>
+<tr><td>même niveau de hiérarchie</td><td>« la source n'est pas au même niveau de hiérarchie »</td></tr>
+<tr><td>attributs dans leurs bornes</td><td>« probabilité de perte hors de [0, 1] », « valeur négative », « outageRate &gt; 0 exige restoreRate &gt; 0 »</td></tr>
+</tbody></table></div>
+<p>La liste complète figure au <a href="diagnostics.html">chapitre 15</a>.</p>
+</article>
+<nav class="pn" aria-label="Pages voisines"><a class="prev" href="expressions.html"><span>Précédent</span>3. Expressions et actions</a><a class="next" href="exigences.html"><span>Suivant</span>5. Exigences et scénario</a></nav>
+<footer class="foot">SatJam 3.8.2 · IRIT (CNRS) — Université Toulouse – Jean Jaurès · Manuel de référence</footer>
+</main>
+</div>
+<script src="assets/doc.js"></script>
+</body>
+</html>

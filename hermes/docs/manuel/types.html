@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>2. Types de composants · Manuel SatJam</title>
+<link rel="stylesheet" href="assets/doc.css">
+</head>
+<body>
+<input type="checkbox" id="navtoggle" class="navtoggle" aria-hidden="true">
+<header class="top">
+  <label for="navtoggle" class="burger" aria-label="Afficher le plan">☰</label>
+  <a class="brand" href="index.html">🛰️ Manuel SatJam <span>3.8.2</span></a>
+  <span class="top-note">Langage de modélisation · Sirius + Xtext · PRISM · OMNeT++</span>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Plan du manuel">
+<p class="side-group">Prise en main</p><ul>
+<li><a href="index.html">Accueil</a></li>
+<li><a href="installation.html">Installation et projets</a></li>
+<li><a href="debutant.html">Guide débutant (5 TP)</a></li>
+</ul>
+<p class="side-group">Le langage</p><ul>
+<li><a href="structure.html">1. Fichiers, lexique, système</a></li>
+<li><a href="types.html" class="here" aria-current="page">2. Types de composants</a></li>
+<li><a href="expressions.html">3. Expressions et actions</a></li>
+<li><a href="architecture.html">4. Architecture</a></li>
+<li><a href="exigences.html">5. Exigences et scénario</a></li>
+<li><a href="grammaire.html">6. Grammaire complète</a></li>
+</ul>
+<p class="side-group">Sémantique et génération</p><ul>
+<li><a href="semantique.html">7. Sémantique formelle</a></li>
+<li><a href="prism.html">8. Génération PRISM</a></li>
+<li><a href="uppaal.html">9. Génération UPPAAL</a></li>
+<li><a href="omnetpp.html">10. Génération OMNeT++</a></li>
+<li><a href="gnuradio.html">11. GNU Radio, rapport, comparaison</a></li>
+</ul>
+<p class="side-group">Outils</p><ul>
+<li><a href="diagrammes.html">12. Diagrammes Sirius</a></li>
+<li><a href="editeur.html">13. Éditeur texte</a></li>
+<li><a href="cli.html">14. Ligne de commande</a></li>
+<li><a href="diagnostics.html">15. Messages de diagnostic</a></li>
+<li><a href="uppaal-editeur.html">16. Éditeur UPPAAL</a></li>
+<li><a href="code.html">17. Génération de code</a></li>
+<li><a href="ia.html">18. Composants d&#x27;IA</a></li>
+<li><a href="tableaux.html">19. Tableaux de bord IoT (ThingsBoard)</a></li>
+</ul>
+<p class="side-group">Annexes</p><ul>
+<li><a href="exemples.html">A. Exemples commentés</a></li>
+<li><a href="glossaire.html">B. Glossaire et index</a></li>
+<li><a href="guide.html">C. Guide de modélisation (texte et Sirius)</a></li>
+<li><a href="tp.html">D. Travaux pratiques (13 TP)</a></li>
+<li><a href="xtext.html">E. Définition Xtext de SatJam</a></li>
+</ul>
+</nav>
+<main id="contenu">
+<article class="doc">
+<h1>2. Types de composants</h1>
+<p class="lead">Un type de composant décrit une famille d'objets : son interface (paramètres, ports), sa mémoire (variables) et son comportement (un automate à états et transitions). Toutes les instances d'un type partagent ce comportement. Seules les valeurs de paramètres changent d'une instance à l'autre.</p>
+
+<h2 id="decl">2.1 Déclaration</h2>
+<div class="syntax"><div class="hd">Syntaxe</div><pre><code class="ebnf">ComponentType ::= 'type' Name ( 'color' Name )? STRING? '{'
+                    ( Parameter | PortDecl | Variable | State | Transition )*
+                    ( 'init' Value ';' )?
+                  '}'</code></pre></div>
+<p>Les membres peuvent être mélangés dans n'importe quel ordre. La clause <code>init</code>, si elle existe, vient <strong>en dernier</strong>. Le nom du type devient le nom du module simple NED et de la classe C++ (<code><var>Type</var>.cc</code>) : c'est un identifiant, et il doit être unique dans le fichier.</p>
+<p>La couleur peint les instances du type dans les diagrammes. Valeurs reconnues : <code>light_blue light_orange light_yellow light_purple light_green light_red light_gray light_chocolate blue orange yellow purple green red gray white</code>. Défaut : <code>light_gray</code>. Une autre valeur est acceptée mais affichée en gris clair.</p>
+<pre><code class="sj">type Satellite color light_blue "Satellite Galileo émetteur" {
+    param failureRate = 0.001 unit "1/h" "taux de panne";
+    param repairRate  = 0.1   unit "1/h";
+    port rf out RF;
+    state Up initial tags up, nominal;
+    state Down tags down;
+    transition fail   from Up   to Down rate failureRate;
+    transition repair from Down to Up   rate repairRate;
+}</code></pre>
+
+<h2 id="param">2.2 Paramètres</h2>
+<div class="syntax"><div class="hd">Syntaxe</div><pre><code class="ebnf">Parameter ::= 'param' Name ( '=' Value )? ( 'unit' STRING )? STRING? ';'</code></pre></div>
+<ul>
+  <li><strong>Valeur par défaut</strong> : une expression constante. Elle peut citer d'autres paramètres du même type et <code>pi</code>, mais pas une fonction aléatoire. Sans <code>=</code>, la valeur est <code>0</code>.</li>
+  <li><strong>Unité</strong> : texte libre, documentaire (repris en commentaire dans le NED). Les unités qui ont un effet sont fixées par l'usage : un paramètre lu par <code>rate</code> est en h⁻¹, par <code>timer</code> en secondes.</li>
+  <li>Une instance peut redéfinir la valeur (<a href="architecture.html#valeurs">§ 4.2</a>), et un événement <code>set</code> du scénario peut la changer pour une phase (<a href="exigences.html#scenario">§ 5.4</a>).</li>
+</ul>
+<div class="box rule"><span class="lbl">∑ Valeur effective.</span> Pour une instance <var>i</var> et un paramètre <var>p</var>, dans une phase donnée : valeur fixée par le dernier <code>set</code> du scénario ; à défaut, valeur de l'instance ; à défaut, valeur par défaut du type. Les références sont évaluées récursivement : <code>p</code> désigne un paramètre de la même instance, <code>A.B.p</code> un paramètre d'une autre instance. Un cycle est une erreur (« dépendance circulaire entre paramètres »).</div>
+<p>Dans PRISM, chaque paramètre utilisé par un taux ou une probabilité devient une constante évaluée par phase. Dans OMNeT++, chaque paramètre devient un paramètre NED <code>double</code> réglé dans <code>omnetpp.ini</code>.</p>
+
+<h2 id="ports">2.3 Ports</h2>
+<div class="syntax"><div class="hd">Syntaxe</div><pre><code class="ebnf">PortDecl  ::= 'port' Name Direction Name STRING? ';'
+Direction ::= 'in' | 'out'</code></pre></div>
+<p>Le second nom est la <em>nature</em> du port (<code>RF</code>, <code>DATA</code>, <code>CONTROL</code> ou un <a href="structure.html#porttype"><code>porttype</code></a>). Un port <code>out</code> émet des messages (<code>send</code>). Un port <code>in</code> en reçoit (<code>receive … on</code>).</p>
+<pre><code class="sj">port rf  out RF   "émission vers le sol";
+port doa in  DATA;
+port ctl in  CONTROL;</code></pre>
+<p>Les instances n'écrivent pas leurs ports : chacune reçoit automatiquement un port par port déclaré dans son type, avec le même nom, la même direction et la même nature. Dans OMNeT++, un port devient un vecteur de portes (<code>output rf[];</code>), ce qui permet plusieurs connexions sur le même port. Un message envoyé sur un port part sur toutes ses connexions.</p>
+
+<h2 id="var">2.4 Variables</h2>
+<div class="syntax"><div class="hd">Syntaxe</div><pre><code class="ebnf">Variable ::= 'var' Name ( '=' Value )? STRING? ';'</code></pre></div>
+<p>Une variable est une mémoire réelle (<code>double</code>) de l'instance, modifiée par les actions (<code>x := e</code>). Sa valeur initiale, <code>0</code> par défaut, est une expression des paramètres. Elle est réinitialisée à chaque activation de l'instance.</p>
+<div class="box warn"><span class="lbl">⚠️ PRISM.</span> Les variables n'existent que dans la simulation. L'abstraction PRISM ne garde que l'état de l'automate. Une garde ou un taux qui dépend d'une variable est ignoré dans PRISM, avec un avertissement (<a href="semantique.html#restrictions">§ 7.6</a>). Une variable ne peut pas porter le nom d'un paramètre.</div>
+
+<h2 id="etats">2.5 États et étiquettes</h2>
+<div class="syntax"><div class="hd">Syntaxe</div><pre><code class="ebnf">State ::= 'state' Name 'initial'? ( 'tags' Name ( ',' Name )* )? STRING? ';'</code></pre></div>
+<ul>
+  <li>Un type qui a des états en a <strong>exactement un</strong> marqué <code>initial</code> : c'est l'état d'activation. Sans état initial, c'est une erreur, et la correction rapide propose d'ajouter <code>initial</code> à l'un des trois premiers états.</li>
+  <li>Les <strong>étiquettes</strong> (<code>tags</code>) donnent un sens aux états. Une exigence <code>sat:up</code> est vraie quand <code>sat</code> est dans un état qui porte l'étiquette <code>up</code>, ou dans l'état nommé <code>up</code>. Plusieurs états peuvent partager une étiquette : <code>nominal</code> couvre ainsi <code>Safe</code> et <code>Defended</code> dans le contrôleur de nulling.</li>
+  <li>Un état étiqueté <code>failed</code> est dessiné en rouge dans le diagramme de comportement.</li>
+  <li>Un type <strong>sans état</strong> (relais, antenne passive) reçoit un état implicite nommé <code>Op</code>. Il peut relayer des messages par des transitions globales <code>receive … do "send …"</code>. Il n'a pas de module PRISM, sauf s'il a des transitions <code>rate</code>, mais les messages qu'il relaie sont suivis jusqu'à leurs destinataires (<a href="semantique.html#sync">§ 7.3</a>).</li>
+</ul>
+<p>Dans les expressions du type, <code>in_<var>État</var></code> vaut 1 si l'instance est dans cet état, 0 sinon.</p>
+
+<h2 id="transitions">2.6 Transitions</h2>
+<div class="syntax"><div class="hd">Syntaxe</div><pre><code class="ebnf">Transition ::= 'transition' Name STRING?
+                 ( 'from' Name )?
+                 ( 'to' Name )?
+                 ( 'rate' Value?
+                 | 'timer' Value? ( 'delay' Value )?
+                 | 'receive' Name? ( 'on' Name )? )
+                 ( 'when' Value )?
+                 ( 'do' Value )?
+                 ( '{' Branch* '}' | ';' )</code></pre></div>
+<p>Les clauses suivent cet ordre : <code>from</code>, <code>to</code>, déclencheur, <code>when</code>, <code>do</code>. La grammaire tolère un déclencheur incomplet pour que l'édition reste possible. Le validateur exige ensuite le taux, le délai, ou le message et le port.</p>
+
+<h3 id="sourcecible">Source et cible</h3>
+<div class="tbl"><table>
+<thead><tr><th>Forme</th><th>Sens</th></tr></thead>
+<tbody>
+<tr><td><code>from A to B</code></td><td>de l'état <code>A</code> vers l'état <code>B</code></td></tr>
+<tr><td><code>from A to A</code> ou <code>from A</code> (sans <code>to</code>)</td><td>auto-boucle : l'état ne change pas, les actions s'exécutent (émission périodique, comptage)</td></tr>
+<tr><td><code>to B</code> (sans <code>from</code>)</td><td><em>transition globale</em> : possible depuis tout état</td></tr>
+<tr><td>ni <code>from</code> ni <code>to</code></td><td>globale et sans changement d'état (p. ex. suivi d'une mesure dans tout état)</td></tr>
+</tbody></table></div>
+
+<h3 id="declencheurs">Déclencheurs</h3>
+<div class="tbl"><table>
+<thead><tr><th>Déclencheur</th><th>Valeur</th><th>Unité</th><th>Sémantique</th><th>PRISM</th></tr></thead>
+<tbody>
+<tr><td><code>rate <var>λ</var></code></td><td>expression</td><td>h⁻¹</td><td>délai aléatoire de loi exponentielle de taux λ, tiré à l'entrée dans l'état source et après chaque franchissement</td><td>commande de taux λ (si λ est constant et &gt; 0)</td></tr>
+<tr><td><code>timer <var>d</var> [delay <var>d₀</var>]</code></td><td>expressions</td><td>s</td><td>délai déterministe <var>d</var>, ou aléatoire si l'expression l'est. Premier déclenchement après <var>d₀</var> (sinon <var>d</var>) à l'entrée dans l'état source. Réarmé avec <var>d</var> après chaque franchissement qui ne change pas d'état</td><td>ignorée (avertissement)</td></tr>
+<tr><td><code>receive <var>MSG</var> on <var>port</var></code></td><td>—</td><td>—</td><td>franchie à l'arrivée d'un message de nom <var>MSG</var> sur le port d'entrée <var>port</var> ; <code>msg.<var>champ</var></code> donne les champs du message</td><td>synchronisée sur l'émetteur, s'il est stochastique (<a href="semantique.html#sync">§ 7.3</a>)</td></tr>
+</tbody></table></div>
+<pre><code class="sj">transition fail  from Up to Down rate failureRate;
+transition tx    from On timer framePeriod delay "uniform(0, framePeriod)" do "send rf SAT_FRAME(power = powerDbw)";
+transition rx    from Waiting to Synced receive FRAME on rf when "msg.power > -160" do "count := count + 1";
+transition track receive DOA_UPDATE on doa do "jamAngle := msg.angle";</code></pre>
+
+<h3 id="garde">Garde <code>when</code></h3>
+<p>La garde est une expression booléenne (une valeur non nulle vaut vrai). Pour <code>rate</code> et <code>timer</code>, elle est évaluée à l'échéance : si elle est fausse, la transition n'est pas franchie et elle est réarmée. Pour <code>receive</code>, elle filtre les messages et peut lire <code>msg.<var>champ</var></code>.</p>
+<div class="box warn"><span class="lbl">⚠️ PRISM.</span> Une garde n'est prise en compte que si elle ne dépend que des paramètres. Une garde constante fausse supprime la transition. Une garde qui dépend de variables, de <code>now</code> ou du message est ignorée, avec un avertissement : la transition est alors considérée comme toujours possible.</div>
+
+<h3 id="choix">Choix de la transition à la réception</h3>
+<div class="box rule"><span class="lbl">∑ Règle.</span> À l'arrivée d'un message <var>MSG</var> sur le port <var>p</var>, l'instance active cherche d'abord, dans l'ordre de déclaration, une transition <code>receive <var>MSG</var> on <var>p</var></code> dont la source est l'état courant et dont la garde est vraie. Si elle n'en trouve pas, elle cherche une transition globale (sans <code>from</code>) de même déclencheur. Une seule transition est franchie. Sans transition applicable, le message est ignoré. Une instance inactive ignore tous les messages.</div>
+
+<h3 id="armement">Armement des transitions temporelles</h3>
+<ul>
+  <li>À l'activation et à chaque changement d'état, les transitions <code>rate</code> et <code>timer</code> de l'ancien état sont annulées. Celles du nouvel état, et les transitions globales à l'activation, sont armées avec leur premier délai (<var>d₀</var> si <code>delay</code> est donné).</li>
+  <li>Après un franchissement sans changement d'état, la transition est réarmée avec son délai normal.</li>
+  <li>Un taux nul ou négatif désarme la transition. Un taux est réévalué à chaque armement, ce qui permet <code>rate "base * (1 + in_Attacked)"</code> ou un paramètre modifié par le scénario.</li>
+</ul>
+
+<h2 id="branches">2.7 Branches</h2>
+<div class="syntax"><div class="hd">Syntaxe</div><pre><code class="ebnf">Branch ::= 'branch' ( 'to' Name )? ( 'prob' Value )? ( 'when' Value )? ( 'do' Value )? ';'</code></pre></div>
+<p>Une transition suivie d'un bloc <code>{ branch …; }</code> a plusieurs issues. La cible <code>to</code> de la transition est alors ignorée (avertissement) : ce sont les branches qui décident.</p>
+<div class="tbl"><table>
+<thead><tr><th>Clause</th><th>Utilisée par</th><th>Sens</th></tr></thead>
+<tbody>
+<tr><td><code>to <var>S</var></code></td><td>les deux</td><td>état d'arrivée ; absent : l'état ne change pas</td></tr>
+<tr><td><code>prob <var>p</var></code></td><td>PRISM, UPPAAL (branchpoint pondéré)</td><td>probabilité de l'issue. Expression constante des paramètres uniquement (évaluée par phase). Seule la <strong>dernière</strong> branche peut l'omettre : elle prend alors le complément 1 − Σ. La somme doit valoir 1.</td></tr>
+<tr><td><code>when <var>c</var></code></td><td>simulateur, OMNeT++, code généré</td><td>condition de l'issue. Les branches sont essayées dans l'ordre et la première dont la condition est vraie l'emporte. Une branche sans <code>when</code> est toujours vraie.</td></tr>
+<tr><td><code>do <var>a</var></code></td><td>tous (PRISM : seulement les <code>send</code>)</td><td>actions propres à l'issue, exécutées après celles de la transition</td></tr>
+</tbody></table></div>
+<div class="box rule"><span class="lbl">∑ Double lecture.</span> Une transition à branches a une sémantique <em>physique</em> en simulation : <code>when</code> calcule, par exemple, si le SINR obtenu dépasse le seuil. Elle a aussi une sémantique <em>probabiliste</em> dans PRISM : <code>prob</code> donne la probabilité de cette issue. C'est au modélisateur de les rendre cohérentes. Dans l'exemple Galileo, <code>prob</code> vaut <code>psucc(…)</code>, la mesure certifiée de la région où la condition <code>when "sinr &gt;= sinrThresholdDb"</code> est garantie. <code>compare.py</code> confronte ensuite les deux résultats.</div>
+<pre><code class="sj">transition react from Attacked rate reactionRate do "u := uniform(0, 1); sinr := …" {
+    branch to Defended prob "psucc(satAngleDeg, jamMinDeg, jamMaxDeg, satPowerDbw, jamPowerDbw, noiseDbw, processingGainDb, errorBound, spacing, sinrThresholdDb)"
+                       when "sinr >= sinrThresholdDb"
+                       do "send w WEIGHTS(re = w2re, im = w2im); emit reactOk 1";
+    branch to Failed do "send w WEIGHTS(re = 0, im = 0); emit reactOk 0";
+}</code></pre>
+<p>Dans la simulation, si aucune branche n'est applicable (toutes ont un <code>when</code> faux), l'état ne change pas.</p>
+<div class="box warn"><span class="lbl">⚠️ Branches sans <code>when</code>.</span> Si seules les probabilités sont écrites (<code>branch to A prob 0.8; branch to B;</code>), le simulateur, OMNeT++ et le code généré prennent <em>toujours</em> la première branche, alors que PRISM et UPPAAL tirent selon <code>prob</code> : les résultats divergent. SatJam l'avertit (« branches sans when »). Pour une issue purement aléatoire, tirez un nombre et répétez la probabilité dans la condition :</div>
+<pre><code class="sj">transition panne from Marche rate 0.01 do "u := uniform(0, 1)" {
+    branch to Mineure prob 0.8 when "u &lt; 0.8";
+    branch to Majeure;
+}</code></pre>
+
+<h2 id="init">2.8 Actions initiales</h2>
+<div class="syntax"><div class="hd">Syntaxe</div><pre><code class="ebnf">'init' Value ';'      // dernier membre du type</code></pre></div>
+<p>Ces actions s'exécutent à chaque activation de l'instance (au démarrage si elle est active, ou lors d'un événement <code>activate</code>). Elles viennent après l'initialisation des variables et l'armement des transitions. Elles servent par exemple à envoyer un premier message ou à tirer une valeur aléatoire :</p>
+<pre><code class="sj">type BrouilleurMobile color light_red {
+    param angleMinDeg = -60;
+    param angleMaxDeg = 60;
+    port rf out RF;
+    var angle = 0;
+    state Jamming initial tags active;
+    init "angle := uniform(angleMinDeg, angleMaxDeg); send rf JAM_ON(angle = angle)";
+}</code></pre>
+
+<h2 id="cps">2.9 Systèmes cyber-physiques : <code>invariant</code> et <code>flow</code></h2>
+<p>Un état peut porter une <strong>dynamique continue</strong> (<code>flow</code>) et un <strong>invariant</strong>. Avec les minuteries (échantillonnage), les messages (réseau), les taux (pannes, attaques) et les joueurs (attaquant, défense), cela permet de modéliser un système cyber-physique quelconque : procédé physique, capteurs, contrôleur, actionneurs, réseau et adversaire.</p>
+<pre><code class="satjam">type TankPlant {
+    param area = 1;  param qIn = 0.002;  param qOut = 0.001;  param hMax = 1.0;  param samplePeriod = 10;
+    port meas out MEAS;  port cmd in CMD;
+    var level = 0.5;
+    state Filling initial tags safe invariant "level &lt;= hMax" flow "level' = (qIn - qOut) / area";
+    state Draining tags safe invariant "level &gt;= 0.05" flow "level' = -qOut / area";
+    state Overflow tags hazard;
+    transition close from Filling to Draining receive CLOSE on cmd;
+    transition overflow from Filling to Overflow timer samplePeriod when "level &gt;= hMax";
+    transition sample timer samplePeriod do "send meas LEVEL(h = level)";
+}</code></pre>
+<ul>
+  <li><code>flow "x' = e; y' = f"</code> : dérivées par seconde des variables du type, tant que l'instance est dans l'état. Une variable sans équation reste constante.</li>
+  <li><code>invariant "condition"</code> : condition surveillée dans l'état. Elle ne force pas la sortie de l'état (c'est le rôle d'une transition gardée) : sa violation est comptée dans la statistique <code>invariant_<var>État</var></code> et signalée une fois.</li>
+  <li><code>integration 0.5;</code> (en-tête du système, attribut <em>Integration Step</em>) : pas d'intégration en secondes, 1 par défaut.</li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th>Cible</th><th>Traitement</th></tr></thead>
+<tbody>
+<tr><td>Simulateur, animation</td><td>intégration d'Euler au pas <code>integration</code> ; invariants vérifiés à chaque pas</td></tr>
+<tr><td>OMNeT++</td><td>minuterie <code>flowTimer</code> : <code>integrate(dt)</code> et <code>invariantHolds()</code> générés par type</td></tr>
+<tr><td>UPPAAL SMC</td><td>la variable devient une horloge à dérivée : invariant <code>v_x' == e</code> dans l'état, <code>v_x' == 0</code> ailleurs ; l'invariant de l'état devient une requête de probabilité de violation</td></tr>
+<tr><td>PRISM</td><td>abstraction discrète : la dynamique continue est ignorée (avertissement), les gardes sur ces variables sont levées</td></tr>
+</tbody></table></div>
+<p>La bibliothèque <code>cps-lib.satjam</code> fournit des types génériques (<code>TankPlant</code>, <code>Sensor</code>, <code>BangBangController</code>, <code>Valve</code>, <code>Gateway</code>, <code>Spoofer</code>, <code>Supervisor</code>) et <code>WaterTank.satjam</code> un exemple complet : régulation de niveau sous attaque par usurpation de mesures, avec l'attaquant en joueur (<code>player attaquant</code>). L'assistant de nouveau projet copie les deux fichiers.</p>
+
+<h2 id="identifiants">2.10 Identifiants disponibles dans un type</h2>
+<div class="tbl"><table>
+<thead><tr><th>Contexte</th><th>Paramètres</th><th>Variables</th><th><code>in_<var>S</var></code>, <code>now</code></th><th><code>msg.<var>f</var></code></th><th>Aléatoire</th></tr></thead>
+<tbody>
+<tr><td>défaut d'un paramètre</td><td>✓ (même type)</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>valeur initiale d'une variable</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
+<tr><td><code>rate</code>, <code>timer</code>, <code>delay</code></td><td>✓</td><td>✓ (simulation)</td><td>✓</td><td>—</td><td>✓ (simulation)</td></tr>
+<tr><td><code>when</code> d'une transition <code>rate</code>/<code>timer</code></td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>✓</td></tr>
+<tr><td><code>when</code> et <code>do</code> d'une réception (et de ses branches)</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td><code>do</code> d'une transition <code>rate</code>/<code>timer</code>, <code>init</code></td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>✓</td></tr>
+<tr><td><code>prob</code> d'une branche</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<p>La constante <code>pi</code> et les <a href="expressions.html#fonctions">fonctions prédéfinies</a> sont utilisables partout. Un identifiant inconnu est une erreur : « identifiant inconnu « x » ». Pour <code>msg.*</code> hors d'une réception, le message ajoute « (msg.* seulement dans une transition RECEIVE) ».</p>
+</article>
+<nav class="pn" aria-label="Pages voisines"><a class="prev" href="structure.html"><span>Précédent</span>1. Fichiers, lexique, système</a><a class="next" href="expressions.html"><span>Suivant</span>3. Expressions et actions</a></nav>
+<footer class="foot">SatJam 3.8.2 · IRIT (CNRS) — Université Toulouse – Jean Jaurès · Manuel de référence</footer>
+</main>
+</div>
+<script src="assets/doc.js"></script>
+</body>
+</html>
