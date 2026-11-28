@@ -11,10 +11,10 @@
   "links": {
     "repository": "",
     "updatesite": "updatesite/",
-    "download": "downloads/satjam.zip",
+    "download": "downloads/satjam-{version}.zip",
     "downloadLatest": "downloads/satjam-latest.zip",
-    "generatorJar": "downloads/satjam-gen.jar",
-    "updatesiteZip": "downloads/satjam-updatesite.zip",
+    "generatorJar": "downloads/satjam-gen-{version}.jar",
+    "updatesiteZip": "downloads/satjam-updatesite-{version}.zip",
     "languageDoc": "docs/satjam-langage-et-generation.html",
     "manual": "docs/manuel/index.html"
   },
@@ -58,7 +58,7 @@
         "Saddek Bensalem": "https://dblp.org/pid/01/5624.html"
       },
       "title": "Quantitative Assessment of Galileo SAR Satellite System Resilience to Jamming Attacks",
-      "venue": "IEEE NewCAS 2026",
+      "venue": "IEEE NewCas 2026",
       "year": 2026,
       "topic": "The Galileo search-and-rescue example shipped with SatJam: jammer, antenna array and nulling controller; availability of the SAR service under attack."
     },

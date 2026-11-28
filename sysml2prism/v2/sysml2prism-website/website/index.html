@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SysML2PRISM</title>
+<meta name="description" content="SysML2PRISM: translate SysML 1.6 / MARTE 1.2 activity diagrams drawn in Papyrus into the Deployment Activity Calculus and PRISM, verify reliability with PCTL, and animate the model live. Documentation, downloads and Eclipse update site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky top nav, compact hero (thesis + live screenshot), then documentation sections in a single column with wide figures and tables. */
+:root{
+  --bg:#f6f8fa; --surface:#ffffff; --ink:#122032; --muted:#4d5b6c; --line:#d8e0e8;
+  --accent:#0d6e8c; --accent-ink:#ffffff; --accent-soft:#e2f0f4;
+  --token:#d23a2a; --fired:#1f8a4c; --exc:#e07b12;
+  --code-bg:#0f1b29; --code-fg:#dbe6f0; --code-kw:#7cc7e8; --code-str:#f2b880; --code-cm:#7d8fa3;
+  --f-display:"Sora","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --nav-h:56px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c141e; --surface:#121d2a; --ink:#e4ebf2; --muted:#9aa9ba; --line:#243445;
+  --accent:#4fb6d6; --accent-ink:#06202a; --accent-soft:#14303d;
+  --token:#ff6b5a; --fired:#4cc97f; --exc:#ffa040;
+  --code-bg:#08111a; --code-fg:#dbe6f0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c141e; --surface:#121d2a; --ink:#e4ebf2; --muted:#9aa9ba; --line:#243445;
+  --accent:#4fb6d6; --accent-ink:#06202a; --accent-soft:#14303d;
+  --token:#ff6b5a; --fired:#4cc97f; --exc:#ffa040;
+  --code-bg:#08111a; --code-fg:#dbe6f0; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:600}
+h3{font-size:1.06rem;font-weight:600}
+p{margin:0}
+code,pre,kbd{font-family:var(--f-mono)}
+:not(pre)>code{overflow-wrap:anywhere;font-size:.88em;background:var(--accent-soft);padding:.1em .35em;border-radius:4px}
+.eyebrow{font:500 .75rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:var(--nav-h)}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.05rem var(--f-display);color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand svg{flex:none}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav li a{display:block;padding:6px 10px;border-radius:6px;color:var(--muted);text-decoration:none;font-size:.92rem;white-space:nowrap}
+.nav li a:hover{color:var(--ink);background:var(--accent-soft)}
+@media (max-width:760px){.nav .wrap{flex-wrap:wrap;gap:0;padding-block:8px}.nav ul{margin:0;width:100%}}
+
+/* hero */
+.hero{padding-block:56px 40px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--surface),var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.3rem);font-weight:700;letter-spacing:-.02em}
+.hero h1 span{color:var(--accent)}
+.lede{font-size:1.12rem;color:var(--muted);max-width:34em;margin-top:16px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{filter:brightness(1.06)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}
+.badge{font:500 .76rem/1 var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--surface)}
+.shot{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);box-shadow:0 18px 40px -24px rgba(10,30,50,.45)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:.82rem;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:32px}.hero{padding-block:36px 32px}}
+
+/* sections */
+section{padding-block:64px;border-bottom:1px solid var(--line)}
+.head{display:grid;gap:10px;margin-bottom:28px;max-width:44em}
+.head p{color:var(--muted)}
+
+/* pipeline */
+.pipe{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding-bottom:6px}
+.stage{flex:1 0 150px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:6px;align-content:start}
+.stage b{font:600 .95rem var(--f-display)}
+.stage small{color:var(--muted);font-size:.82rem;line-height:1.45}
+.stage .tag{font:500 .7rem var(--f-mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.arrow{flex:0 0 36px;display:grid;place-items:center;color:var(--muted)}
+.arrow span{font:500 .62rem var(--f-mono);writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.05em}
+.check{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.92rem;color:var(--muted)}
+.check strong{color:var(--ink)}
+
+/* features */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:8px;align-content:start}
+.feat .ic{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.feat p{color:var(--muted);font-size:.93rem}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.gallery button{all:unset;cursor:zoom-in;display:block;min-width:0}
+.gallery figure{margin:0}
+.gallery img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.gallery figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+.gallery figcaption b{color:var(--ink);font-weight:600;display:block}
+dialog{border:0;padding:0;background:transparent;max-width:min(1400px,96vw)}
+dialog::backdrop{background:rgba(5,12,20,.82)}
+dialog img{display:block;max-width:100%;max-height:86vh;border-radius:8px}
+dialog p{color:#e4ebf2;font-size:.9rem;margin-top:8px}
+dialog form{position:absolute;top:8px;right:8px}
+dialog form button{border:0;border-radius:6px;padding:6px 10px;background:#fff;color:#122032;font-weight:600;cursor:pointer}
+
+/* animation */
+.anim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.anim .gif{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px;max-height:560px;overflow:auto}
+.anim .gif img{display:block;margin:0 auto}
+.legend{display:grid;gap:10px;margin:18px 0}
+.legend div{display:flex;gap:10px;align-items:center;font-size:.94rem}
+.sw{width:14px;height:14px;border-radius:3px;flex:none}
+ul.plain{margin:0;padding-left:1.1em;color:var(--muted);display:grid;gap:6px}
+ul.plain strong{color:var(--ink)}
+@media (max-width:860px){.anim{grid-template-columns:1fr}}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .78rem var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+.pill{display:inline-block;font:500 .74rem var(--f-mono);padding:3px 8px;border-radius:999px}
+.pill.orig{background:color-mix(in srgb,var(--fired) 16%,transparent);color:var(--fired)}
+.pill.rec{background:color-mix(in srgb,var(--exc) 18%,transparent);color:var(--exc)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+
+/* code */
+pre{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:.82rem;line-height:1.55}
+pre .k{color:var(--code-kw)} pre .s{color:var(--code-str)} pre .c{color:var(--code-cm)}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 .78rem var(--f-mono);color:var(--muted);margin-bottom:8px}
+.copy{font:500 .75rem var(--f-mono);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:4px 8px;cursor:pointer}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.num{border-top:3px solid var(--accent);background:var(--surface);border-radius:0 0 10px 10px;padding:16px 18px;display:grid;gap:6px;align-content:start}
+.num b{font:600 1.7rem var(--f-display);font-variant-numeric:tabular-nums}
+.num span{color:var(--muted);font-size:.9rem}
+
+/* install */
+.steps{counter-reset:s;display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font:600 .85rem var(--f-display)}
+.url{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.url code{font-size:.85rem;word-break:break-all}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.dl a{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--ink)}
+.dl a:hover{border-color:var(--accent)}
+.dl small{color:var(--muted);font-size:.82rem}
+
+footer{padding-block:36px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="var(--accent)"/><path d="M7 8h5v4H7zM14 14h5v4h-5z" fill="var(--accent-ink)"/><path d="M12 10h4v4" stroke="var(--accent-ink)" stroke-width="1.6" fill="none"/></svg>
+      SysML2PRISM
+    </a>
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#screenshots">Screenshots</a></li>
+      <li><a href="#animation">Animation</a></li>
+      <li><a href="#examples">Examples</a></li>
+      <li><a href="#documentation">Documentation</a></li>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#publication">Publication</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Eclipse plugin suite · Papyrus 7.1</p>
+      <h1 style="margin-top:12px">From SysML/MARTE activity diagrams to <span>PRISM</span> reliability proofs</h1>
+      <p class="lede">Draw an activity diagram in Papyrus with the official SysML 1.6 and MARTE 1.2 profiles, press one button, and get the Deployment Activity Calculus terms, a PRISM DTMC with its PCTL properties, a bisimulation proof that the translation is sound, and a live animation on the diagram itself.</p>
+      <div class="cta">
+        <a class="btn primary" href="#install">Install from the update site</a>
+        <a class="btn" href="#downloads">Downloads</a>
+        <a class="btn" href="#documentation">Documentation</a>
+      </div>
+      <div class="badges">
+        <span class="badge">Eclipse 2025-06</span><span class="badge">Papyrus 7.1.0</span><span class="badge">SysML 1.6</span><span class="badge">MARTE 1.2.3</span><span class="badge">QVTo</span><span class="badge">Acceleo 3</span><span class="badge">Xtext 2.39</span><span class="badge">Java 21</span>
+      </div>
+    </div>
+    <figure class="shot">
+      <img src="assets/img/4-animation-step-4.jpg" width="1600" height="1000" alt="Papyrus with the ACC activity diagram being animated: the current token is highlighted on a merge node, and the Animation view below shows the PlantUML source and the co-simulated PRISM state.">
+      <figcaption>Step 4 of the Adaptive Cruise Control animation, on the Papyrus diagram and in the Animation view.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+<section id="overview">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Overview</p>
+      <h2>One chain, every step checked</h2>
+      <p>SysML2PRISM implements, updates and extends the approach of Baouya et al. (Reliability Engineering and System Safety, 2016). Each stage is a real model transformation, and every generated text is parsed again by its Xtext grammar before it is used.</p>
+    </div>
+    <div class="pipe" role="list" aria-label="Transformation chain">
+      <div class="stage" role="listitem"><span class="tag">Input</span><b>SysML / MARTE model</b><small>Papyrus activity diagram with «Block», «Allocate», «HwProcessor», «HwBus», «GaStep», «Probability»</small></div>
+      <div class="arrow" aria-hidden="true"><span>QVTo R1–R8</span></div>
+      <div class="stage" role="listitem"><span class="tag">Calculus</span><b>DAC model</b><small>One term per node: ı ⊙ ⊗ a a!v a?v D M J F Ex, plus processors, buses and allocations</small></div>
+      <div class="arrow" aria-hidden="true"><span>Acceleo</span></div>
+      <div class="stage" role="listitem"><span class="tag">Text</span><b><code>.dac</code> terms</b><small>The paper's notation, opened in the DAC Xtext editor</small></div>
+      <div class="arrow" aria-hidden="true"><span>QVTo Γ0–Γ9</span></div>
+      <div class="stage" role="listitem"><span class="tag">Target</span><b>PRISM model</b><small>DTMC modules, labels, constants; Acceleo writes <code>.prism</code> and <code>.props</code></small></div>
+      <div class="arrow" aria-hidden="true"><span>check</span></div>
+      <div class="stage" role="listitem"><span class="tag">Verify</span><b>PCTL + bisimulation</b><small>Built-in DTMC checker, strong bisimulation M<sub>A</sub> ∼ M<sub>P</sub>, deployment exploration</small></div>
+    </div>
+    <div class="check">
+      <span><strong>17</strong> plugin bundles, one feature, one p2 update site</span>
+      <span><strong>15</strong> OSGi tests of the chain</span>
+      <span><strong>3</strong> workbench UI tests driving real Eclipse + Papyrus</span>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Features</p>
+      <h2>What the plugin adds to Papyrus</h2>
+    </div>
+    <div class="grid">
+      <article class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3l11 7-11 7z"/></svg></div><h3>Generate DAC &amp; PRISM code</h3><p>A button on the main toolbar, in the <em>SysML2PRISM</em> menu and in the Model Explorer and diagram context menus. It saves the model, writes <code>.dac</code>, <code>.prism</code>, <code>.props</code> and <code>.dacxmi</code>, and opens the editors.</p></article>
+      <article class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h12v12H4zM7 8h6M7 12h4"/></svg></div><h3>DAC editor</h3><p>Xtext editor for the DAC terms of Table 3 with the paper's symbols, semantic colouring, validation (probabilities, decision sums, single ı, unreachable terms) and an outline with one icon per term kind.</p></article>
+      <article class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 5L3 10l4 5M13 5l4 5-4 5"/></svg></div><h3>PRISM editor</h3><p>For <code>.prism .pm .nm .sm .props .pctl .csl</code>: highlighting, outline with icons, content assist, and checks for unknown identifiers, foreign assignments and DTMC probability sums ≠ 1.</p></article>
+      <article class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M8 7l5 3-5 3z" fill="currentColor"/></svg></div><h3>Live animation</h3><p>Play, pause, step, go back or pick an outcome yourself, at 0.5 to 10 steps/s. Each step is drawn on the Papyrus diagram and in PlantUML, while the generated PRISM program is co-simulated.</p></article>
+      <article class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10l4 4 8-9"/></svg></div><h3>Soundness check</h3><p><em>Verify</em> builds the DTMC of the DAC semantics and the DTMC of the generated PRISM program and proves them strongly bisimilar, the paper's lemma, then evaluates every PCTL property.</p></article>
+      <article class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="5" height="5"/><rect x="12" y="3" width="5" height="5"/><rect x="7.5" y="12" width="5" height="5"/><path d="M5.5 8v2h9V8M10 10v2"/></svg></div><h3>Deployment exploration</h3><p>Evaluates every allocation of blocks to processors with Eq. 2–4 (mips, workload, failure rate λ, bus probability) and ranks them by failure probability.</p></article>
+      <article class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h14v12H3zM8 4v12"/></svg></div><h3>Papyrus diagram generation</h3><p>Creates the SysML 1.6 activity diagram (<code>.di</code> / <code>.notation</code>) with Papyrus's own services for models that have none, one swimlane per partition.</p></article>
+      <article class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h6v8H3zM10 10v4M8 12h4"/></svg></div><h3>New Project wizard</h3><p><em>File › New › Project… › SysML2PRISM</em> creates six literature examples: ACC, ABS, VMU, Satellite, Digital Camera and ATM, ready to open in Papyrus.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="screenshots">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Screenshots</p>
+      <h2>In the workbench</h2>
+      <p>Captured by the UI tests, which drive a real Eclipse + Papyrus workbench. Select an image to enlarge it.</p>
+    </div>
+    <div class="gallery" id="gallery">
+      <button type="button" data-src="assets/img/1-generate-dac-editor.jpg"><figure><img loading="lazy" src="assets/img/1-generate-dac-editor.jpg" width="1600" height="1000" alt="DAC editor showing the generated ACC terms and the console log of the generation"><figcaption><b>Generate DAC &amp; PRISM code</b>The <code>.dac</code> terms in the DAC editor, and the console trace of QVTo, Acceleo and Xtext.</figcaption></figure></button>
+      <button type="button" data-src="assets/img/2-papyrus-sysml-activity-diagram.jpg"><figure><img loading="lazy" src="assets/img/2-papyrus-sysml-activity-diagram.jpg" width="1600" height="1000" alt="Generated SysML 1.6 activity diagram in Papyrus with four partitions"><figcaption><b>Generated Papyrus diagram</b>The SysML 1.6 activity diagram of ACC, one partition per software block.</figcaption></figure></button>
+      <button type="button" data-src="assets/img/3-animation-initial.jpg"><figure><img loading="lazy" src="assets/img/3-animation-initial.jpg" width="1600" height="1000" alt="Animation view at the initial state"><figcaption><b>Animation, initial marking</b>The token sits on the initial node; the PRISM state is co-simulated on the right.</figcaption></figure></button>
+      <button type="button" data-src="assets/img/4-animation-step-2.jpg"><figure><img loading="lazy" src="assets/img/4-animation-step-2.jpg" width="1600" height="1000" alt="Animation at step 2"><figcaption><b>Step 2</b>Fired flows are drawn in green on the Papyrus diagram.</figcaption></figure></button>
+      <button type="button" data-src="assets/img/4-animation-step-6.jpg"><figure><img loading="lazy" src="assets/img/4-animation-step-6.jpg" width="1600" height="1000" alt="Animation at step 6"><figcaption><b>Step 6</b>The path probability is tracked at every step.</figcaption></figure></button>
+      <button type="button" data-src="assets/img/5-animation-end.jpg"><figure><img loading="lazy" src="assets/img/5-animation-end.jpg" width="1600" height="1000" alt="Animation at the final state"><figcaption><b>End of the run</b>The activity reaches its final node; the trace lists every step.</figcaption></figure></button>
+    </div>
+  </div>
+</section>
+
+<dialog id="lightbox" aria-label="Screenshot">
+  <form method="dialog"><button type="submit">Close</button></form>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+
+<section id="animation">
+  <div class="wrap anim">
+    <div>
+      <p class="eyebrow">Animation</p>
+      <h2 style="margin-top:10px">Watch the activity run</h2>
+      <p style="margin-top:14px;color:var(--muted)">The animation engine executes the DAC semantics step by step and replays it on the open Papyrus diagram, on the GEF feedback layer, so the model and the diagram are never modified. The same run is rendered in PlantUML and can be exported as an animated GIF or a standalone HTML player.</p>
+      <div class="legend">
+        <div><span class="sw" style="background:var(--token)"></span>Token: the node that can fire next</div>
+        <div><span class="sw" style="background:var(--fired)"></span>Flow fired at the last step</div>
+        <div><span class="sw" style="background:var(--exc)"></span>Pending exception region (Ex)</div>
+      </div>
+      <ul class="plain">
+        <li><strong>Co-simulation.</strong> The generated PRISM program runs alongside and is matched on label sets; any divergence would be a translation bug.</li>
+        <li><strong>Run As.</strong> Start a run from <em>Run As › Animation SysML2PRISM</em> or from the toolbar.</li>
+        <li><a href="downloads/ACC_animation.html">Open the exported ACC HTML player</a></li>
+      </ul>
+    </div>
+    <div class="gif">
+      <img src="assets/img/ACC_animation.gif" alt="Animated PlantUML rendering of the ACC activity, step by step">
+    </div>
+  </div>
+</section>
+
+<section id="examples">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Examples</p>
+      <h2>Six models from the literature</h2>
+      <p>Built by a fluent UML2 builder against the official profiles; they open directly in Papyrus. Soundness holds on all six: ACC gives 23 states on each side, VMU gives 18.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Model</th><th>Source</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><code>ACC_AdaptiveCruiseControl</code></td><td>Paper, Fig. 13, Listing 3, Tables 5–6</td><td><span class="pill orig">as published</span></td></tr>
+          <tr><td><code>ABS_AntiLockBrakeSystem</code></td><td>Paper, Fig. 14, Tables 5–6</td><td><span class="pill rec">reconstructed</span> flows read from the figure, D1 branches 0.5/0.5</td></tr>
+          <tr><td><code>VMU_ElectricMotorInverter</code></td><td>Paper, Fig. 5 (after Cherfi et al., RESS 2014)</td><td><span class="pill orig">as published</span></td></tr>
+          <tr><td><code>Satellite_Watchdog</code></td><td>Paper, Listing 1, Fig. 6–7</td><td><span class="pill orig">as published</span></td></tr>
+          <tr><td><code>DigitalCamera</code></td><td>Adapted from Ouchani et al., ESWA 2014</td><td><span class="pill rec">reconstructed</span> illustrative probabilities</td></tr>
+          <tr><td><code>ATM_Withdrawal</code></td><td>Adapted from Ouchani et al.'s activity-diagram case studies</td><td><span class="pill rec">reconstructed</span> illustrative probabilities</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="documentation">
+  <div class="wrap" style="display:grid;gap:40px">
+    <div class="head" style="margin-bottom:0">
+      <p class="eyebrow">Documentation</p>
+      <h2>How the translation works</h2>
+    </div>
+
+    <div style="display:grid;gap:14px">
+      <h3>Official SysML 1.6 / MARTE 1.2 profiles only</h3>
+      <p style="color:var(--muted);max-width:44em">The chain recognises only the OMG profiles shipped by Papyrus, by qualified name. Values that MARTE has no attribute for are written as <code>«NfpConstraint»</code> constraints in VSL, as in the MARTE annexes.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Paper concept</th><th>Official stereotype / property</th></tr></thead>
+        <tbody>
+          <tr><td>Software block</td><td>SysML <code>«Block»</code></td></tr>
+          <tr><td>Allocation block → processor</td><td>SysML <code>«Allocate»</code> or MARTE <code>«Allocate»</code></td></tr>
+          <tr><td>Processor power (mips)</td><td>MARTE <code>«HwProcessor».mips</code></td></tr>
+          <tr><td>Failure rate λ</td><td><code>«NfpConstraint» failureRate = 9.0E-6</code> on the processor</td></tr>
+          <tr><td>Bus transmission probability</td><td>MARTE <code>«HwBus»</code> + <code>«NfpConstraint» prob = …</code></td></tr>
+          <tr><td>Block workload</td><td>Sum of <code>«GaStep».hostDemandOps</code> over the block's partition</td></tr>
+          <tr><td>Action reliability</td><td>MARTE <code>«GaStep».prob</code></td></tr>
+          <tr><td>Flow probability</td><td>SysML <code>«Probability».probability</code></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="two">
+      <div style="display:grid;gap:14px;align-content:start;min-width:0">
+        <h3>Sysml2Dac (QVTo)</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Rule</th><th>UML / SysML / MARTE</th><th>DAC</th></tr></thead>
+          <tbody>
+            <tr><td>R1</td><td>Model</td><td>DacModel</td></tr>
+            <tr><td>R2</td><td>«HwProcessor», «HwBus», «Block»</td><td>Processor(mips, λ), Bus(prob), Component(workload)</td></tr>
+            <tr><td>R3</td><td>«Allocate» / «Assign»</td><td>Allocation</td></tr>
+            <tr><td>R4</td><td>Activity, ActivityPartition</td><td>Activity, Partition</td></tr>
+            <tr><td>R5</td><td>Initial, Final, FlowFinal, Decision, Merge, Join, Fork, Action, SendSignal, AcceptEvent</td><td>ı ⊙ ⊗ D M J F a a!v a?v</td></tr>
+            <tr><td>R6</td><td>Action interrupting a region</td><td>a ↣ Ex(p, N1, N2)</td></tr>
+            <tr><td>R7</td><td>ControlFlow / ObjectFlow</td><td>Edge(guard, prob); named pins for merge and join inputs</td></tr>
+            <tr><td>R8</td><td>Constraint in PCTL/PRISM</td><td>Property</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div style="display:grid;gap:14px;align-content:start;min-width:0">
+        <h3>Dac2Prism (QVTo, the Γ function)</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Rule</th><th>DAC term</th><th>PRISM</th></tr></thead>
+          <tbody>
+            <tr><td>Γ0</td><td>model</td><td><code>dtmc</code>, constants, one module per activity, labels, properties</td></tr>
+            <tr><td>Γ1</td><td>ı ↣ N</td><td><code>[l] l -&gt; (l'=false)&amp;(L(N)'=true);</code></td></tr>
+            <tr><td>Γ2</td><td>a ↣ N</td><td>As Γ1; a probabilistic edge gives <code>p:(…) + 1-p:(l'=false)</code></td></tr>
+            <tr><td>Γ3</td><td>F(N1..Nk)</td><td>Activates every branch</td></tr>
+            <tr><td>Γ4</td><td>D(g, N1, N2)</td><td>Guarded commands, or one probabilistic choice</td></tr>
+            <tr><td>Γ5</td><td>M(x, y) ↣ N</td><td>One command per pin</td></tr>
+            <tr><td>Γ6</td><td>J(x, y) ↣ N</td><td><code>[l] l_x &amp; l_y -&gt; …</code></td></tr>
+            <tr><td>Γ7</td><td>Ex(p, N1, N2)</td><td><code>p:(…N1) + (1-p):(…N2)</code></td></tr>
+            <tr><td>Γ8 / Γ9</td><td>⊙ / ⊗</td><td>Clears every variable / its own variable</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:14px">
+      <h3>Generated PRISM for ACC (excerpt)</h3>
+      <div class="two">
+<pre><span class="c">// Généré par SysML2PRISM (Acceleo)</span>
+<span class="k">dtmc</span>
+<span class="k">const double</span> P_Object_Recognition;
+<span class="k">const double</span> P_Speed_Limiter;
+<span class="k">const int</span> T = 200;
+
+<span class="k">module</span> ACC
+  Initial : <span class="k">bool init true</span>;
+  Object_Recognition : <span class="k">bool init false</span>;
+  Ex4 : <span class="k">bool init false</span>;
+  …
+  [Ex4] Ex4 -&gt; P_Object_Recognition : (Ex4'=false) &amp; (M2_1'=true)
+      + (1 - P_Object_Recognition) : (Ex4'=false) &amp; (Block1_Fail'=true);
+  …
+<span class="k">endmodule</span>
+<span class="k">label</span> <span class="s">"Proc_Fail"</span> = Block1_Fail | Block2_Fail | Block3_Fail | Block4_Fail;</pre>
+<pre><span class="c">// Propriétés PCTL générées par SysML2PRISM</span>
+<span class="s">"service"</span>: P=? [ F Final ];
+<span class="s">"reliability"</span>: P=? [ true U&lt;=T <span class="s">"Proc_Fail"</span> ];
+
+<span class="c">// DAC terms of the same model</span>
+Initial : ı ↣ M1_1;
+M1 : M(M1_1, M1_2) ↣ Object_Recognition;
+Velocity_Change : Velocity_Change ↣ Ex2;
+Send_Value : Send_Value ↣ Ex4;
+M3 : M(M3_1, M3_2) ↣ Velocity_Change;</pre>
+      </div>
+      <p style="color:var(--muted);font-size:.9rem">Full files: <a href="downloads/ACC_AdaptiveCruiseControl.prism">ACC_AdaptiveCruiseControl.prism</a> · <a href="downloads/ACC_AdaptiveCruiseControl.props">ACC_AdaptiveCruiseControl.props</a></p>
+    </div>
+
+    <div style="display:grid;gap:14px">
+      <h3>Some numbers</h3>
+      <div class="nums">
+        <div class="num"><b>0.0394040</b><span>ACC reliability with every block at P = 0.99, exactly 1 − 0.99⁴ for four blocks in series</span></div>
+        <div class="num"><b>252</b><span>ACC deployments explored with the Table 5/6 data</span></div>
+        <div class="num"><b>9.42e-5 – 3.96e-4</b><span>Best and worst failure probability within T, about 4.2× apart</span></div>
+        <div class="num"><b>23 ∼ 23</b><span>States of the DAC and PRISM DTMCs for ACC, proven bisimilar</span></div>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:14px">
+      <h3>Using it</h3>
+      <ol class="steps">
+        <li><div>Create the examples with <em>File › New › Project… › SysML2PRISM</em>. The first one opens in Papyrus with its activity diagram. For other models use <em>SysML2PRISM › Open in Papyrus</em>.</div></li>
+        <li><div>With the Papyrus editor active, press <strong>Generate DAC &amp; PRISM code</strong>. The <code>.dac</code> and <code>.prism</code> files open in their editors; outputs go to <code>prism-gen/</code>.</div></li>
+        <li><div>Press <strong>Animate</strong> to open the animation view, then <strong>Play</strong>. Double-click an outcome to fire it yourself, or export the run as GIF/HTML.</div></li>
+        <li><div>Press <strong>Verify</strong>: the bisimulation result and each property value are printed to the <em>SysML2PRISM</em> console. <em>Explore deployments</em> and <em>Run PRISM (external)</em> are in the same menu.</div></li>
+      </ol>
+    </div>
+
+    <div style="display:grid;gap:10px">
+      <h3>Known limitations</h3>
+      <ul class="plain">
+        <li>Co-simulation and the bisimulation check apply to models with one activity; models with several still transform and verify their properties.</li>
+        <li>Generated diagrams use a simple layered layout; interruptible regions are not drawn and appear as Ex highlights during animation.</li>
+        <li>The <code>.dac</code> text is for reading and checking; editing it does not update the UML model.</li>
+        <li>The built-in checker covers DTMCs and PCTL <code>P</code> operators (U, F, G, X, bounded). Rewards, steady state, CTMCs and MDPs use the external PRISM tool.</li>
+        <li>The paper's 48% / 76% deployment improvements are not reproduced: Eq. 2–3 are implemented as written.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap" style="display:grid;gap:36px">
+    <div class="head" style="margin-bottom:0">
+      <p class="eyebrow">Install</p>
+      <h2>Get SysML2PRISM</h2>
+      <p>Requires Eclipse 2025-06 and Java 21. Papyrus Desktop 7.1.0, SysML 1.6, MARTE, Xtext, EMF, UML2, QVTo and Acceleo are pulled in from the repositories the update site references.</p>
+    </div>
+    <div class="two">
+      <div style="display:grid;gap:14px;align-content:start;min-width:0">
+        <h3>From the update site</h3>
+        <ol class="steps">
+          <li><div>In Eclipse, open <em>Help › Install New Software…</em> and click <em>Add…</em></div></li>
+          <li><div>Paste this location:
+            <div class="url"><code id="site-url">https://hbaouya.github.io/sysml2prism/update-site/</code><button class="copy" type="button" data-copy="site-url">Copy</button></div></div></li>
+          <li><div>Select <strong>SysML2PRISM</strong>, finish the wizard and restart Eclipse.</div></li>
+        </ol>
+        <p style="color:var(--muted);font-size:.9rem">Offline: download the update-site zip below and use <em>Add… › Archive…</em></p>
+      </div>
+      <div style="display:grid;gap:14px;align-content:start;min-width:0">
+        <h3>Build from source</h3>
+        <div class="codehead"><span>JDK 21 · Maven 3.9+</span><button class="copy" type="button" data-copy="build-cmd">Copy</button></div>
+<pre id="build-cmd">xvfb-run mvn clean verify          <span class="c"># all tests, incl. workbench + Papyrus UI tests</span>
+mvn clean verify -DskipUiTests     <span class="c"># without a display</span></pre>
+        <p style="color:var(--muted);font-size:.9rem">The update site is produced in <code>releng/fr.irit.satjam.sysml2prism.site/target/repository/</code>. Before importing into an IDE, run <code>mvn verify</code> once to generate <code>src-gen/</code>.</p>
+      </div>
+    </div>
+    <div id="downloads" style="display:grid;gap:14px">
+      <h3>Downloads</h3>
+      <div class="dl">
+        <a href="downloads/sysml2prism-update-site.zip"><b>Update site (zip)</b><small>p2 repository, 15.6 MB</small></a>
+        <a href="downloads/sysml2prism-source.zip"><b>Source code (zip)</b><small>Tycho build, 17 bundles, 432 KB</small></a>
+        <a href="downloads/ACC_animation.html"><b>ACC animation player</b><small>Standalone HTML export</small></a>
+        <a href="downloads/ACC_AdaptiveCruiseControl.prism"><b>ACC PRISM model</b><small><code>.prism</code> + <code>.props</code></small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="publication">
+  <div class="wrap" style="display:grid;gap:16px">
+    <div class="head" style="margin-bottom:0">
+      <p class="eyebrow">Publication</p>
+      <h2>Cite the approach</h2>
+    </div>
+    <p style="max-width:48em">A. Baouya, D. Bennouar, O. Ait Mohamed, S. Ouchani. <em>Reliability analysis based on probabilistic model checking for software deployment in embedded systems.</em> Reliability Engineering and System Safety, 2016.</p>
+    <div class="codehead"><span>BibTeX</span><button class="copy" type="button" data-copy="bibtex">Copy</button></div>
+<pre id="bibtex">@article{baouya2016reliability,
+  author  = {Baouya, A. and Bennouar, D. and Ait Mohamed, O. and Ouchani, S.},
+  title   = {Reliability analysis based on probabilistic model checking
+             for software deployment in embedded systems},
+  journal = {Reliability Engineering and System Safety},
+  year    = {2016}
+}</pre>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>SysML2PRISM · SysML/MARTE → DAC → PRISM for Eclipse Papyrus</span>
+    <span><a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Update-site URL follows wherever the site is hosted on GitHub Pages
+  try{
+    if(/\.github\.io$/.test(location.hostname)){
+      document.getElementById('site-url').textContent=new URL('update-site/',location.href.split('#')[0]).href;
+    }
+  }catch(e){}
+  // Lightbox
+  var dlg=document.getElementById('lightbox'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap');
+  document.querySelectorAll('#gallery button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var i=b.querySelector('img');img.src=b.dataset.src;img.alt=i.alt;
+      cap.textContent=b.querySelector('figcaption').textContent;
+      if(dlg.showModal)dlg.showModal();
+    });
+  });
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+  // Copy buttons
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.dataset.copy),t=el.textContent;
+      var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);};
+      var fallback=function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);};
+      try{navigator.clipboard.writeText(t).then(done,fallback);}catch(e){fallback();}
+    });
+  });
+})();
+</script>
+</body>
+</html>

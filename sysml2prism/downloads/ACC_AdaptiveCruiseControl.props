@@ -1,0 +1,3 @@
+// Propriétés PCTL générées par SysML2PRISM (Acceleo).
+"service": P=? [ F Final ];
+"reliability": P=? [ true U<=T "Proc_Fail" ];

@@ -1,0 +1,57 @@
+// Généré par SysML2PRISM (Acceleo) — ne pas modifier à la main.
+dtmc
+const double P_Object_Recognition;
+const double P_Speed_Limiter;
+const double P_ACC_Main_Unit;
+const double P_Mode_Switch;
+const int T = 200;
+
+module ACC
+	Initial : bool init true;
+	M1_1 : bool init false;
+	M1_2 : bool init false;
+	Object_Recognition : bool init false;
+	Ex4 : bool init false;
+	M2_1 : bool init false;
+	M2_2 : bool init false;
+	Block1_Fail : bool init false;
+	Speed_Interpretation : bool init false;
+	Ex1 : bool init false;
+	Block2_Fail : bool init false;
+	M3_1 : bool init false;
+	M3_2 : bool init false;
+	Velocity_Change : bool init false;
+	Ex3 : bool init false;
+	M4_1 : bool init false;
+	M4_2 : bool init false;
+	Block3_Fail : bool init false;
+	Send_Value : bool init false;
+	Ex2 : bool init false;
+	Block4_Fail : bool init false;
+	Final : bool init false;
+
+	[Initial] Initial -> (Initial'=false) & (M1_1'=true);
+	[M1_1] M1_1 -> (M1_1'=false) & (Object_Recognition'=true);
+	[M1_2] M1_2 -> (M1_2'=false) & (Object_Recognition'=true);
+	[Object_Recognition] Object_Recognition -> (Object_Recognition'=false) & (Ex4'=true);
+	[Ex4] Ex4 -> P_Object_Recognition : (Ex4'=false) & (M2_1'=true) + (1 - P_Object_Recognition) : (Ex4'=false) & (Block1_Fail'=true);
+	[M2_1] M2_1 -> (M2_1'=false) & (Speed_Interpretation'=true);
+	[M2_2] M2_2 -> (M2_2'=false) & (Speed_Interpretation'=true);
+	[Block1_Fail] Block1_Fail -> (Block1_Fail'=false) & (M1_2'=true);
+	[Speed_Interpretation] Speed_Interpretation -> (Speed_Interpretation'=false) & (Ex1'=true);
+	[Ex1] Ex1 -> P_Speed_Limiter : (Ex1'=false) & (M3_1'=true) + (1 - P_Speed_Limiter) : (Ex1'=false) & (Block2_Fail'=true);
+	[Block2_Fail] Block2_Fail -> (Block2_Fail'=false) & (M2_2'=true);
+	[M3_1] M3_1 -> (M3_1'=false) & (Velocity_Change'=true);
+	[M3_2] M3_2 -> (M3_2'=false) & (Velocity_Change'=true);
+	[Velocity_Change] Velocity_Change -> (Velocity_Change'=false) & (Ex3'=true);
+	[Ex3] Ex3 -> P_Mode_Switch : (Ex3'=false) & (M4_1'=true) + (1 - P_Mode_Switch) : (Ex3'=false) & (Block3_Fail'=true);
+	[M4_1] M4_1 -> (M4_1'=false) & (Send_Value'=true);
+	[M4_2] M4_2 -> (M4_2'=false) & (Send_Value'=true);
+	[Block3_Fail] Block3_Fail -> (Block3_Fail'=false) & (M3_2'=true);
+	[Send_Value] Send_Value -> (Send_Value'=false) & (Ex2'=true);
+	[Ex2] Ex2 -> P_ACC_Main_Unit : (Ex2'=false) & (Final'=true) + (1 - P_ACC_Main_Unit) : (Ex2'=false) & (Block4_Fail'=true);
+	[Block4_Fail] Block4_Fail -> (Block4_Fail'=false) & (M4_2'=true);
+	[Final] Final -> (Initial'=false) & (M1_1'=false) & (M1_2'=false) & (Object_Recognition'=false) & (Ex4'=false) & (M2_1'=false) & (M2_2'=false) & (Block1_Fail'=false) & (Speed_Interpretation'=false) & (Ex1'=false) & (Block2_Fail'=false) & (M3_1'=false) & (M3_2'=false) & (Velocity_Change'=false) & (Ex3'=false) & (M4_1'=false) & (M4_2'=false) & (Block3_Fail'=false) & (Send_Value'=false) & (Ex2'=false) & (Block4_Fail'=false) & (Final'=false);
+endmodule
+label "Proc_Fail" = Block1_Fail | Block2_Fail | Block3_Fail | Block4_Fail;
+label "done" = !Initial & !M1_1 & !M1_2 & !Object_Recognition & !Ex4 & !M2_1 & !M2_2 & !Block1_Fail & !Speed_Interpretation & !Ex1 & !Block2_Fail & !M3_1 & !M3_2 & !Velocity_Change & !Ex3 & !M4_1 & !M4_2 & !Block3_Fail & !Send_Value & !Ex2 & !Block4_Fail & !Final;
