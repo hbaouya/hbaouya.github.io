@@ -146,7 +146,7 @@
     "title": "How to cite the tool",
     "intro": "If you use this tool or its results in your work, please cite the following journal paper.",
     "reference": "A. Baouya, S. Chehida, S. Bensalem, L. G&uuml;rgen, R. Nicholson, M. Cantero, M. Diaznava and E. Ferrera. Deploying warehouse robots with confidence: the BRAIN-IoT framework's functional assurance. <em>The Journal of Supercomputing</em>, 80(1):1206&ndash;1237, 2024. <a href=\"https://link.springer.com/article/10.1007/s11227-023-05483-x\" target=\"_blank\" rel=\"noopener\">doi:10.1007/s11227-023-05483-x</a>",
-    "bibtex": "@article{baouya2024deploying,\n  title     = {Deploying warehouse robots with confidence: the {BRAIN-IoT}\n               framework's functional assurance},\n  author    = {Baouya, Abdelhakim and Chehida, Salim and Bensalem, Saddek and\n               G{\\\"u}rgen, Levent and Nicholson, Richard and Cantero, Miquel and\n               Diaznava, Mario and Ferrera, Enrico},\n  journal   = {The Journal of Supercomputing},\n  volume    = {80},\n  number    = {1},\n  pages     = {1206--1237},\n  year      = {2024},\n  publisher = {Springer},\n  doi       = {10.1007/s11227-023-05483-x}\n}"
+    "bibtex": "@article{baouya2024deploying,\n  author       = {Abdelhakim Baouya and\n                  Salim Chehida and\n                  Saddek Bensalem and\n                  Levent G{\\\"{u}}rgen and\n                  Richard Nicholson and\n                  Miquel Cantero and\n                  Mario Diaz{-}Nava and\n                  Enrico Ferrera},\n  title        = {Deploying warehouse robots with confidence: the {BRAIN-IoT}\n                  framework's functional assurance},\n  journal      = {J. Supercomput.},\n  volume       = {80},\n  number       = {1},\n  pages        = {1206--1237},\n  year         = {2024},\n  publisher    = {Springer},\n  url          = {https://doi.org/10.1007/s11227-023-05483-x},\n  doi          = {10.1007/s11227-023-05483-x},\n  timestamp    = {Mon, 05 Feb 2024 20:24:08 +0100}\n}"
   },
   "contact": {
     "eyebrow": "Contact",
@@ -212,7 +212,7 @@
         "text": "The PlantUML view draws sequence and state diagrams from the recorded execution trace only. The run ends with <em>COMPLETED</em> when every request is delivered and every robot is home, or with a <em>DEADLOCK</em> or <em>STALLED</em> report that names which robot holds which resource."
       }
     ],
-    "resultsCaption": "Measured with the embedded Robotnik simulator, 100 ms control period and sequential robot updates; every request was delivered with no failed operation. On every control period the runs checked that robots stay at least 0.5 m apart, each door is granted to one robot, area capacities hold and each charger serves one robot. These results come from simulation; no run on physical robots is reported here."
+    "resultsCaption": "Measured with the embedded simulator, 100 ms control period and sequential robot updates; every request was delivered with no failed operation. On every control period the runs checked that robots stay at least 0.5 m apart, each door is granted to one robot, area capacities hold and each charger serves one robot. These results come from simulation; no run on physical robots is reported here."
   },
   "fleetPage": {
     "lead": "{robots} robots, {carts} carts and {requests} delivery requests in the two-hall warehouse. No robot has a fixed mission: BIP hands each request to a free robot and grants the cart, shelf, doors and drop area it needs.",
