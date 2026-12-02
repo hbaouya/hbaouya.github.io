@@ -1,0 +1,11 @@
+@startuml
+' transitions of d_door1 observed in the execution trace
+!pragma layout smetana
+hide empty description
+[*] --> CLOSED
+CLOSED --> OPENING : request (11)
+CLOSING --> CLOSED : closed (11)
+CROSSING --> CLOSING : release (11)
+OPEN --> CROSSING : grant (11)
+OPENING --> OPEN : opened (11)
+@enduml
