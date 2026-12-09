@@ -1,0 +1,290 @@
+[
+ {
+  "url": "tutorial.html",
+  "pdf": "assets/pdf/3.0-tutorial.pdf",
+  "html": "assets/html/3.0-tutorial.html",
+  "title": "Deployment tutorial 3.0"
+ },
+ {
+  "url": "fleet.html?robots=2",
+  "pdf": "assets/pdf/3.0-fleet-2-robots.pdf",
+  "html": "assets/html/3.0-fleet-2-robots.html",
+  "title": "Fleet case study: 2 robots"
+ },
+ {
+  "url": "fleet.html?robots=4",
+  "pdf": "assets/pdf/3.0-fleet-4-robots.pdf",
+  "html": "assets/html/3.0-fleet-4-robots.html",
+  "title": "Fleet case study: 4 robots"
+ },
+ {
+  "url": "fleet.html?robots=6",
+  "pdf": "assets/pdf/3.0-fleet-6-robots.pdf",
+  "html": "assets/html/3.0-fleet-6-robots.html",
+  "title": "Fleet case study: 6 robots"
+ },
+ {
+  "url": "fleet.html?robots=8",
+  "pdf": "assets/pdf/3.0-fleet-8-robots.pdf",
+  "html": "assets/html/3.0-fleet-8-robots.html",
+  "title": "Fleet case study: 8 robots"
+ },
+ {
+  "url": "testing.html",
+  "pdf": "assets/pdf/3.0-testing.pdf",
+  "html": "assets/html/3.0-testing.html",
+  "title": "Testing with Gherkin (guide and example projects)"
+ },
+ {
+  "url": "students.html",
+  "pdf": "assets/pdf/3.0-student-labs.pdf",
+  "html": "assets/html/3.0-student-labs.html",
+  "title": "Student labs: Lab 1 and Lab 2"
+ },
+ {
+  "url": "bip.html",
+  "pdf": "assets/pdf/3.0-bip.pdf",
+  "html": "assets/html/3.0-bip.html",
+  "title": "BIP model and traces"
+ },
+ {
+  "url": "security.html",
+  "pdf": "assets/pdf/3.0-security-overview.pdf",
+  "html": "assets/html/3.0-security-overview.html",
+  "title": "Security overview (STRIDE attackers and defences)"
+ },
+ {
+  "url": "doc.html?d=sec-00",
+  "pdf": "assets/pdf/3.0-sec-00.pdf",
+  "html": "assets/html/3.0-sec-00.html",
+  "title": "Tutorial 0: Set up the \"Warehouse under attack\" project"
+ },
+ {
+  "url": "doc.html?d=sec-01",
+  "pdf": "assets/pdf/3.0-sec-01.pdf",
+  "html": "assets/html/3.0-sec-01.html",
+  "title": "Tutorial 1: Spoofing"
+ },
+ {
+  "url": "doc.html?d=sec-02",
+  "pdf": "assets/pdf/3.0-sec-02.pdf",
+  "html": "assets/html/3.0-sec-02.html",
+  "title": "Tutorial 2: Tampering"
+ },
+ {
+  "url": "doc.html?d=sec-03",
+  "pdf": "assets/pdf/3.0-sec-03.pdf",
+  "html": "assets/html/3.0-sec-03.html",
+  "title": "Tutorial 3: Repudiation"
+ },
+ {
+  "url": "doc.html?d=sec-04",
+  "pdf": "assets/pdf/3.0-sec-04.pdf",
+  "html": "assets/html/3.0-sec-04.html",
+  "title": "Tutorial 4: Information disclosure"
+ },
+ {
+  "url": "doc.html?d=sec-05",
+  "pdf": "assets/pdf/3.0-sec-05.pdf",
+  "html": "assets/html/3.0-sec-05.html",
+  "title": "Tutorial 5: Denial of service"
+ },
+ {
+  "url": "doc.html?d=sec-06",
+  "pdf": "assets/pdf/3.0-sec-06.pdf",
+  "html": "assets/html/3.0-sec-06.html",
+  "title": "Tutorial 6: Elevation of privilege"
+ },
+ {
+  "url": "doc.html?d=sec-07",
+  "pdf": "assets/pdf/3.0-sec-07.pdf",
+  "html": "assets/html/3.0-sec-07.html",
+  "title": "Tutorial 7: Several attackers, defence in depth"
+ },
+ {
+  "url": "doc.html?d=sec-08",
+  "pdf": "assets/pdf/3.0-sec-08.pdf",
+  "html": "assets/html/3.0-sec-08.html",
+  "title": "Tutorial 8: Write your own attack technique"
+ },
+ {
+  "url": "doc.html?d=security",
+  "pdf": "assets/pdf/3.0-security.pdf",
+  "html": "assets/html/3.0-security.html",
+  "title": "Security reference"
+ },
+ {
+  "url": "demos.html",
+  "pdf": "assets/pdf/3.0-demonstrations.pdf",
+  "html": "assets/html/3.0-demonstrations.html",
+  "title": "Demonstrations (fleets and 35 security scenarios)"
+ },
+ {
+  "url": "attacks.html",
+  "pdf": "assets/pdf/3.0-attacks-overview.pdf",
+  "html": "assets/html/3.0-attacks-overview.html",
+  "title": "Attack demonstrations: all fleets (matrix)"
+ },
+ {
+  "url": "attacks.html?robots=2",
+  "pdf": "assets/pdf/3.0-attacks-2-robots.pdf",
+  "html": "assets/html/3.0-attacks-2-robots.html",
+  "title": "Attack demonstrations: 2 robots"
+ },
+ {
+  "url": "attacks.html?robots=4",
+  "pdf": "assets/pdf/3.0-attacks-4-robots.pdf",
+  "html": "assets/html/3.0-attacks-4-robots.html",
+  "title": "Attack demonstrations: 4 robots"
+ },
+ {
+  "url": "attacks.html?robots=6",
+  "pdf": "assets/pdf/3.0-attacks-6-robots.pdf",
+  "html": "assets/html/3.0-attacks-6-robots.html",
+  "title": "Attack demonstrations: 6 robots"
+ },
+ {
+  "url": "attacks.html?robots=8",
+  "pdf": "assets/pdf/3.0-attacks-8-robots.pdf",
+  "html": "assets/html/3.0-attacks-8-robots.html",
+  "title": "Attack demonstrations: 8 robots"
+ },
+ {
+  "url": "v2/tutorial.html",
+  "pdf": "v2/assets/pdf/2.0-tutorial.pdf",
+  "html": "v2/assets/html/2.0-tutorial.html",
+  "title": "Deployment tutorial 2.0"
+ },
+ {
+  "url": "v2/fleet.html?robots=2",
+  "pdf": "v2/assets/pdf/2.0-fleet-2-robots.pdf",
+  "html": "v2/assets/html/2.0-fleet-2-robots.html",
+  "title": "Fleet case study: 2 robots"
+ },
+ {
+  "url": "v2/fleet.html?robots=4",
+  "pdf": "v2/assets/pdf/2.0-fleet-4-robots.pdf",
+  "html": "v2/assets/html/2.0-fleet-4-robots.html",
+  "title": "Fleet case study: 4 robots"
+ },
+ {
+  "url": "v2/fleet.html?robots=6",
+  "pdf": "v2/assets/pdf/2.0-fleet-6-robots.pdf",
+  "html": "v2/assets/html/2.0-fleet-6-robots.html",
+  "title": "Fleet case study: 6 robots"
+ },
+ {
+  "url": "v2/fleet.html?robots=8",
+  "pdf": "v2/assets/pdf/2.0-fleet-8-robots.pdf",
+  "html": "v2/assets/html/2.0-fleet-8-robots.html",
+  "title": "Fleet case study: 8 robots"
+ },
+ {
+  "url": "v2/testing.html",
+  "pdf": "v2/assets/pdf/2.0-testing.pdf",
+  "html": "v2/assets/html/2.0-testing.html",
+  "title": "Testing with Gherkin (guide and example projects)"
+ },
+ {
+  "url": "v2/students.html",
+  "pdf": "v2/assets/pdf/2.0-student-labs.pdf",
+  "html": "v2/assets/html/2.0-student-labs.html",
+  "title": "Student labs: Lab 1 and Lab 2"
+ },
+ {
+  "url": "v2/bip.html",
+  "pdf": "v2/assets/pdf/2.0-bip.pdf",
+  "html": "v2/assets/html/2.0-bip.html",
+  "title": "BIP model and traces"
+ },
+ {
+  "url": "v1/tutorial.html",
+  "pdf": "v1/assets/pdf/1.0-tutorial.pdf",
+  "html": "v1/assets/html/1.0-tutorial.html",
+  "title": "Deployment tutorial 1.0"
+ },
+ {
+  "url": "v1/fleet.html?robots=2",
+  "pdf": "v1/assets/pdf/1.0-fleet-2-robots.pdf",
+  "html": "v1/assets/html/1.0-fleet-2-robots.html",
+  "title": "Fleet case study: 2 robots"
+ },
+ {
+  "url": "v1/fleet.html?robots=4",
+  "pdf": "v1/assets/pdf/1.0-fleet-4-robots.pdf",
+  "html": "v1/assets/html/1.0-fleet-4-robots.html",
+  "title": "Fleet case study: 4 robots"
+ },
+ {
+  "url": "v1/fleet.html?robots=6",
+  "pdf": "v1/assets/pdf/1.0-fleet-6-robots.pdf",
+  "html": "v1/assets/html/1.0-fleet-6-robots.html",
+  "title": "Fleet case study: 6 robots"
+ },
+ {
+  "url": "v1/fleet.html?robots=8",
+  "pdf": "v1/assets/pdf/1.0-fleet-8-robots.pdf",
+  "html": "v1/assets/html/1.0-fleet-8-robots.html",
+  "title": "Fleet case study: 8 robots"
+ },
+ {
+  "url": "v1/bip.html",
+  "pdf": "v1/assets/pdf/1.0-bip.pdf",
+  "html": "v1/assets/html/1.0-bip.html",
+  "title": "BIP model and traces"
+ },
+ {
+  "url": "start.html",
+  "pdf": "assets/pdf/3.0-getting-started.pdf",
+  "html": "assets/html/3.0-getting-started.html",
+  "title": "Getting started"
+ },
+ {
+  "url": "labs.html",
+  "pdf": "assets/pdf/3.0-labs.pdf",
+  "html": "assets/html/3.0-labs.html",
+  "title": "Labs (TP)"
+ },
+ {
+  "url": "tp.html?id=v1-tp1",
+  "pdf": "v1/assets/pdf/1.0-tp1-deploy-and-scale.pdf",
+  "html": "v1/assets/html/1.0-tp1-deploy-and-scale.html",
+  "title": "TP 1: Deploy, observe and scale a BIP-driven fleet"
+ },
+ {
+  "url": "tp.html?id=v1-tp2",
+  "pdf": "v1/assets/pdf/1.0-tp2-bip-model.pdf",
+  "html": "v1/assets/html/1.0-tp2-bip-model.html",
+  "title": "TP 2: Read the generated BIP model and the execution trace"
+ },
+ {
+  "url": "tp.html?id=v2-lab1",
+  "pdf": "v2/assets/pdf/2.0-tp3-gherkin-scenarios.pdf",
+  "html": "v2/assets/html/2.0-tp3-gherkin-scenarios.html",
+  "title": "TP 3: Describe and check a behaviour with Gherkin"
+ },
+ {
+  "url": "tp.html?id=v2-lab2",
+  "pdf": "v2/assets/pdf/2.0-tp4-java-steps.pdf",
+  "html": "v2/assets/html/2.0-tp4-java-steps.html",
+  "title": "TP 4: Write your own steps in Java"
+ },
+ {
+  "url": "tests.html",
+  "pdf": "assets/pdf/3.0-test-results.pdf",
+  "html": "assets/html/3.0-test-results.html",
+  "title": "Test results (1.0, 2.0, 3.0)"
+ },
+ {
+  "url": "steps.html",
+  "pdf": "assets/pdf/3.0-step-definitions.pdf",
+  "html": "assets/html/3.0-step-definitions.html",
+  "title": "Step definitions 3.0"
+ },
+ {
+  "url": "v2/steps.html",
+  "pdf": "v2/assets/pdf/2.0-step-definitions.pdf",
+  "html": "v2/assets/html/2.0-step-definitions.html",
+  "title": "Step definitions 2.0"
+ }
+]

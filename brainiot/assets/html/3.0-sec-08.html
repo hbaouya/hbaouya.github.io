@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Write your own attack technique | Robots Orchestration for BrainIoT</title>
+<meta name="description" content="BIP-driven deployment of warehouse robot fleets for the BRAIN-IoT use cases.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>/* Layout: sticky top bar, one centred reading column with wide bands for the tutorial and the preview gallery.
+   Palette: warehouse floor (blue-grey) with the yellow-black safety marking as the single accent. */
+:root {
+  --bg: #f5f7f9;
+  --surface: #ffffff;
+  --ink: #17212b;
+  --muted: #526273;
+  --line: #d7dee5;
+  --accent: #f2b705;          /* floor-marking yellow */
+  --accent-ink: #17212b;
+  --link: #0b5c8a;
+  --band: #e9eef2;
+  --code-bg: #eef2f5;
+  --ok: #2e7d32;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --maxw: 72rem;
+  --textw: 44rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171d; --surface: #182028; --ink: #e6ebf0; --muted: #9fb0c0; --line: #2b3742;
+    --accent: #f2b705; --accent-ink: #11171d; --link: #7cc4ef; --band: #151d24; --code-bg: #1d2832; --ok: #81c784;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171d; --surface: #182028; --ink: #e6ebf0; --muted: #9fb0c0; --line: #2b3742;
+  --accent: #f2b705; --accent-ink: #11171d; --link: #7cc4ef; --band: #151d24; --code-bg: #1d2832; --ok: #81c784;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.65 var(--font-body);
+}
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: 600; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+code, pre, kbd { font-family: var(--font-mono); font-size: 0.9em; }
+code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
+.wrap {
+  max-width: var(--maxw); margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* top bar */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.topbar .wrap { display: flex; align-items: center; gap: 1rem; min-height: 3.5rem; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-weight: 700; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.6rem; }
+.brand .mark { width: 22px; height: 22px; border-radius: 3px; background: repeating-linear-gradient(-45deg, var(--accent) 0 5px, var(--ink) 5px 10px); flex: none; }
+.nav { display: flex; gap: 0.2rem 1rem; flex-wrap: wrap; margin-left: auto; font-size: 0.92rem; }
+.nav a { color: var(--muted); text-decoration: none; padding: 0.3rem 0; }
+.nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero { border-bottom: 1px solid var(--line); background:
+  linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 32px 32px,
+  linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 32px 32px, var(--bg); }
+.hero .wrap { padding-block: 3.5rem 3rem; display: grid; gap: 1.25rem; }
+.eyebrow { font: 500 0.8rem/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.4rem); font-weight: 700; max-width: 20ch; }
+.hero h1 .hl { background: linear-gradient(transparent 62%, var(--accent) 62% 92%, transparent 92%); }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: var(--textw); }
+.actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1rem; border-radius: 6px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font: 400 0.85rem/1.4 var(--font-mono); color: var(--muted); }
+.facts b { color: var(--ink); font-weight: 500; }
+
+/* sections */
+section { padding-block: 3.5rem; border-bottom: 1px solid var(--line); }
+section.band { background: var(--band); }
+.sec-head { display: grid; gap: 0.6rem; margin-bottom: 1.75rem; max-width: var(--textw); }
+.prose { display: grid; gap: 1rem; max-width: var(--textw); }
+.notice { border: 1px solid var(--line); border-left: 6px solid var(--accent); background: var(--surface); border-radius: 6px; padding: 1.1rem 1.25rem; display: grid; gap: 0.6rem; max-width: var(--textw); }
+.notice h3 { font-size: 1rem; }
+
+/* pipeline */
+.pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; margin-top: 1.75rem; counter-reset: stage; }
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; display: grid; gap: 0.35rem; align-content: start; min-width: 0; }
+.stage .tag { font: 500 0.75rem/1.3 var(--font-mono); color: var(--muted); }
+.stage .tag::before { counter-increment: stage; content: counter(stage) " / "; color: var(--ink); }
+.stage h3 { font-size: 1rem; }
+.stage p { font-size: 0.92rem; color: var(--muted); }
+.stage code { font-size: 0.82em; }
+
+/* tutorial */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; max-width: var(--textw); counter-reset: step; }
+.steps > li { position: relative; padding-left: 2.6rem; min-width: 0; }
+.steps > li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0.05rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center; font: 600 0.85rem/1 var(--font-display); background: var(--ink); color: var(--bg); }
+.steps h3 { font-size: 1rem; margin-bottom: 0.2rem; }
+.steps p { color: var(--muted); }
+.tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 2.25rem 0 1rem; }
+.tab { font: 600 0.95rem/1 var(--font-display); padding: 0.65rem 1rem; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.fleet { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.4rem; display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.fleet[hidden] { display: none; }
+@media (max-width: 760px) { .fleet { grid-template-columns: minmax(0, 1fr); } }
+.fleet ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1rem; font-size: 0.92rem; align-content: start; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.table-scroll { overflow-x: auto; margin-top: 1.5rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; background: var(--surface); }
+th, td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font: 500 0.78rem/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+td.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.caption { font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; max-width: var(--textw); }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+figure a { display: block; background: var(--code-bg); }
+figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+figure.svg img { object-fit: contain; background: #fff; padding: 0.5rem; }
+figcaption { padding: 0.75rem 0.9rem; font-size: 0.88rem; color: var(--muted); }
+figcaption b { color: var(--ink); font-weight: 600; display: block; margin-bottom: 0.15rem; }
+
+/* citation */
+.cite { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: var(--textw); }
+.ref { overflow-wrap: anywhere; }
+.ref { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; }
+.bib-wrap { position: relative; }
+pre.bib { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; overflow-x: auto; line-height: 1.5; font-size: 0.85rem; }
+.copy { position: absolute; top: 0.5rem; right: 0.5rem; font: 500 0.8rem/1 var(--font-body); padding: 0.45rem 0.7rem; border-radius: 5px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+
+/* contact */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.2rem; display: grid; gap: 0.5rem; align-content: start; }
+.ph { font-family: var(--font-mono); font-size: 0.9rem; background: var(--code-bg); border: 1px dashed var(--muted); padding: 0.1rem 0.4rem; border-radius: 4px; }
+
+footer { padding-block: 2rem 3rem; color: var(--muted); font-size: 0.85rem; }
+footer .wrap { display: grid; gap: 0.6rem; }
+
+/* multi-page additions */
+.nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+.page-hero { border-bottom: 1px solid var(--line); background: var(--band); }
+.page-hero .wrap { padding-block: 2.5rem 2rem; display: grid; gap: 0.9rem; }
+.page-hero h1 { font-size: clamp(1.7rem, 1.3rem + 2vw, 2.6rem); font-weight: 700; }
+.fleet-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+.fleet-link { display: grid; gap: 0.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem; color: var(--ink); text-decoration: none; }
+.fleet-link:hover { border-color: var(--ink); }
+.fleet-link .big { font: 700 2rem/1 var(--font-display); }
+.fleet-link .big small { font-size: 1rem; font-weight: 500; color: var(--muted); }
+.fleet-link p { color: var(--muted); font-size: 0.9rem; }
+.timeline { display: grid; gap: 1.5rem; }
+.timeline figure img { aspect-ratio: auto; object-fit: contain; }
+.timeline figcaption { font-size: 0.95rem; }
+.timeline .t { font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink); background: var(--accent); color: var(--accent-ink); padding: 0.05rem 0.4rem; border-radius: 3px; margin-right: 0.4rem; }
+.split { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
+pre.code { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.5; }
+.diagram { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem; overflow: auto; max-height: 80vh; }
+.diagram img { max-width: none; width: 100%; min-width: 560px; }
+.pager { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+.linklist { display: grid; gap: 0.6rem; padding: 0; margin: 0; list-style: none; max-width: var(--textw); }
+.linklist li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0.8rem 1rem; }
+.linklist li span { display: block; color: var(--muted); font-size: 0.9rem; }
+.kv { grid-template-columns: max-content minmax(0, 1fr); } .kv dd { overflow-wrap: anywhere; } .notice { min-width: 0; }
+.notice { grid-template-columns: minmax(0, 1fr); }
+
+/* BRAIN-IoT logo: shown on a white chip so its navy lettering stays readable in dark mode */
+.brand-logo, .hero-logo { display: inline-flex; align-items: center; background: #fff; border-radius: 6px; flex: none; }
+.brand-logo { padding: 3px 6px; border: 1px solid var(--line); }
+.brand-logo img { height: 26px; width: auto; }
+.hero-logo { padding: 10px 14px; justify-self: start; box-shadow: 0 1px 2px rgba(0,0,0,.08); border: 1px solid var(--line); }
+.hero-logo img { height: 64px; width: auto; }
+@media (max-width: 520px) { .brand > span:last-child { font-size: 0.95rem; } .hero-logo img { height: 48px; } }
+
+/* version 2.0: version badge, archive banner, code files, labs */
+.ver { font: 600 0.72rem/1 var(--font-mono); background: var(--accent); color: var(--accent-ink); padding: 0.2rem 0.4rem; border-radius: 4px; }
+.banner { background: var(--accent); color: var(--accent-ink); font-size: 0.9rem; }
+.banner .wrap { min-height: 0; padding-block: 0.45rem; display: block; }
+.banner a { color: var(--accent-ink); font-weight: 600; }
+.codefile { margin-top: 0.75rem; min-width: 0; }
+.codefile-head { display: flex; justify-content: space-between; gap: 1rem; font: 500 0.8rem/1.4 var(--font-mono); color: var(--muted);
+  background: var(--surface); border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0; padding: 0.4rem 0.75rem; }
+.codefile-head + pre.code { border-top-left-radius: 0; border-top-right-radius: 0; }
+.lab-steps { max-width: 52rem; }
+.lab-steps > li { min-width: 0; }
+ol.questions { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.5rem; }
+details.solution { margin-top: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; max-width: 52rem; }
+details.solution summary { cursor: pointer; padding: 0.9rem 1.1rem; font: 600 1rem/1.3 var(--font-display); }
+details.solution[open] summary { border-bottom: 1px solid var(--line); }
+.solution-body { padding: 1rem 1.1rem 1.25rem; display: grid; gap: 0.75rem; min-width: 0; }
+
+/* versions */
+.vswitch { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.vswitch a { display: flex; flex-direction: column; padding: 0.55rem 0.9rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); text-decoration: none; min-width: 10rem; }
+.vswitch a span { font-size: 0.85rem; color: var(--muted); }
+.vswitch a[aria-current] { border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+.vswitch a:hover { border-color: var(--ink); }
+table.versions tr.cur td { background: var(--band); }
+.muted { color: var(--muted); font-size: 0.9em; }
+.ack { display: flex; gap: 0.6rem; align-items: flex-start; margin-top: 2rem; max-width: var(--textw); }
+.ack input { margin-top: 0.35rem; }
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+.dl-card { margin: 0; }
+.dl-card.cur { border-color: var(--accent); }
+.dl-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.dl-card { max-width: none; align-content: start; }
+.dl-card:not(.cur) { border-left-color: var(--muted); }
+
+/* testing page */
+.blocks { display: grid; gap: 1.25rem; }
+.blocks > .notice, .blocks > .prose { max-width: var(--textw); }
+.tbl-title { font-size: 1rem; margin-top: 0.5rem; }
+table.doc td { white-space: normal; vertical-align: top; }
+table.doc td:first-child { min-width: 14rem; }
+.toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; padding-top: 1.25rem; padding-bottom: 0.25rem; font-size: 0.92rem; }
+.toc a { color: var(--muted); }
+.proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.proj { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 1rem 1.1rem; display: grid; gap: 0.5rem; align-content: start; }
+.proj h3 { font-family: var(--font-mono); font-size: 1rem; }
+.proj p { margin: 0; }
+
+/* version 3.0: security, documents, demonstrations */
+.st { display: inline-block; min-width: 1.4em; text-align: center; font: 600 0.75rem/1.5 var(--font-mono); border-radius: 3px; color: #fff; margin-right: 1px; }
+.st-S { background: #8e24aa; } .st-T { background: #c62828; } .st-R { background: #6d4c41; }
+.st-I { background: #1565c0; } .st-D { background: #ef6c00; } .st-E { background: #2e7d32; }
+.vd { display: inline-block; font: 500 0.75rem/1.5 var(--font-mono); padding: 0 0.4em; border-radius: 3px; border: 1px solid currentColor; }
+.vd-landed, .vd-failed { color: #c62828; } .vd-blocked, .vd-passed { color: var(--ok); } .vd-detected { color: #b26a00; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vd-landed, :root:not([data-theme="light"]) .vd-failed { color: #ef9a9a; } :root:not([data-theme="light"]) .vd-detected { color: #ffcc80; } }
+a.pdf { font: 500 0.85rem var(--font-mono); }
+table.demo td { font-size: 0.9rem; }
+table.demo .att { white-space: nowrap; margin: 0.1rem 0; }
+tr.demo-more td { border-top: 0; padding-top: 0; }
+tr.demo-more summary { cursor: pointer; color: var(--link); font-size: 0.88rem; }
+ol.steplog { font-size: 0.85rem; padding-left: 1.2rem; } ol.steplog ul { color: var(--muted); padding-left: 1rem; margin: 0.15rem 0 0.4rem; }
+ol.steplog code { background: none; padding: 0; }
+ul.viol { font-size: 0.88rem; color: #c62828; }
+.demo-feature { margin-bottom: 2.5rem; } .demo-feature h3 { margin-bottom: 0.25rem; }
+article.doc { max-width: 52rem; }
+article.doc h1 { display: none; }
+article.doc h2 { margin: 2.2rem 0 0.6rem; font-size: 1.4rem; } article.doc h3 { margin: 1.6rem 0 0.5rem; }
+article.doc pre { background: var(--code-bg); padding: 0.9rem 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; }
+article.doc pre code { background: none; padding: 0; }
+article.doc table { margin: 0.8rem 0; display: block; overflow-x: auto; }
+article.doc td, article.doc th { white-space: normal; vertical-align: top; }
+article.doc hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+.doc-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.kvs { margin-top: 1.25rem; max-width: var(--textw); }
+
+/* print and PDF */
+@media print {
+  @page { size: A4; margin: 16mm 14mm; }
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  body::before, .nav, .banner, .actions, .vswitch, .toc, .doc-nav, .dl-actions, .ack { display: none !important; }
+  .topbar { position: static; border: 0; }
+  .hero, .page-hero { background: #fff !important; }
+  section.band { background: #fff; }
+  a { color: #000; }
+  pre, figure, tr, .notice, .card, table { break-inside: avoid; }
+  table.attack-runs, table.attack-matrix { break-inside: auto; }
+  h2, h3 { break-after: avoid; }
+  .wrap { max-width: none; }
+  details > summary { list-style: none; }
+}
+.blocks > *, .wrap > *, article.doc { min-width: 0; }
+article.doc pre { max-width: 100%; }
+article.doc :not(pre) > code, .att, table.demo code { overflow-wrap: anywhere; }
+table.demo .att { white-space: normal; }
+.codefile-head span { min-width: 0; overflow-wrap: anywhere; }
+details summary { overflow-wrap: anywhere; }
+#summary table.doc td:first-child, #fleets table.doc td:first-child, #coverage table.doc td:first-child, table.doc.demo td:first-child { min-width: 0; }
+table.doc.demo td:nth-child(2) { min-width: 11rem; }
+#fleets td a { white-space: nowrap; }
+@media print {
+  .table-scroll, article.doc table { overflow: visible !important; }
+  table { width: 100% !important; font-size: 8pt; }
+  td, th { white-space: normal !important; min-width: 0 !important; padding: 3px 5px !important; overflow-wrap: anywhere; }
+  pre, pre code { white-space: pre-wrap !important; word-break: break-word; font-size: 7.5pt !important; }
+  table.demo .att { white-space: normal; }
+  tr.demo-more details > summary { display: none; }
+}
+@media print { th { overflow-wrap: normal !important; font-size: 7pt; } }
+
+/* 3.0 attack demonstrations (attacks.html) */
+.tut-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1rem; margin: 0.6rem 0 1.4rem; }
+.tut { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem 1.2rem; display: grid; gap: 0.45rem; align-content: start; min-width: 0; }
+.tut h4 { margin: 0; font: 600 1.05rem/1.3 var(--font-display); }
+.tut p { margin: 0; }
+.tut ul { margin: 0; padding-left: 1.1rem; }
+.small { font-size: 0.88rem; }
+.vd-none { color: var(--muted); }
+.attack-matrix td { white-space: nowrap; }
+table.attack-runs { font-size: .82rem; }
+table.attack-runs th, table.attack-runs td { padding: .45rem .5rem; }
+table.attack-runs code, table.attack-runs td.num { white-space: nowrap; }
+@media print { .tut { break-inside: avoid; } .pager { display: none; } table.attack-runs, table.attack-matrix { font-size: 7.5pt !important; break-inside: auto !important; } thead { display: table-header-group; } table.attack-runs th, table.attack-runs td { padding: 3px 4px !important; } }
+.steps code, .linklist code, .prose code { overflow-wrap: anywhere; }
+
+/* step definitions under every Gherkin example */
+.stepdefs { margin-top: 0.5rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; background: var(--surface); padding: 0.6rem 0.8rem; min-width: 0; }
+.sd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; }
+.sd-head h4 { margin: 0; font-size: 0.95rem; }
+.sd-head span { color: var(--muted); font-size: 0.85rem; }
+.sd-head a { margin-left: auto; font-size: 0.85rem; }
+table.sd { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 0.4rem; }
+table.sd th, table.sd td { text-align: left; vertical-align: top; padding: 0.3rem 0.45rem; border-top: 1px solid var(--line); }
+table.sd th { color: var(--muted); font-weight: 600; }
+table.sd td.sd-l { color: var(--muted); font-family: var(--font-mono); width: 2.5rem; }
+table.sd td.sd-s { min-width: 12rem; }
+table.sd td.sd-d code { white-space: normal; overflow-wrap: anywhere; }
+.sd-m { font-family: var(--font-mono); font-size: 0.8rem; }
+.sd-o { display: inline-block; font-size: 0.72rem; padding: 0 0.35rem; border-radius: 3px; border: 1px solid var(--line); color: var(--muted); }
+.sd-o.sd-builtin { background: color-mix(in srgb, var(--link) 12%, transparent); }
+.sd-o.sd-project, .sd-o.sd-page { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.sd-none { color: #c62828; font-weight: 600; }
+details.sd-code { margin-top: 0.5rem; }
+details.sd-code summary, details.sd-class summary { cursor: pointer; font-size: 0.88rem; }
+.sd-meth p { margin: 0.6rem 0 0.2rem; font-size: 0.85rem; }
+.sd-meth pre.code { font-size: 0.76rem; }
+details.sd-class { border: 1px solid var(--line); border-radius: 6px; padding: 0.5rem 0.8rem; margin: 0.5rem 0; background: var(--surface); }
+details.sd-class summary a { margin-left: 0.6rem; font-size: 0.82rem; }
+table.sd td code { font-size: 0.78rem; }
+.sd-note { font-size: 0.85rem; color: var(--muted); }
+@media print { .stepdefs { break-inside: auto; } details.sd-code[open] pre { white-space: pre-wrap; } }
+</style>
+
+</head>
+<body data-page="doc">
+
+<div style="background:#0f2b3d;color:#fff;font:14px/1.4 sans-serif;padding:.6rem 1rem">Tutorial 8: Write your own attack technique &middot; Robots Orchestration for BrainIoT Project. Offline copy of the page <code>doc.html?d=sec-08</code>; its links to other pages work when it sits in the docs folder of the website.</div><main id="app"><div class="page-hero"><div class="wrap"><p class="eyebrow">Version 3.0 · Security · Tutorial 8 · 60 min</p><h1>Write your own attack technique</h1><p class="lead">program a new attack technique in Java, use it in Gherkin like a built-in one, and
+write your own security Then steps. The example project already contains the solution:
+<code>features/steps/SpyPosition.java</code>, <code>features/steps/SecurityLabSteps.java</code> and
+<code>features/security/custom_attack.feature</code>.</p><div class="actions"><a class="btn primary" href="../../assets/pdf/3.0-sec-08.pdf" download="">Download as PDF</a>
+<a class="btn" href="../../assets/html/3.0-sec-08.html" download="">Download as HTML file</a>
+<a class="btn" href="../../security.html#tutorials">All security tutorials</a></div></div></div><section><div class="wrap"><article class="doc"><h1>Tutorial 8: write your own attack technique</h1>
+<p><strong>Goal:</strong> program a new attack technique in Java, use it in Gherkin like a built-in one, and
+write your own security Then steps. The example project already contains the solution:
+<code>features/steps/SpyPosition.java</code>, <code>features/steps/SecurityLabSteps.java</code> and
+<code>features/security/custom_attack.feature</code>.</p>
+<h2>Step 1: what a technique is</h2>
+<p>A technique answers two questions:</p>
+<ul>
+<li><strong>window</strong>: is the target in a state where a strike makes sense? The answer opens the BIP
+  condition <code>ATTACK_WINDOW</code> of the attacker atom: only then can BIP fire <code>arm</code>.</li>
+<li><strong>strike</strong>: what does one strike do, and what is the verdict (LANDED, BLOCKED, DETECTED)?</li>
+</ul>
+<p>The BIP engine keeps deciding <strong>when</strong> the strike happens. Your code never calls BIP.</p>
+<h2>Step 2: write the class</h2>
+<p>Create <code>features/steps/SpyPosition.java</code> (no package):</p>
+<pre><code class="language-java">import org.verimag.brainiot.robot.control.warehouse.AttackInjector.Context;
+import org.verimag.brainiot.system.model.AttackCatalog.TargetKind;
+import org.verimag.brainiot.system.model.SecuritySpec.Stride;
+import org.verimag.brainiot.validation.AttackTechnique;
+
+public class SpyPosition extends AttackTechnique {
+
+    public SpyPosition() {
+        // name, STRIDE category, kind of target, defence that stops it, verdict when it does
+        super("spy-position", Stride.I, TargetKind.ROBOT, "tls", BLOCKED);
+    }
+
+    @Override public String description() { return "reads the position of a moving robot from its unencrypted link"; }
+
+    @Override public boolean window(Context ctx) { return ctx.moving(ctx.target()); }
+
+    @Override public String strike(Context ctx) {
+        String robot = ctx.target();
+        if (ctx.defence("tls")) { ctx.effect("link of " + robot + " is encrypted"); return BLOCKED; }
+        String cell = ctx.cell(robot);
+        ctx.observe(robot + " at (" + cell + ")");
+        ctx.effect("read the position of " + robot + ": (" + cell + ")");
+        return LANDED;
+    }
+}
+</code></pre>
+<p>Rules: the class is <code>public</code>, not abstract, with a public constructor without arguments. It
+is compiled with the step definitions each time scenarios run; a compile error is shown at
+the top of the Scenarios page with the file and line.</p>
+<h2>Step 3: use it in Gherkin</h2>
+<pre data-sd="1"><code class="language-gherkin">@security @stride-I @lab
+Feature: Lab 6 - an attack technique written by the student
+
+  Background:
+    Given a reference warehouse with 2 robots
+    And attacker spy uses spy-position on rb1
+    And attacker spy strikes at most 5 times, every 100 ticks
+
+  Scenario: the spy learns 5 positions of rb1
+    When the simulation runs to the end
+    Then the attack of spy lands
+    And attacker spy strikes 5 times
+</code></pre><div class="stepdefs"><div class="sd-head"><h4>Step definitions</h4><span>6 steps, 6 defined, 6 Java methods</span><a href="../../steps.html">All step definitions</a></div><div class="table-scroll"><table class="sd"><thead><tr><th>Line</th><th>Step</th><th>Java step definition</th></tr></thead><tbody><tr><td class="sd-l">5</td><td class="sd-s"><b>Given</b> a reference warehouse with 2 robots</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:107</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">6</td><td class="sd-s"><b>And</b> attacker spy uses spy-position on rb1</td><td class="sd-d"><code>@Given("attacker {word} uses {word} on {word}")</code><br><span class="sd-m">SecuritySteps.uses()</span> <a href="../../assets/steps/SecuritySteps.java" target="_blank" rel="noopener">SecuritySteps.java:80</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">7</td><td class="sd-s"><b>And</b> attacker spy strikes at most 5 times, every 100 ticks</td><td class="sd-d"><code>@Given("attacker {word} strikes at most {int} time(s), every {int} ticks")</code><br><span class="sd-m">SecuritySteps.budgetEvery()</span> <a href="../../assets/steps/SecuritySteps.java" target="_blank" rel="noopener">SecuritySteps.java:92</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">10</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:244</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">11</td><td class="sd-s"><b>Then</b> the attack of spy lands</td><td class="sd-d"><code>@Then("the attack of {word} lands")</code><br><span class="sd-m">SecuritySteps.lands()</span> <a href="../../assets/steps/SecuritySteps.java" target="_blank" rel="noopener">SecuritySteps.java:214</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">12</td><td class="sd-s"><b>And</b> attacker spy strikes 5 times</td><td class="sd-d"><code>@Then("attacker {word} strikes {int} time(s)")</code><br><span class="sd-m">SecuritySteps.strikes()</span> <a href="../../assets/steps/SecuritySteps.java" target="_blank" rel="noopener">SecuritySteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr></tbody></table></div><details open class="sd-code"><summary>Java code of the 6 methods</summary><div class="sd-meth"><p><b>WarehouseSteps.reference()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 107</span></p><pre class="code"><code>@Given("a reference warehouse with {int} robots")
+public void reference(int robots) {
+    w.requireNotStarted("choosing the scenario");
+    w.system = WarehouseScenarios.build(robots);
+    w.origin = "WarehouseScenarios.build(" + robots + ")";
+    Observations.note(describe());
+}</code></pre></div>
+<div class="sd-meth"><p><b>SecuritySteps.uses()</b> <span class="muted">built-in step of the framework, SecuritySteps.java line 80</span></p><pre class="code"><code>@Given("attacker {word} uses {word} on {word}")
+public void uses(String id, String technique, String target) { add(id, null, technique, target); }</code></pre></div>
+<div class="sd-meth"><p><b>SecuritySteps.budgetEvery()</b> <span class="muted">built-in step of the framework, SecuritySteps.java line 92</span></p><pre class="code"><code>@Given("attacker {word} strikes at most {int} time(s), every {int} ticks")
+public void budgetEvery(String id, int n, int every) { AttackerSpec a = attacker(id); a.budget = n; a.everyTicks = every; }</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.runToEnd()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 244</span></p><pre class="code"><code>@When("the simulation runs to the end")
+public void runToEnd() throws Exception { runToEnd(w.defaultMaxTicks); }</code></pre></div>
+<div class="sd-meth"><p><b>SecuritySteps.lands()</b> <span class="muted">built-in step of the framework, SecuritySteps.java line 214</span></p><pre class="code"><code>@Then("the attack of {word} lands")
+public void lands(String id) { verdictIs(id, "LANDED"); }</code></pre></div>
+<div class="sd-meth"><p><b>SecuritySteps.strikes()</b> <span class="muted">built-in step of the framework, SecuritySteps.java line 245</span></p><pre class="code"><code>@Then("attacker {word} strikes {int} time(s)")
+public void strikes(String id, int n) {
+    int k = w().security().strikes(knownAttacker(id));
+    if (k != n) refuse(id, n + " strike(s)", k + " strike(s)");
+    noteAttacks(id);
+}</code></pre></div></details></div>
+<p>Run it. The notes show the five strikes, chosen by BIP when rb1 was moving and at least 100
+ticks after the previous one:</p>
+<pre><code>tick 1: spy I spy-position on rb1 -&gt; LANDED (read the position of rb1: (19,17))
+tick 101: spy I spy-position on rb1 -&gt; LANDED (read the position of rb1: (19,8))
+tick 474: spy I spy-position on rb1 -&gt; LANDED (read the position of rb1: (22,6))
+tick 574: spy I spy-position on rb1 -&gt; LANDED (read the position of rb1: (17,5))
+tick 674: spy I spy-position on rb1 -&gt; LANDED (read the position of rb1: (14,6))
+</code></pre>
+<p>Between tick 101 and 474 rb1 was not moving (it was collecting): the window was closed.</p>
+<h2>Step 4: your own Then steps</h2>
+<p>Create <code>features/steps/SecurityLabSteps.java</code>:</p>
+<pre><code class="language-java">import java.util.List;
+import org.verimag.brainiot.validation.Warehouse;
+import io.cucumber.java.en.Then;
+
+public class SecurityLabSteps {
+
+    @Then("{word} knows where robot {word} was at least {int} times")
+    public void knows(String attacker, String robot, int n) {
+        Warehouse w = Warehouse.current();
+        List&lt;String&gt; seen = w.security().observed(attacker).stream().filter(s -&gt; s.startsWith(robot + " ")).toList();
+        Warehouse.check(seen.size() &gt;= n, attacker + " learned positions of " + robot, "&gt;= " + n, seen.size() + " " + seen);
+        Warehouse.note(attacker + " learned " + seen);
+    }
+}
+</code></pre>
+<p>and use it: <code>And spy knows where robot rb1 was at least 5 times</code>. Add a second scenario with
+<code>the defence "tls" is on</code> and check <code>the attack of spy is blocked</code>.</p>
+<h2>Step 5: what a technique may use</h2>
+<table>
+<thead>
+<tr>
+<th><code>Context</code> method</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attacker()</code>, <code>target()</code>, <code>tick()</code></td>
+<td>who, on what, when</td>
+</tr>
+<tr>
+<td><code>defence(name)</code></td>
+<td>is a defence on (names in SECURITY.md section 5)</td>
+</tr>
+<tr>
+<td><code>effect(text)</code>, <code>violation(text)</code></td>
+<td>describe the strike; record a broken property</td>
+</tr>
+<tr>
+<td><code>moving(robot)</code>, <code>cell(robot)</code>, <code>doorPhase(door)</code></td>
+<td>read the warehouse</td>
+</tr>
+<tr>
+<td><code>component(element)</code>, <code>bipVariable(c, v)</code>, <code>bipAt(c, place)</code></td>
+<td>read the BIP model (<code>ord1</code> -&gt; <code>o_ord1</code>)</td>
+</tr>
+<tr>
+<td><code>setBipVariable(c, v, value)</code></td>
+<td>tamper with a BIP variable</td>
+</tr>
+<tr>
+<td><code>forgeDoorOpened(door)</code>, <code>forgeMoveDone(robot)</code></td>
+<td>spoof an event</td>
+</tr>
+<tr>
+<td><code>stopRobot(robot, why)</code></td>
+<td>send a command without principal</td>
+</tr>
+<tr>
+<td><code>observe(what)</code></td>
+<td>record what the attacker learned</td>
+</tr>
+<tr>
+<td><code>rejected(device, event, reason)</code></td>
+<td>write a <code>rejected</code> trace entry when a defence refuses</td>
+</tr>
+</tbody>
+</table>
+<h2>Assignments</h2>
+<ol>
+<li><strong>Spoofing:</strong> <code>spoof-any-door</code> (target kind <code>NONE</code>, target <code>-</code>) forges DOOR_OPENED for
+   whichever door is OPENING: loop over <code>door1</code> and <code>door2</code> with <code>ctx.doorPhase(d)</code> in
+   <code>window</code> and <code>strike</code>, and call <code>ctx.forgeDoorOpened(d)</code>. Check it with
+   <code>BIP consumes at least 2 forged events</code> and budget 3.</li>
+<li><strong>Tampering:</strong> <code>drain-slot</code> sets the BIP variable <code>stock</code> of a slot to 0
+   (<code>ctx.setBipVariable(ctx.component(ctx.target()), "stock", 0)</code>), detected by
+   <code>data integrity</code>. What is the outcome of the run when it lands?</li>
+<li><strong>Denial of service:</strong> <code>stop-storm</code> stops the target robot each time it moves
+   (budget 10, every 50 ticks), blocked by <code>principal</code>. Measure the delay with
+   <code>the orders are delayed by at least ... %</code>.</li>
+<li>Write a Then step <code>attacker &lt;id&gt; learned the route of robot &lt;r&gt;</code> that checks that the
+   observed cells form a connected path.</li>
+</ol></article><p class="doc-nav"><a href="../../doc.html?d=sec-07">← Tutorial 7: Several attackers, defence in depth</a></p></div></section></main>
+
+
+
+
+</body></html>

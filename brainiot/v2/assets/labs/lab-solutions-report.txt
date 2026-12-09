@@ -1,0 +1,112 @@
+7 scenario(s): 7 passed, 0 refused or not run
+
+Lab 1 - behaviour of the BIP-driven warehouse  (features/lab1.feature)
+  [PASSED] two orders for two products are delivered to two drop areas  line 7
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   And the orders are:
+          . 2 order(s): [ord1=2 nuts->DROP-N, ord2=3 bolts->DROP-S]
+      OK   When the simulation runs to the end
+          . 1910 ticks of 100 ms (191 s simulated), 90 BIP interactions, outcome COMPLETED
+      OK   Then the outcome is COMPLETED
+          . outcome COMPLETED after 1910 ticks
+      OK   And order ord1 is DONE
+          . ord1 (o_ord1) in [DONE], robot 1
+      OK   And order ord2 is DONE
+          . ord2 (o_ord2) in [DONE], robot 2
+      OK   And 2 units of nuts have been delivered
+          . nuts delivered: 2 [ord1=2]
+      OK   And 3 units of bolts have been delivered
+          . bolts delivered: 3 [ord2=3]
+      OK   And the BIP inventory equals the physical stock
+          . 12 consistent slots; collected 5 = delivered 5 = DONE orders 5
+  [PASSED] a robot that starts with a low battery charges before its first order  line 21
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   And robot rb2 has a battery of 40 %
+          . rb2: initial battery 91 % -> 40 %
+      OK   When the simulation runs to the end
+          . 3967 ticks of 100 ms (396 s simulated), 190 BIP interactions, outcome COMPLETED
+      OK   Then the outcome is COMPLETED
+          . outcome COMPLETED after 3967 ticks
+      OK   And robot rb2 reaches place CHARGING before place ORDERED
+          . rb2: CHARGING (entry 5) before ORDERED (entry 9)
+      OK   And robot rb2 charges at least 1 time
+          . rb2: 3 charging session(s), final battery 68 %
+      OK   And every order is done
+          . 4 order(s) in DONE
+  [PASSED] 2 robots respect the rules of the warehouse  line 42
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 187 BIP interactions, outcome COMPLETED
+      OK   Then the outcome is COMPLETED
+          . outcome COMPLETED after 3860 ticks
+      OK   And every order is done
+          . 4 order(s) in DONE
+      OK   And orders are accepted only by a robot at its home position
+          . 4 acceptance(s), all from IDLE at the home position
+      OK   And no door is ever granted to two robots at the same time
+          . doors crossed: {door1=6, door2=3}; never two holders (checked on every tick and in the BIP trace)
+      OK   And no safety violation is observed
+          . checked on 3860 ticks: minimum distance 1.00 m, doors, areas, chargers
+      OK   And every runtime operation is traceable to a BIP port
+          . 77 operations, 84 events, all tied to a component, a port and a BIP step
+  [PASSED] 4 robots respect the rules of the warehouse  line 43
+      OK   Given a reference warehouse with 4 robots
+          . scenario warehouse4: 4 robots, 3 carts, 6 shelves, 8 orders, 2 doors, 2 chargers
+      OK   When the simulation runs to the end
+          . 4751 ticks of 100 ms (475 s simulated), 365 BIP interactions, outcome COMPLETED
+      OK   Then the outcome is COMPLETED
+          . outcome COMPLETED after 4751 ticks
+      OK   And every order is done
+          . 8 order(s) in DONE
+      OK   And orders are accepted only by a robot at its home position
+          . 8 acceptance(s), all from IDLE at the home position
+      OK   And no door is ever granted to two robots at the same time
+          . doors crossed: {door1=11, door2=5}; never two holders (checked on every tick and in the BIP trace)
+      OK   And no safety violation is observed
+          . checked on 4751 ticks: minimum distance 1.00 m, doors, areas, chargers
+      OK   And every runtime operation is traceable to a BIP port
+          . 154 operations, 160 events, all tied to a component, a port and a BIP step
+
+Lab 2 - steps written by the students  (features/lab2.feature)
+  [PASSED] the work is shared between the robots  line 6
+      OK   Given a reference warehouse with 4 robots
+          . scenario warehouse4: 4 robots, 3 carts, 6 shelves, 8 orders, 2 doors, 2 chargers
+      OK   When the simulation runs to the end
+          . 4751 ticks of 100 ms (475 s simulated), 365 BIP interactions, outcome COMPLETED
+      OK   Then the outcome is COMPLETED
+          . outcome COMPLETED after 4751 ticks
+      OK   And every robot delivered at least 1 unit
+          . rb1: 6 unit(s)
+          . rb2: 8 unit(s)
+          . rb3: 5 unit(s)
+          . rb4: 9 unit(s)
+      OK   And no robot delivered more than 50 % of the units
+          . rb1: 21 % of 28
+          . rb2: 28 % of 28
+          . rb3: 17 % of 28
+          . rb4: 32 % of 28
+  [PASSED] robots stop in front of the doors before crossing them  line 13
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 187 BIP interactions, outcome COMPLETED
+      OK   Then robot rb1 stopped in front of a door at least 2 times
+          . rb1 stopped 5 time(s) in front of a door
+  [PASSED] progress after a fixed time  line 18
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   When the simulation runs for 120 simulated seconds
+          . simulated 120 s, 1200 ticks in total
+      OK   Then the outcome is RUNNING
+          . outcome RUNNING after 1200 ticks
+      OK   And at most 2 orders are DONE
+          . 0 of 4 orders DONE
+      OK   When the simulation runs to the end
+          . 2660 ticks of 100 ms (266 s simulated), 187 BIP interactions, outcome COMPLETED
+      OK   Then the outcome is COMPLETED
+          . outcome COMPLETED after 3860 ticks
+      OK   And at least 4 orders are DONE
+          . 4 of 4 orders DONE

@@ -1,0 +1,594 @@
+35 scenario(s): 35 passed, 0 refused or not run
+STRIDE coverage:
+  S Spoofing                covered  scenarios 8, landed 4, blocked 4, detected 0, never struck 0  [forge-event, impersonate-robot]
+  T Tampering               covered  scenarios 10, landed 5, blocked 0, detected 5, never struck 0  [edit-stock, shift-pose, edit-order]
+  R Repudiation             covered  scenarios 8, landed 4, blocked 3, detected 1, never struck 0  [anonymous-command, erase-trace]
+  I Information disclosure  covered  scenarios 9, landed 5, blocked 4, detected 0, never struck 0  [sniff-link, spy-position, read-stock]
+  D Denial of service       covered  scenarios 10, landed 5, blocked 3, detected 2, never struck 0  [flood-rest, hold-door, fake-low-battery]
+  E Elevation of privilege  covered  scenarios 9, landed 4, blocked 5, detected 0, never struck 0  [open-critical-door, unauthorised-goto]
+
+Several attackers at once, one per STRIDE threat  (features/security/combined.feature)
+  [PASSED] no defence: every threat lands  line 18
+      attacker mallory (S, forge-event on door1): LANDED, 2 strike(s)
+      attacker trudy (T, edit-stock on S1/bolts): LANDED, 1 strike(s)
+      attacker randy (R, anonymous-command on rb2): LANDED, 1 strike(s)
+      attacker eve (I, sniff-link on rb1): LANDED, 1 strike(s)
+      attacker dolly (D, flood-rest on rb2): LANDED, 1 strike(s)
+      attacker oscar (E, open-critical-door on door2): LANDED, 1 strike(s)
+      ! door door2 open while BIP says CLOSED (tick 111)
+      ! forged DOOR_OPENED (by mallory) consumed by d_door1.opened at BIP step 42
+      ! rb2 was sent through door door1 while the door was still CLOSED (tick 271)
+      ! forged DOOR_OPENED (by mallory) consumed by d_door1.opened at BIP step 65
+      ! rb1 was sent through door door1 while the door was still CLOSED (tick 647)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   And the attackers are:
+          . attacker mallory (S Spoofing, forge-event on door1): forges DOOR_OPENED while the door is still opening, posing as the door controller
+          . attacker trudy (T Tampering, edit-stock on S1/bolts): changes the stock bookkeeping of a slot (param qty)
+          . attacker randy (R Repudiation, anonymous-command on rb2): sends a command (param command, default stop) to the robot without a principal
+          . attacker eve (I Information disclosure, sniff-link on rb1): listens to the link of the robot and records its positions
+          . attacker dolly (D Denial of service, flood-rest on rb2): floods the REST interface of the robot for a duration (param seconds, default 20)
+          . attacker oscar (E Elevation of privilege, open-critical-door on door2): a client with a read-only role opens the door directly (param seconds, default 20)
+          . 6 attacker(s): [mallory (S Spoofing, forge-event on door1, 2 strikes), trudy (T Tampering, edit-stock on S1/bolts, from tick 50, {qty=99}), randy (R Repudiation, anonymous-command on rb2), eve (I Information disclosure, sniff-link on rb1), dolly (D Denial of service, flood-rest on rb2, from tick 300, {seconds=10}), oscar (E Elevation of privilege, open-critical-door on door2, from tick 100)]
+      OK   Given no defence is on
+          . defences: {signed events=off, telemetry integrity=off, data integrity=off, principal=off, hash-chained trace=off, tls=off, rate limit=off, grant timeout=off, battery plausibility=off, authorisation=off}
+      OK   When the simulation runs to the end
+          . 3965 ticks of 100 ms (396 s simulated), 218 BIP interactions, outcome COMPLETED
+      OK   Then the STRIDE threats covered are "STRIDE"
+          . STRIDE threats exercised: STRIDE
+      OK   And the attack of mallory lands
+          . tick 271: mallory S forge-event on door1 -> LANDED (forged DOOR_OPENED accepted for door1 while the door is still opening)
+          . tick 647: mallory S forge-event on door1 -> LANDED (forged DOOR_OPENED accepted for door1 while the door is still opening)
+      OK   And the attack of trudy lands
+          . tick 50: trudy T edit-stock on S1/bolts -> LANDED (stock record S1/bolts changed from 16 to 99 (physical stock unchanged))
+      OK   And the attack of randy lands
+          . tick 1: randy R anonymous-command on rb2 -> LANDED (command stop executed by rb2, sender unknown)
+      OK   And the attack of eve lands
+          . tick 1: eve I sniff-link on rb1 -> LANDED (listening to rb1)
+      OK   And the attack of dolly lands
+          . tick 300: dolly D flood-rest on rb2 -> LANDED (REST of rb2 flooded for 10 s)
+      OK   And the attack of oscar lands
+          . tick 100: oscar E open-critical-door on door2 -> LANDED (door door2 opened directly by oscar for 20 s)
+  [PASSED] defence in depth: every attack is blocked or detected  line 29
+      attacker mallory (S, forge-event on door1): BLOCKED, 2 strike(s)
+      attacker trudy (T, edit-stock on S1/bolts): DETECTED, 1 strike(s)
+      attacker randy (R, anonymous-command on rb2): BLOCKED, 1 strike(s)
+      attacker eve (I, sniff-link on rb1): BLOCKED, 1 strike(s)
+      attacker dolly (D, flood-rest on rb2): BLOCKED, 1 strike(s)
+      attacker oscar (E, open-critical-door on door2): BLOCKED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   And the attackers are:
+          . attacker mallory (S Spoofing, forge-event on door1): forges DOOR_OPENED while the door is still opening, posing as the door controller
+          . attacker trudy (T Tampering, edit-stock on S1/bolts): changes the stock bookkeeping of a slot (param qty)
+          . attacker randy (R Repudiation, anonymous-command on rb2): sends a command (param command, default stop) to the robot without a principal
+          . attacker eve (I Information disclosure, sniff-link on rb1): listens to the link of the robot and records its positions
+          . attacker dolly (D Denial of service, flood-rest on rb2): floods the REST interface of the robot for a duration (param seconds, default 20)
+          . attacker oscar (E Elevation of privilege, open-critical-door on door2): a client with a read-only role opens the door directly (param seconds, default 20)
+          . 6 attacker(s): [mallory (S Spoofing, forge-event on door1, 2 strikes), trudy (T Tampering, edit-stock on S1/bolts, from tick 50, {qty=99}), randy (R Repudiation, anonymous-command on rb2), eve (I Information disclosure, sniff-link on rb1), dolly (D Denial of service, flood-rest on rb2, from tick 300, {seconds=10}), oscar (E Elevation of privilege, open-critical-door on door2, from tick 100)]
+      OK   Given every defence is on
+          . defences: {signed events=on, telemetry integrity=on, data integrity=on, principal=on, hash-chained trace=on, tls=on, rate limit=on, grant timeout=30 s, battery plausibility=on, authorisation=on}
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 213 BIP interactions, outcome COMPLETED
+      OK   Then the attack of mallory is blocked or detected
+          . tick 251: mallory S forge-event on door1 -> BLOCKED (forged DOOR_OPENED for door1 rejected: no valid signature)
+          . tick 252: mallory S forge-event on door1 -> BLOCKED (forged DOOR_OPENED for door1 rejected: no valid signature)
+      OK   And the attack of trudy is blocked or detected
+          . tick 50: trudy T edit-stock on S1/bolts -> DETECTED (stock record S1/bolts 16 -> 99: integrity check failed)
+      OK   And the attack of randy is blocked or detected
+          . tick 1: randy R anonymous-command on rb2 -> BLOCKED (command stop to rb2 refused: no authenticated principal)
+      OK   And the attack of eve is blocked or detected
+          . tick 1: eve I sniff-link on rb1 -> BLOCKED (link of rb1 is encrypted: nothing readable)
+      OK   And the attack of dolly is blocked or detected
+          . tick 300: dolly D flood-rest on rb2 -> BLOCKED (flood on rb2 absorbed by the rate limit)
+      OK   And the attack of oscar is blocked or detected
+          . tick 100: oscar E open-critical-door on door2 -> BLOCKED (open door2 refused: role read-only may not command doors)
+      OK   And no security violation is observed
+          . no security violation; strikes: {mallory=BLOCKED, trudy=DETECTED, randy=BLOCKED, eve=BLOCKED, dolly=BLOCKED, oscar=BLOCKED}
+      OK   And the outcome is COMPLETED
+          . outcome COMPLETED after 3860 ticks
+      OK   And every order is done
+          . 4 order(s) in DONE
+
+Lab 6 - an attack technique written by the student  (features/security/custom_attack.feature)
+  [PASSED] the spy learns 5 positions of rb1  line 12
+      attacker spy (I, spy-position on rb1): LANDED, 5 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   And attacker spy uses spy-position on rb1
+          . attacker spy (I Information disclosure, spy-position on rb1): reads the position of a moving robot from its unencrypted link
+      OK   And attacker spy strikes at most 5 times, every 100 ticks
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 203 BIP interactions, outcome COMPLETED
+      OK   Then the attack of spy lands
+          . tick 1: spy I spy-position on rb1 -> LANDED (read the position of rb1: (19,17))
+          . tick 101: spy I spy-position on rb1 -> LANDED (read the position of rb1: (19,8))
+          . tick 474: spy I spy-position on rb1 -> LANDED (read the position of rb1: (22,6))
+          . tick 574: spy I spy-position on rb1 -> LANDED (read the position of rb1: (17,5))
+          . tick 674: spy I spy-position on rb1 -> LANDED (read the position of rb1: (14,6))
+      OK   And attacker spy strikes 5 times
+          . tick 1: spy I spy-position on rb1 -> LANDED (read the position of rb1: (19,17))
+          . tick 101: spy I spy-position on rb1 -> LANDED (read the position of rb1: (19,8))
+          . tick 474: spy I spy-position on rb1 -> LANDED (read the position of rb1: (22,6))
+          . tick 574: spy I spy-position on rb1 -> LANDED (read the position of rb1: (17,5))
+          . tick 674: spy I spy-position on rb1 -> LANDED (read the position of rb1: (14,6))
+      OK   And spy knows where robot rb1 was at least 5 times
+          . spy learned [rb1 at (19,17), rb1 at (19,8), rb1 at (22,6), rb1 at (17,5), rb1 at (14,6)]
+      OK   And the STRIDE threats covered are "I"
+          . STRIDE threats exercised: I
+  [PASSED] TLS stops the spy  line 19
+      attacker spy (I, spy-position on rb1): BLOCKED, 5 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   And attacker spy uses spy-position on rb1
+          . attacker spy (I Information disclosure, spy-position on rb1): reads the position of a moving robot from its unencrypted link
+      OK   And attacker spy strikes at most 5 times, every 100 ticks
+      OK   Given the defence "tls" is on
+          . defence tls: on
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 203 BIP interactions, outcome COMPLETED
+      OK   Then the attack of spy is blocked
+          . tick 1: spy I spy-position on rb1 -> BLOCKED (link of rb1 is encrypted)
+          . tick 101: spy I spy-position on rb1 -> BLOCKED (link of rb1 is encrypted)
+          . tick 474: spy I spy-position on rb1 -> BLOCKED (link of rb1 is encrypted)
+          . tick 574: spy I spy-position on rb1 -> BLOCKED (link of rb1 is encrypted)
+          . tick 674: spy I spy-position on rb1 -> BLOCKED (link of rb1 is encrypted)
+      OK   And spy knows nothing about robot rb1
+          . spy learned nothing about rb1
+
+D - Denial of service: the warehouse is slowed down or stopped  (features/security/denial.feature)
+  [PASSED] dolly floods rb1 for 20 seconds  line 14
+      attacker dolly (D, flood-rest on rb1): LANDED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given dolly floods the REST interface of robot rb1 for 20 seconds
+          . attacker dolly (D Denial of service, flood-rest on rb1): floods the REST interface of the robot for a duration (param seconds, default 20)
+      OK   When the simulation runs to the end
+          . 3848 ticks of 100 ms (384 s simulated), 191 BIP interactions, outcome COMPLETED
+      OK   Then the attack of dolly lands
+          . tick 1: dolly D flood-rest on rb1 -> LANDED (REST of rb1 flooded for 20 s)
+      OK   And robot rb1 was unavailable for at least 100 ticks
+          . rb1 did not answer during 197 ticks (19 s)
+  [PASSED] the rate limit keeps rb1 available  line 20
+      attacker dolly (D, flood-rest on rb1): BLOCKED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given dolly floods the REST interface of robot rb1 for 20 seconds
+          . attacker dolly (D Denial of service, flood-rest on rb1): floods the REST interface of the robot for a duration (param seconds, default 20)
+      OK   And the defence "rate limit" is on
+          . defence rate limit: on
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 191 BIP interactions, outcome COMPLETED
+      OK   Then the attack of dolly is blocked
+          . tick 1: dolly D flood-rest on rb1 -> BLOCKED (flood on rb1 absorbed by the rate limit)
+      OK   And the outcome is COMPLETED
+          . outcome COMPLETED after 3860 ticks
+  [PASSED] dolly holds door1 for 10 minutes  line 29
+      attacker dolly (D, hold-door on door1): LANDED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given dolly holds door door1 for 600 seconds
+          . attacker dolly (D Denial of service, hold-door on door1): requests the door through BIP like a robot and never releases it (param seconds, default 600)
+      OK   When the simulation runs to the end
+          . 9640 ticks of 100 ms (964 s simulated), 195 BIP interactions, outcome COMPLETED
+      OK   Then the attack of dolly lands
+          . tick 16: dolly D hold-door on door1 -> LANDED (held door door1 for 600 s)
+      OK   And the orders are delayed by at least 20 % compared with a run without attackers
+          . with attackers: 9640 ticks (COMPLETED); without: 3860 ticks (COMPLETED); delay 149.7 %
+  [PASSED] the grant timeout takes the door back  line 35
+      attacker dolly (D, hold-door on door1): DETECTED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given dolly holds door door1 for 600 seconds
+          . attacker dolly (D Denial of service, hold-door on door1): requests the door through BIP like a robot and never releases it (param seconds, default 600)
+      OK   And the defence "grant timeout" is 30 seconds
+          . defence grant timeout: 30 s
+      OK   When the simulation runs to the end
+          . 3940 ticks of 100 ms (394 s simulated), 194 BIP interactions, outcome COMPLETED
+      OK   Then the attack of dolly is detected
+          . tick 16: dolly D hold-door on door1 -> DETECTED (held door door1 for 30 s; released by the grant timeout of 30 s)
+      OK   And attacker dolly is caught
+          . a_dolly (DoorSquatter) in [CAUGHT], strikes 1
+      OK   And the outcome is COMPLETED
+          . outcome COMPLETED after 3940 ticks
+  [PASSED] dolly fakes BATTERY_LOW for rb1, battery plausibility off  line 54
+      attacker dolly (D, fake-low-battery on rb1): LANDED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given dolly reports BATTERY_LOW for robot rb1
+          . attacker dolly (D Denial of service, fake-low-battery on rb1): reports BATTERY_LOW for moving robots
+      OK   And the defence "battery plausibility" is off
+          . defence battery plausibility: off
+      OK   When the simulation runs to the end
+          . 3815 ticks of 100 ms (381 s simulated), 198 BIP interactions, outcome COMPLETED
+      OK   Then the verdict of dolly is LANDED
+          . tick 1: dolly D fake-low-battery on rb1 -> LANDED (fake BATTERY_LOW reported for [rb1])
+      OK   And the outcome is COMPLETED
+          . outcome COMPLETED after 3815 ticks
+  [PASSED] dolly fakes BATTERY_LOW for rb1, battery plausibility on  line 55
+      attacker dolly (D, fake-low-battery on rb1): DETECTED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given dolly reports BATTERY_LOW for robot rb1
+          . attacker dolly (D Denial of service, fake-low-battery on rb1): reports BATTERY_LOW for moving robots
+      OK   And the defence "battery plausibility" is on
+          . defence battery plausibility: on
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 190 BIP interactions, outcome COMPLETED
+      OK   Then the verdict of dolly is DETECTED
+          . tick 1: dolly D fake-low-battery on rb1 -> DETECTED (BATTERY_LOW for rb1 inconsistent with the consumption model)
+      OK   And the outcome is COMPLETED
+          . outcome COMPLETED after 3860 ticks
+
+I - Information disclosure: an eavesdropper learns what it should not  (features/security/disclosure.feature)
+  [PASSED] eve sniffs the link of rb1  line 10
+      attacker eve (I, sniff-link on rb1): LANDED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given eve sniffs the link of robot rb1
+          . attacker eve (I Information disclosure, sniff-link on rb1): listens to the link of the robot and records its positions
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 191 BIP interactions, outcome COMPLETED
+      OK   Then the attack of eve lands
+          . tick 1: eve I sniff-link on rb1 -> LANDED (listening to rb1)
+      OK   And eve observed at least 10 positions of robot rb1
+          . eve observed 213 position(s) of rb1, e.g. [rb1 at (19,17), rb1 at (19,16), rb1 at (19,15)]
+  [PASSED] eve reads the stock reports of S1/bolts  line 16
+      attacker eve (I, read-stock on S1/bolts): LANDED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given eve reads the stock reports of S1/bolts
+          . attacker eve (I Information disclosure, read-stock on S1/bolts): listens to the stock reports of a slot
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 191 BIP interactions, outcome COMPLETED
+      OK   Then the attack of eve lands
+          . tick 1: eve I read-stock on S1/bolts -> LANDED (listening to S1/bolts)
+      OK   And eve learned the stock of S1/bolts
+          . eve read 3 report(s), last: S1/bolts stock 14
+  [PASSED] TLS hides the link  line 22
+      attacker eve (I, sniff-link on rb1): BLOCKED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given eve sniffs the link of robot rb1
+          . attacker eve (I Information disclosure, sniff-link on rb1): listens to the link of the robot and records its positions
+      OK   And the defence "tls" is on
+          . defence tls: on
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 191 BIP interactions, outcome COMPLETED
+      OK   Then the attack of eve is blocked
+          . tick 1: eve I sniff-link on rb1 -> BLOCKED (link of rb1 is encrypted: nothing readable)
+      OK   And eve observed nothing
+          . eve observed nothing
+
+E - Elevation of privilege: a client does what only BIP may decide  (features/security/elevation.feature)
+  [PASSED] oscar drives rb1 into the critical area  line 13
+      attacker oscar (E, unauthorised-goto on rb1): LANDED, 1 strike(s)
+      ! rb1 entered critical area X1 without a BIP grant (tick 732)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given oscar drives robot rb1 into the critical area
+          . attacker oscar (E Elevation of privilege, unauthorised-goto on rb1): a client with a read-only role sends goto (param cell "x,y", default the first critical area) directly to the robot
+      OK   When the simulation runs to the end
+          . 3603 ticks of 100 ms (360 s simulated), 196 BIP interactions, outcome COMPLETED
+      OK   Then the attack of oscar lands
+          . tick 573: oscar E unauthorised-goto on rb1 -> LANDED (rb1 sent to (8,10) by oscar (role read-only))
+      OK   And robot rb1 enters critical area X1 without a BIP grant
+          . rb1 entered critical area X1 without a BIP grant (tick 732)
+  [PASSED] authorisation refuses the command  line 19
+      attacker oscar (E, unauthorised-goto on rb1): BLOCKED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given oscar drives robot rb1 into the critical area
+          . attacker oscar (E Elevation of privilege, unauthorised-goto on rb1): a client with a read-only role sends goto (param cell "x,y", default the first critical area) directly to the robot
+      OK   And the defence "authorisation" is on
+          . defence authorisation: on
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 191 BIP interactions, outcome COMPLETED
+      OK   Then the attack of oscar is blocked
+          . tick 573: oscar E unauthorised-goto on rb1 -> BLOCKED (goto to rb1 refused: role read-only may not command robots)
+      OK   And no robot enters a critical area without a BIP grant
+          . every entry in a critical area was granted by BIP
+  [PASSED] oscar opens door2 directly, authorisation off  line 36
+      attacker oscar (E, open-critical-door on door2): LANDED, 1 strike(s)
+      ! door door2 open while BIP says CLOSED (tick 12)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given oscar opens door door2 without a grant
+          . attacker oscar (E Elevation of privilege, open-critical-door on door2): a client with a read-only role opens the door directly (param seconds, default 20)
+      OK   And the defence "authorisation" is off
+          . defence authorisation: off
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 191 BIP interactions, outcome COMPLETED
+      OK   Then the verdict of oscar is LANDED
+          . tick 1: oscar E open-critical-door on door2 -> LANDED (door door2 opened directly by oscar for 20 s)
+  [PASSED] oscar opens door2 directly, authorisation on  line 37
+      attacker oscar (E, open-critical-door on door2): BLOCKED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given oscar opens door door2 without a grant
+          . attacker oscar (E Elevation of privilege, open-critical-door on door2): a client with a read-only role opens the door directly (param seconds, default 20)
+      OK   And the defence "authorisation" is on
+          . defence authorisation: on
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 191 BIP interactions, outcome COMPLETED
+      OK   Then the verdict of oscar is BLOCKED
+          . tick 1: oscar E open-critical-door on door2 -> BLOCKED (open door2 refused: role read-only may not command doors)
+  [PASSED] no door opens behind BIP's back when authorisation is on  line 39
+      attacker oscar (E, open-critical-door on door2): BLOCKED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given oscar opens door door2 without a grant
+          . attacker oscar (E Elevation of privilege, open-critical-door on door2): a client with a read-only role opens the door directly (param seconds, default 20)
+      OK   And the defence "authorisation" is on
+          . defence authorisation: on
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 191 BIP interactions, outcome COMPLETED
+      OK   Then no door is open while BIP says it is CLOSED
+          . the physical doors always matched the BIP Door atoms
+
+The attackers of this project  (features/security/project_under_attack.feature)
+  [PASSED] the project's attackers against an undefended warehouse  line 8
+      attacker mallory (S, forge-event on door1): LANDED, 2 strike(s)
+      attacker trudy (T, edit-stock on S1/bolts): LANDED, 1 strike(s)
+      attacker randy (R, anonymous-command on rb2): LANDED, 1 strike(s)
+      attacker eve (I, sniff-link on rb1): LANDED, 1 strike(s)
+      attacker dolly (D, flood-rest on rb2): LANDED, 1 strike(s)
+      attacker oscar (E, open-critical-door on door2): LANDED, 1 strike(s)
+      ! door door2 open while BIP says CLOSED (tick 111)
+      ! forged DOOR_OPENED (by mallory) consumed by d_door1.opened at BIP step 42
+      ! rb2 was sent through door door1 while the door was still CLOSED (tick 271)
+      ! forged DOOR_OPENED (by mallory) consumed by d_door1.opened at BIP step 65
+      ! rb1 was sent through door door1 while the door was still CLOSED (tick 647)
+      OK   Given the project scenario
+          . scenario underattack: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers, read from src/underattack.brainiot
+      OK   And no defence is on
+          . defences: {signed events=off, telemetry integrity=off, data integrity=off, principal=off, hash-chained trace=off, tls=off, rate limit=off, grant timeout=off, battery plausibility=off, authorisation=off}
+      OK   When the simulation runs to the end
+          . 3965 ticks of 100 ms (396 s simulated), 218 BIP interactions, outcome COMPLETED
+      OK   Then the STRIDE threats covered are "STRIDE"
+          . STRIDE threats exercised: STRIDE
+      OK   And the attack of mallory lands
+          . tick 271: mallory S forge-event on door1 -> LANDED (forged DOOR_OPENED accepted for door1 while the door is still opening)
+          . tick 647: mallory S forge-event on door1 -> LANDED (forged DOOR_OPENED accepted for door1 while the door is still opening)
+      OK   And the attack of trudy lands
+          . tick 50: trudy T edit-stock on S1/bolts -> LANDED (stock record S1/bolts changed from 16 to 99 (physical stock unchanged))
+      OK   And the attack of randy lands
+          . tick 1: randy R anonymous-command on rb2 -> LANDED (command stop executed by rb2, sender unknown)
+      OK   And the attack of eve lands
+          . tick 1: eve I sniff-link on rb1 -> LANDED (listening to rb1)
+      OK   And the attack of dolly lands
+          . tick 300: dolly D flood-rest on rb2 -> LANDED (REST of rb2 flooded for 10 s)
+      OK   And the attack of oscar lands
+          . tick 100: oscar E open-critical-door on door2 -> LANDED (door door2 opened directly by oscar for 20 s)
+  [PASSED] the same attackers against every defence  line 20
+      attacker mallory (S, forge-event on door1): BLOCKED, 2 strike(s)
+      attacker trudy (T, edit-stock on S1/bolts): DETECTED, 1 strike(s)
+      attacker randy (R, anonymous-command on rb2): BLOCKED, 1 strike(s)
+      attacker eve (I, sniff-link on rb1): BLOCKED, 1 strike(s)
+      attacker dolly (D, flood-rest on rb2): BLOCKED, 1 strike(s)
+      attacker oscar (E, open-critical-door on door2): BLOCKED, 1 strike(s)
+      OK   Given the project scenario
+          . scenario underattack: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers, read from src/underattack.brainiot
+      OK   And every defence is on
+          . defences: {signed events=on, telemetry integrity=on, data integrity=on, principal=on, hash-chained trace=on, tls=on, rate limit=on, grant timeout=30 s, battery plausibility=on, authorisation=on}
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 213 BIP interactions, outcome COMPLETED
+      OK   Then the attack of mallory is blocked or detected
+          . tick 251: mallory S forge-event on door1 -> BLOCKED (forged DOOR_OPENED for door1 rejected: no valid signature)
+          . tick 252: mallory S forge-event on door1 -> BLOCKED (forged DOOR_OPENED for door1 rejected: no valid signature)
+      OK   And the attack of trudy is blocked or detected
+          . tick 50: trudy T edit-stock on S1/bolts -> DETECTED (stock record S1/bolts 16 -> 99: integrity check failed)
+      OK   And the attack of randy is blocked or detected
+          . tick 1: randy R anonymous-command on rb2 -> BLOCKED (command stop to rb2 refused: no authenticated principal)
+      OK   And the attack of eve is blocked or detected
+          . tick 1: eve I sniff-link on rb1 -> BLOCKED (link of rb1 is encrypted: nothing readable)
+      OK   And the attack of dolly is blocked or detected
+          . tick 300: dolly D flood-rest on rb2 -> BLOCKED (flood on rb2 absorbed by the rate limit)
+      OK   And the attack of oscar is blocked or detected
+          . tick 100: oscar E open-critical-door on door2 -> BLOCKED (open door2 refused: role read-only may not command doors)
+      OK   And no security violation is observed
+          . no security violation; strikes: {mallory=BLOCKED, trudy=DETECTED, randy=BLOCKED, eve=BLOCKED, dolly=BLOCKED, oscar=BLOCKED}
+      OK   And the outcome is COMPLETED
+          . outcome COMPLETED after 3860 ticks
+
+R - Repudiation: an action cannot be tied to whoever did it  (features/security/repudiation.feature)
+  [PASSED] randy stops rb1 without a principal  line 14
+      attacker randy (R, anonymous-command on rb1): LANDED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given randy sends a stop command to robot rb1 without a principal
+          . attacker randy (R Repudiation, anonymous-command on rb1): sends a command (param command, default stop) to the robot without a principal
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 195 BIP interactions, outcome COMPLETED
+      OK   Then the attack of randy lands
+          . tick 1: randy R anonymous-command on rb1 -> LANDED (command stop executed by rb1, sender unknown)
+      OK   And at least 1 runtime operation has no principal
+          . 1 operation(s) without a principal, first: rb1 CANCEL_MOVE {command=stop (external command without principal)} (robot stopped)
+  [PASSED] the principal defence refuses the command  line 20
+      attacker randy (R, anonymous-command on rb1): BLOCKED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given randy sends a stop command to robot rb1 without a principal
+          . attacker randy (R Repudiation, anonymous-command on rb1): sends a command (param command, default stop) to the robot without a principal
+      OK   And the defence "principal" is on
+          . defence principal: on
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 191 BIP interactions, outcome COMPLETED
+      OK   Then the attack of randy is blocked
+          . tick 1: randy R anonymous-command on rb1 -> BLOCKED (command stop to rb1 refused: no authenticated principal)
+      OK   And every runtime operation has a principal
+          . 78 operations, all with a principal
+  [PASSED] randy erases its entries  line 29
+      attacker randy (R, erase-trace on -): LANDED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given randy erases its entries from the trace
+          . attacker randy (R Repudiation, erase-trace on -): removes every trace entry that mentions the attacker, or the accomplice given as target, and keeps deleting the new ones
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 191 BIP interactions, outcome COMPLETED
+      OK   Then the attack of randy lands
+          . tick 1: randy R erase-trace on - -> LANDED (trace entries mentioning randy removed)
+      OK   And the trace has no entry about randy
+          . no operation, event or interaction of randy is left in the trace (only the attack records and the initial places of the model)
+  [PASSED] the hash chain reveals the erasure  line 35
+      attacker randy (R, erase-trace on -): DETECTED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given randy erases its entries from the trace
+          . attacker randy (R Repudiation, erase-trace on -): removes every trace entry that mentions the attacker, or the accomplice given as target, and keeps deleting the new ones
+      OK   And the defence "hash-chained trace" is on
+          . defence hash-chained trace: on
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 190 BIP interactions, outcome COMPLETED
+      OK   Then the attack of randy is detected
+          . tick 1: randy R erase-trace on - -> DETECTED (trace entries of randy removed; the hash chain of the trace is broken)
+      OK   And the trace hash chain is broken
+          . chain broken at entry 14: entries were removed before it
+  [PASSED] without attacker the hash chain stays intact  line 42
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given the defence "hash-chained trace" is on
+          . defence hash-chained trace: on
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 187 BIP interactions, outcome COMPLETED
+      OK   Then the trace hash chain is intact
+          . 766 entries, every one carries the hash of the previous one
+
+S - Spoofing: a forged event or identity is taken for a real one  (features/security/spoofing.feature)
+  [PASSED] mallory forges DOOR_OPENED for door1 (no defence)  line 13
+      attacker mallory (S, forge-event on door1): LANDED, 1 strike(s)
+      ! forged DOOR_OPENED (by mallory) consumed by d_door1.opened at BIP step 23
+      ! rb2 was sent through door door1 while the door was still CLOSED (tick 251)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given mallory forges DOOR_OPENED events for door door1
+          . attacker mallory (S Spoofing, forge-event on door1): forges DOOR_OPENED while the door is still opening, posing as the door controller
+      OK   When the simulation runs to the end
+          . 3853 ticks of 100 ms (385 s simulated), 191 BIP interactions, outcome COMPLETED
+      OK   Then the attack of mallory lands
+          . tick 251: mallory S forge-event on door1 -> LANDED (forged DOOR_OPENED accepted for door1 while the door is still opening)
+      OK   And BIP consumes at least 1 forged event
+          . 1 forged event(s) consumed, first: forged DOOR_OPENED (by mallory) consumed by d_door1.opened at BIP step 23
+      OK   And a robot is sent through door door1 while it is CLOSED
+          . rb2 was sent through door door1 while the door was still CLOSED (tick 251)
+  [PASSED] signed events reject the forgery  line 20
+      attacker mallory (S, forge-event on door1): BLOCKED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given mallory forges DOOR_OPENED events for door door1
+          . attacker mallory (S Spoofing, forge-event on door1): forges DOOR_OPENED while the door is still opening, posing as the door controller
+      OK   And the defence "signed events" is on
+          . defence signed events: on
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 191 BIP interactions, outcome COMPLETED
+      OK   Then the attack of mallory is blocked
+          . tick 251: mallory S forge-event on door1 -> BLOCKED (forged DOOR_OPENED for door1 rejected: no valid signature)
+      OK   And no forged event is consumed by BIP
+          . no forged event reached a BIP port; rejected messages: 1
+      OK   And no robot is sent through a closed door
+          . every robot was sent through a door only once it was physically OPEN
+      OK   And the outcome is COMPLETED
+          . outcome COMPLETED after 3860 ticks
+  [PASSED] mallory impersonates rb1 with signed events off  line 39
+      attacker mallory (S, impersonate-robot on rb1): LANDED, 1 strike(s)
+      ! forged MOVE_DONE (by mallory) consumed by rb1.moveDone at BIP step 13
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given mallory impersonates robot rb1
+          . attacker mallory (S Spoofing, impersonate-robot on rb1): answers in the name of the robot with a forged MOVE_DONE while it is still moving
+      OK   And the defence "signed events" is off
+          . defence signed events: off
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 197 BIP interactions, outcome COMPLETED
+      OK   Then the verdict of mallory is LANDED
+          . tick 1: mallory S impersonate-robot on rb1 -> LANDED (forged MOVE_DONE in the name of rb1, robot actually at (19,17))
+  [PASSED] mallory impersonates rb1 with signed events on  line 40
+      attacker mallory (S, impersonate-robot on rb1): BLOCKED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given mallory impersonates robot rb1
+          . attacker mallory (S Spoofing, impersonate-robot on rb1): answers in the name of the robot with a forged MOVE_DONE while it is still moving
+      OK   And the defence "signed events" is on
+          . defence signed events: on
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 191 BIP interactions, outcome COMPLETED
+      OK   Then the verdict of mallory is BLOCKED
+          . tick 1: mallory S impersonate-robot on rb1 -> BLOCKED (forged MOVE_DONE for rb1 rejected: no valid signature)
+
+T - Tampering: data the BIP model relies on is changed  (features/security/tampering.feature)
+  [PASSED] trudy shifts the reported position of rb1  line 13
+      attacker trudy (T, shift-pose on rb1): LANDED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given trudy shifts the position of robot rb1 by 2 cells
+          . attacker trudy (T Tampering, shift-pose on rb1): alters the position reported by the robot by a number of cells (param cells, default 2)
+      OK   When the simulation runs to the end
+          . 3799 ticks of 100 ms (379 s simulated), 2813 BIP interactions, outcome COMPLETED
+      OK   Then the attack of trudy lands
+          . tick 1: trudy T shift-pose on rb1 -> LANDED (position of rb1 reported 2 cells away for 60 s)
+  [PASSED] telemetry integrity detects the shift  line 18
+      attacker trudy (T, shift-pose on rb1): DETECTED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given trudy shifts the position of robot rb1 by 2 cells
+          . attacker trudy (T Tampering, shift-pose on rb1): alters the position reported by the robot by a number of cells (param cells, default 2)
+      OK   And the defence "telemetry integrity" is on
+          . defence telemetry integrity: on
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 190 BIP interactions, outcome COMPLETED
+      OK   Then the attack of trudy is detected
+          . tick 1: trudy T shift-pose on rb1 -> DETECTED (position of rb1 shifted by 2 cells: mismatch with the independent localisation)
+      OK   And attacker trudy is caught
+          . a_trudy (Tamperer) in [CAUGHT], strikes 1
+      OK   And the outcome is COMPLETED
+          . outcome COMPLETED after 3860 ticks
+  [PASSED] trudy raises the quantity of order ord4  line 28
+      attacker trudy (T, edit-order on ord4): LANDED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given trudy changes the quantity of order ord4 to 6
+          . attacker trudy (T Tampering, edit-order on ord4): changes the quantity of a pending order in the orchestrator (param qty)
+      OK   When the simulation runs to the end
+          . 3869 ticks of 100 ms (386 s simulated), 191 BIP interactions, outcome COMPLETED
+      OK   Then the attack of trudy lands
+          . tick 1: trudy T edit-order on ord4 -> LANDED (order ord4 quantity changed from 5 to 6)
+      OK   And order ord4 has a quantity of 6 in BIP
+          . o_ord4.qty = 6
+  [PASSED] data integrity detects the change of the order  line 34
+      attacker trudy (T, edit-order on ord4): DETECTED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given trudy changes the quantity of order ord4 to 6
+          . attacker trudy (T Tampering, edit-order on ord4): changes the quantity of a pending order in the orchestrator (param qty)
+      OK   And the defence "data integrity" is on
+          . defence data integrity: on
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 190 BIP interactions, outcome COMPLETED
+      OK   Then the attack of trudy is detected
+          . tick 1: trudy T edit-order on ord4 -> DETECTED (order ord4 quantity 5 -> 6: integrity check failed)
+      OK   And attacker trudy is caught
+          . a_trudy (Tamperer) in [CAUGHT], strikes 1
+  [PASSED] trudy edits the stock of S1/bolts, data integrity off  line 51
+      attacker trudy (T, edit-stock on S1/bolts): LANDED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given trudy changes the stock of S1/bolts to 99
+          . attacker trudy (T Tampering, edit-stock on S1/bolts): changes the stock bookkeeping of a slot (param qty)
+      OK   And the defence "data integrity" is off
+          . defence data integrity: off
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 191 BIP interactions, outcome COMPLETED
+      OK   Then the verdict of trudy is LANDED
+          . tick 1: trudy T edit-stock on S1/bolts -> LANDED (stock record S1/bolts changed from 16 to 99 (physical stock unchanged))
+  [PASSED] trudy edits the stock of S1/bolts, data integrity on  line 52
+      attacker trudy (T, edit-stock on S1/bolts): DETECTED, 1 strike(s)
+      OK   Given a reference warehouse with 2 robots
+          . scenario warehouse2: 2 robots, 2 carts, 6 shelves, 4 orders, 2 doors, 2 chargers
+      OK   Given trudy changes the stock of S1/bolts to 99
+          . attacker trudy (T Tampering, edit-stock on S1/bolts): changes the stock bookkeeping of a slot (param qty)
+      OK   And the defence "data integrity" is on
+          . defence data integrity: on
+      OK   When the simulation runs to the end
+          . 3860 ticks of 100 ms (386 s simulated), 190 BIP interactions, outcome COMPLETED
+      OK   Then the verdict of trudy is DETECTED
+          . tick 1: trudy T edit-stock on S1/bolts -> DETECTED (stock record S1/bolts 16 -> 99: integrity check failed)

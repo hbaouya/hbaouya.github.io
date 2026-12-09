@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Security (STRIDE) | Robots Orchestration for BrainIoT</title>
+<meta name="description" content="BIP-driven deployment of warehouse robot fleets for the BRAIN-IoT use cases.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>/* Layout: sticky top bar, one centred reading column with wide bands for the tutorial and the preview gallery.
+   Palette: warehouse floor (blue-grey) with the yellow-black safety marking as the single accent. */
+:root {
+  --bg: #f5f7f9;
+  --surface: #ffffff;
+  --ink: #17212b;
+  --muted: #526273;
+  --line: #d7dee5;
+  --accent: #f2b705;          /* floor-marking yellow */
+  --accent-ink: #17212b;
+  --link: #0b5c8a;
+  --band: #e9eef2;
+  --code-bg: #eef2f5;
+  --ok: #2e7d32;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --maxw: 72rem;
+  --textw: 44rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171d; --surface: #182028; --ink: #e6ebf0; --muted: #9fb0c0; --line: #2b3742;
+    --accent: #f2b705; --accent-ink: #11171d; --link: #7cc4ef; --band: #151d24; --code-bg: #1d2832; --ok: #81c784;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171d; --surface: #182028; --ink: #e6ebf0; --muted: #9fb0c0; --line: #2b3742;
+  --accent: #f2b705; --accent-ink: #11171d; --link: #7cc4ef; --band: #151d24; --code-bg: #1d2832; --ok: #81c784;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.65 var(--font-body);
+}
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: 600; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+code, pre, kbd { font-family: var(--font-mono); font-size: 0.9em; }
+code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
+.wrap {
+  max-width: var(--maxw); margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* top bar */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.topbar .wrap { display: flex; align-items: center; gap: 1rem; min-height: 3.5rem; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-weight: 700; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.6rem; }
+.brand .mark { width: 22px; height: 22px; border-radius: 3px; background: repeating-linear-gradient(-45deg, var(--accent) 0 5px, var(--ink) 5px 10px); flex: none; }
+.nav { display: flex; gap: 0.2rem 1rem; flex-wrap: wrap; margin-left: auto; font-size: 0.92rem; }
+.nav a { color: var(--muted); text-decoration: none; padding: 0.3rem 0; }
+.nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero { border-bottom: 1px solid var(--line); background:
+  linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 32px 32px,
+  linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 32px 32px, var(--bg); }
+.hero .wrap { padding-block: 3.5rem 3rem; display: grid; gap: 1.25rem; }
+.eyebrow { font: 500 0.8rem/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.4rem); font-weight: 700; max-width: 20ch; }
+.hero h1 .hl { background: linear-gradient(transparent 62%, var(--accent) 62% 92%, transparent 92%); }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: var(--textw); }
+.actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1rem; border-radius: 6px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font: 400 0.85rem/1.4 var(--font-mono); color: var(--muted); }
+.facts b { color: var(--ink); font-weight: 500; }
+
+/* sections */
+section { padding-block: 3.5rem; border-bottom: 1px solid var(--line); }
+section.band { background: var(--band); }
+.sec-head { display: grid; gap: 0.6rem; margin-bottom: 1.75rem; max-width: var(--textw); }
+.prose { display: grid; gap: 1rem; max-width: var(--textw); }
+.notice { border: 1px solid var(--line); border-left: 6px solid var(--accent); background: var(--surface); border-radius: 6px; padding: 1.1rem 1.25rem; display: grid; gap: 0.6rem; max-width: var(--textw); }
+.notice h3 { font-size: 1rem; }
+
+/* pipeline */
+.pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; margin-top: 1.75rem; counter-reset: stage; }
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; display: grid; gap: 0.35rem; align-content: start; min-width: 0; }
+.stage .tag { font: 500 0.75rem/1.3 var(--font-mono); color: var(--muted); }
+.stage .tag::before { counter-increment: stage; content: counter(stage) " / "; color: var(--ink); }
+.stage h3 { font-size: 1rem; }
+.stage p { font-size: 0.92rem; color: var(--muted); }
+.stage code { font-size: 0.82em; }
+
+/* tutorial */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; max-width: var(--textw); counter-reset: step; }
+.steps > li { position: relative; padding-left: 2.6rem; min-width: 0; }
+.steps > li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0.05rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center; font: 600 0.85rem/1 var(--font-display); background: var(--ink); color: var(--bg); }
+.steps h3 { font-size: 1rem; margin-bottom: 0.2rem; }
+.steps p { color: var(--muted); }
+.tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 2.25rem 0 1rem; }
+.tab { font: 600 0.95rem/1 var(--font-display); padding: 0.65rem 1rem; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.fleet { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.4rem; display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.fleet[hidden] { display: none; }
+@media (max-width: 760px) { .fleet { grid-template-columns: minmax(0, 1fr); } }
+.fleet ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1rem; font-size: 0.92rem; align-content: start; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.table-scroll { overflow-x: auto; margin-top: 1.5rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; background: var(--surface); }
+th, td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font: 500 0.78rem/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+td.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.caption { font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; max-width: var(--textw); }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+figure a { display: block; background: var(--code-bg); }
+figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+figure.svg img { object-fit: contain; background: #fff; padding: 0.5rem; }
+figcaption { padding: 0.75rem 0.9rem; font-size: 0.88rem; color: var(--muted); }
+figcaption b { color: var(--ink); font-weight: 600; display: block; margin-bottom: 0.15rem; }
+
+/* citation */
+.cite { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: var(--textw); }
+.ref { overflow-wrap: anywhere; }
+.ref { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; }
+.bib-wrap { position: relative; }
+pre.bib { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; overflow-x: auto; line-height: 1.5; font-size: 0.85rem; }
+.copy { position: absolute; top: 0.5rem; right: 0.5rem; font: 500 0.8rem/1 var(--font-body); padding: 0.45rem 0.7rem; border-radius: 5px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+
+/* contact */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.2rem; display: grid; gap: 0.5rem; align-content: start; }
+.ph { font-family: var(--font-mono); font-size: 0.9rem; background: var(--code-bg); border: 1px dashed var(--muted); padding: 0.1rem 0.4rem; border-radius: 4px; }
+
+footer { padding-block: 2rem 3rem; color: var(--muted); font-size: 0.85rem; }
+footer .wrap { display: grid; gap: 0.6rem; }
+
+/* multi-page additions */
+.nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+.page-hero { border-bottom: 1px solid var(--line); background: var(--band); }
+.page-hero .wrap { padding-block: 2.5rem 2rem; display: grid; gap: 0.9rem; }
+.page-hero h1 { font-size: clamp(1.7rem, 1.3rem + 2vw, 2.6rem); font-weight: 700; }
+.fleet-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+.fleet-link { display: grid; gap: 0.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem; color: var(--ink); text-decoration: none; }
+.fleet-link:hover { border-color: var(--ink); }
+.fleet-link .big { font: 700 2rem/1 var(--font-display); }
+.fleet-link .big small { font-size: 1rem; font-weight: 500; color: var(--muted); }
+.fleet-link p { color: var(--muted); font-size: 0.9rem; }
+.timeline { display: grid; gap: 1.5rem; }
+.timeline figure img { aspect-ratio: auto; object-fit: contain; }
+.timeline figcaption { font-size: 0.95rem; }
+.timeline .t { font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink); background: var(--accent); color: var(--accent-ink); padding: 0.05rem 0.4rem; border-radius: 3px; margin-right: 0.4rem; }
+.split { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
+pre.code { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.5; }
+.diagram { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem; overflow: auto; max-height: 80vh; }
+.diagram img { max-width: none; width: 100%; min-width: 560px; }
+.pager { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+.linklist { display: grid; gap: 0.6rem; padding: 0; margin: 0; list-style: none; max-width: var(--textw); }
+.linklist li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0.8rem 1rem; }
+.linklist li span { display: block; color: var(--muted); font-size: 0.9rem; }
+.kv { grid-template-columns: max-content minmax(0, 1fr); } .kv dd { overflow-wrap: anywhere; } .notice { min-width: 0; }
+.notice { grid-template-columns: minmax(0, 1fr); }
+
+/* BRAIN-IoT logo: shown on a white chip so its navy lettering stays readable in dark mode */
+.brand-logo, .hero-logo { display: inline-flex; align-items: center; background: #fff; border-radius: 6px; flex: none; }
+.brand-logo { padding: 3px 6px; border: 1px solid var(--line); }
+.brand-logo img { height: 26px; width: auto; }
+.hero-logo { padding: 10px 14px; justify-self: start; box-shadow: 0 1px 2px rgba(0,0,0,.08); border: 1px solid var(--line); }
+.hero-logo img { height: 64px; width: auto; }
+@media (max-width: 520px) { .brand > span:last-child { font-size: 0.95rem; } .hero-logo img { height: 48px; } }
+
+/* version 2.0: version badge, archive banner, code files, labs */
+.ver { font: 600 0.72rem/1 var(--font-mono); background: var(--accent); color: var(--accent-ink); padding: 0.2rem 0.4rem; border-radius: 4px; }
+.banner { background: var(--accent); color: var(--accent-ink); font-size: 0.9rem; }
+.banner .wrap { min-height: 0; padding-block: 0.45rem; display: block; }
+.banner a { color: var(--accent-ink); font-weight: 600; }
+.codefile { margin-top: 0.75rem; min-width: 0; }
+.codefile-head { display: flex; justify-content: space-between; gap: 1rem; font: 500 0.8rem/1.4 var(--font-mono); color: var(--muted);
+  background: var(--surface); border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0; padding: 0.4rem 0.75rem; }
+.codefile-head + pre.code { border-top-left-radius: 0; border-top-right-radius: 0; }
+.lab-steps { max-width: 52rem; }
+.lab-steps > li { min-width: 0; }
+ol.questions { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.5rem; }
+details.solution { margin-top: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; max-width: 52rem; }
+details.solution summary { cursor: pointer; padding: 0.9rem 1.1rem; font: 600 1rem/1.3 var(--font-display); }
+details.solution[open] summary { border-bottom: 1px solid var(--line); }
+.solution-body { padding: 1rem 1.1rem 1.25rem; display: grid; gap: 0.75rem; min-width: 0; }
+
+/* versions */
+.vswitch { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.vswitch a { display: flex; flex-direction: column; padding: 0.55rem 0.9rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); text-decoration: none; min-width: 10rem; }
+.vswitch a span { font-size: 0.85rem; color: var(--muted); }
+.vswitch a[aria-current] { border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+.vswitch a:hover { border-color: var(--ink); }
+table.versions tr.cur td { background: var(--band); }
+.muted { color: var(--muted); font-size: 0.9em; }
+.ack { display: flex; gap: 0.6rem; align-items: flex-start; margin-top: 2rem; max-width: var(--textw); }
+.ack input { margin-top: 0.35rem; }
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+.dl-card { margin: 0; }
+.dl-card.cur { border-color: var(--accent); }
+.dl-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.dl-card { max-width: none; align-content: start; }
+.dl-card:not(.cur) { border-left-color: var(--muted); }
+
+/* testing page */
+.blocks { display: grid; gap: 1.25rem; }
+.blocks > .notice, .blocks > .prose { max-width: var(--textw); }
+.tbl-title { font-size: 1rem; margin-top: 0.5rem; }
+table.doc td { white-space: normal; vertical-align: top; }
+table.doc td:first-child { min-width: 14rem; }
+.toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; padding-top: 1.25rem; padding-bottom: 0.25rem; font-size: 0.92rem; }
+.toc a { color: var(--muted); }
+.proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.proj { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 1rem 1.1rem; display: grid; gap: 0.5rem; align-content: start; }
+.proj h3 { font-family: var(--font-mono); font-size: 1rem; }
+.proj p { margin: 0; }
+
+/* version 3.0: security, documents, demonstrations */
+.st { display: inline-block; min-width: 1.4em; text-align: center; font: 600 0.75rem/1.5 var(--font-mono); border-radius: 3px; color: #fff; margin-right: 1px; }
+.st-S { background: #8e24aa; } .st-T { background: #c62828; } .st-R { background: #6d4c41; }
+.st-I { background: #1565c0; } .st-D { background: #ef6c00; } .st-E { background: #2e7d32; }
+.vd { display: inline-block; font: 500 0.75rem/1.5 var(--font-mono); padding: 0 0.4em; border-radius: 3px; border: 1px solid currentColor; }
+.vd-landed, .vd-failed { color: #c62828; } .vd-blocked, .vd-passed { color: var(--ok); } .vd-detected { color: #b26a00; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vd-landed, :root:not([data-theme="light"]) .vd-failed { color: #ef9a9a; } :root:not([data-theme="light"]) .vd-detected { color: #ffcc80; } }
+a.pdf { font: 500 0.85rem var(--font-mono); }
+table.demo td { font-size: 0.9rem; }
+table.demo .att { white-space: nowrap; margin: 0.1rem 0; }
+tr.demo-more td { border-top: 0; padding-top: 0; }
+tr.demo-more summary { cursor: pointer; color: var(--link); font-size: 0.88rem; }
+ol.steplog { font-size: 0.85rem; padding-left: 1.2rem; } ol.steplog ul { color: var(--muted); padding-left: 1rem; margin: 0.15rem 0 0.4rem; }
+ol.steplog code { background: none; padding: 0; }
+ul.viol { font-size: 0.88rem; color: #c62828; }
+.demo-feature { margin-bottom: 2.5rem; } .demo-feature h3 { margin-bottom: 0.25rem; }
+article.doc { max-width: 52rem; }
+article.doc h1 { display: none; }
+article.doc h2 { margin: 2.2rem 0 0.6rem; font-size: 1.4rem; } article.doc h3 { margin: 1.6rem 0 0.5rem; }
+article.doc pre { background: var(--code-bg); padding: 0.9rem 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; }
+article.doc pre code { background: none; padding: 0; }
+article.doc table { margin: 0.8rem 0; display: block; overflow-x: auto; }
+article.doc td, article.doc th { white-space: normal; vertical-align: top; }
+article.doc hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+.doc-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.kvs { margin-top: 1.25rem; max-width: var(--textw); }
+
+/* print and PDF */
+@media print {
+  @page { size: A4; margin: 16mm 14mm; }
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  body::before, .nav, .banner, .actions, .vswitch, .toc, .doc-nav, .dl-actions, .ack { display: none !important; }
+  .topbar { position: static; border: 0; }
+  .hero, .page-hero { background: #fff !important; }
+  section.band { background: #fff; }
+  a { color: #000; }
+  pre, figure, tr, .notice, .card, table { break-inside: avoid; }
+  table.attack-runs, table.attack-matrix { break-inside: auto; }
+  h2, h3 { break-after: avoid; }
+  .wrap { max-width: none; }
+  details > summary { list-style: none; }
+}
+.blocks > *, .wrap > *, article.doc { min-width: 0; }
+article.doc pre { max-width: 100%; }
+article.doc :not(pre) > code, .att, table.demo code { overflow-wrap: anywhere; }
+table.demo .att { white-space: normal; }
+.codefile-head span { min-width: 0; overflow-wrap: anywhere; }
+details summary { overflow-wrap: anywhere; }
+#summary table.doc td:first-child, #fleets table.doc td:first-child, #coverage table.doc td:first-child, table.doc.demo td:first-child { min-width: 0; }
+table.doc.demo td:nth-child(2) { min-width: 11rem; }
+#fleets td a { white-space: nowrap; }
+@media print {
+  .table-scroll, article.doc table { overflow: visible !important; }
+  table { width: 100% !important; font-size: 8pt; }
+  td, th { white-space: normal !important; min-width: 0 !important; padding: 3px 5px !important; overflow-wrap: anywhere; }
+  pre, pre code { white-space: pre-wrap !important; word-break: break-word; font-size: 7.5pt !important; }
+  table.demo .att { white-space: normal; }
+  tr.demo-more details > summary { display: none; }
+}
+@media print { th { overflow-wrap: normal !important; font-size: 7pt; } }
+
+/* 3.0 attack demonstrations (attacks.html) */
+.tut-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1rem; margin: 0.6rem 0 1.4rem; }
+.tut { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem 1.2rem; display: grid; gap: 0.45rem; align-content: start; min-width: 0; }
+.tut h4 { margin: 0; font: 600 1.05rem/1.3 var(--font-display); }
+.tut p { margin: 0; }
+.tut ul { margin: 0; padding-left: 1.1rem; }
+.small { font-size: 0.88rem; }
+.vd-none { color: var(--muted); }
+.attack-matrix td { white-space: nowrap; }
+table.attack-runs { font-size: .82rem; }
+table.attack-runs th, table.attack-runs td { padding: .45rem .5rem; }
+table.attack-runs code, table.attack-runs td.num { white-space: nowrap; }
+@media print { .tut { break-inside: avoid; } .pager { display: none; } table.attack-runs, table.attack-matrix { font-size: 7.5pt !important; break-inside: auto !important; } thead { display: table-header-group; } table.attack-runs th, table.attack-runs td { padding: 3px 4px !important; } }
+.steps code, .linklist code, .prose code { overflow-wrap: anywhere; }
+
+/* step definitions under every Gherkin example */
+.stepdefs { margin-top: 0.5rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; background: var(--surface); padding: 0.6rem 0.8rem; min-width: 0; }
+.sd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; }
+.sd-head h4 { margin: 0; font-size: 0.95rem; }
+.sd-head span { color: var(--muted); font-size: 0.85rem; }
+.sd-head a { margin-left: auto; font-size: 0.85rem; }
+table.sd { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 0.4rem; }
+table.sd th, table.sd td { text-align: left; vertical-align: top; padding: 0.3rem 0.45rem; border-top: 1px solid var(--line); }
+table.sd th { color: var(--muted); font-weight: 600; }
+table.sd td.sd-l { color: var(--muted); font-family: var(--font-mono); width: 2.5rem; }
+table.sd td.sd-s { min-width: 12rem; }
+table.sd td.sd-d code { white-space: normal; overflow-wrap: anywhere; }
+.sd-m { font-family: var(--font-mono); font-size: 0.8rem; }
+.sd-o { display: inline-block; font-size: 0.72rem; padding: 0 0.35rem; border-radius: 3px; border: 1px solid var(--line); color: var(--muted); }
+.sd-o.sd-builtin { background: color-mix(in srgb, var(--link) 12%, transparent); }
+.sd-o.sd-project, .sd-o.sd-page { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.sd-none { color: #c62828; font-weight: 600; }
+details.sd-code { margin-top: 0.5rem; }
+details.sd-code summary, details.sd-class summary { cursor: pointer; font-size: 0.88rem; }
+.sd-meth p { margin: 0.6rem 0 0.2rem; font-size: 0.85rem; }
+.sd-meth pre.code { font-size: 0.76rem; }
+details.sd-class { border: 1px solid var(--line); border-radius: 6px; padding: 0.5rem 0.8rem; margin: 0.5rem 0; background: var(--surface); }
+details.sd-class summary a { margin-left: 0.6rem; font-size: 0.82rem; }
+table.sd td code { font-size: 0.78rem; }
+.sd-note { font-size: 0.85rem; color: var(--muted); }
+@media print { .stepdefs { break-inside: auto; } details.sd-code[open] pre { white-space: pre-wrap; } }
+</style>
+
+</head>
+<body data-page="security">
+
+<div style="background:#0f2b3d;color:#fff;font:14px/1.4 sans-serif;padding:.6rem 1rem">Security overview (STRIDE attackers and defences) &middot; Robots Orchestration for BrainIoT Project. Offline copy of the page <code>security.html</code>; its links to other pages work when it sits in the docs folder of the website.</div><main id="app"><div class="page-hero"><div class="wrap"><p class="eyebrow">Version 3.0 · Security</p><h1>STRIDE attackers in the BIP warehouse</h1><p class="lead">Put attackers in the warehouse model, run them on the BIP simulation, and check in Gherkin that each attack lands without its defence and is blocked or detected with it.</p><div class="actions"><a class="btn primary" href="#tutorials">Security tutorials</a>
+<a class="btn" href="#project">Example project</a>
+<a class="btn" href="../../demos.html#security">Demonstrations</a>
+<a class="btn" href="../../assets/pdf/3.0-security-overview.pdf" download="">Download as PDF</a></div></div></div><section id="concepts"><div class="wrap"><div class="sec-head"><p class="eyebrow">Concepts</p><h2>Attackers, techniques, defences and verdicts</h2><p>The BIP engine stays the only decision maker: every attacker is a BIP component, and the engine decides when it strikes, interleaved with the robots, doors, carts and orders. The runtime only carries out the technique and reports LANDED, BLOCKED or DETECTED.</p></div><div class="blocks"><article class="doc"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Attacker</strong></td>
+<td>An actor with an id (<code>mallory</code>), a STRIDE category, a technique, a target, a start tick, a number of strikes (budget) and parameters.</td>
+</tr>
+<tr>
+<td><strong>Technique</strong></td>
+<td>What the attacker does. 14 are built in (section 4); students can add their own (section 8).</td>
+</tr>
+<tr>
+<td><strong>Defence</strong></td>
+<td>A security mechanism of the warehouse that can be switched on (section 5). Each technique has one defence that stops it.</td>
+</tr>
+<tr>
+<td><strong>Strike</strong></td>
+<td>One execution of the technique. An attacker strikes at most <code>budget</code> times.</td>
+</tr>
+<tr>
+<td><strong>Window</strong></td>
+<td>The state in which a strike makes sense (for example: the door is opening). The attacker can only strike while its window is open.</td>
+</tr>
+<tr>
+<td><strong>Verdict</strong></td>
+<td>Result of a strike: <strong>LANDED</strong> (the attack worked), <strong>BLOCKED</strong> (a defence prevented it), <strong>DETECTED</strong> (a defence noticed it; the attacker is caught and stops).</td>
+</tr>
+<tr>
+<td><strong>Security violation</strong></td>
+<td>A property broken by an attack, observed in the run: a forged event consumed by BIP, a robot sent through a closed door, a critical area entered without a grant, a door open while BIP says CLOSED.</td>
+</tr>
+</tbody>
+</table>
+<p>The cast used in the examples: <strong>mallory</strong> (S), <strong>trudy</strong> (T), <strong>randy</strong> (R), <strong>eve</strong> (I),
+<strong>dolly</strong> (D), <strong>oscar</strong> (E).</p></article>
+<div class="prose"><p>Full specification: <a href="../../doc.html?d=security">Security reference</a> (<a href="../../assets/pdf/3.0-security.pdf" download="">PDF</a>).</p></div></div></div></section>
+<section id="techniques" class="band"><div class="wrap"><div class="sec-head"><p class="eyebrow">Catalogue</p><h2>14 attack techniques</h2><p>Each technique belongs to one STRIDE threat and has one defence that blocks or detects it.</p></div><div class="blocks"><article class="doc"><table>
+<thead>
+<tr>
+<th>STRIDE</th>
+<th>Technique</th>
+<th>Target</th>
+<th>Parameters</th>
+<th>What it does</th>
+<th>Defence</th>
+<th>Verdict with defence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S</td>
+<td><code>forge-event</code></td>
+<td>door</td>
+<td></td>
+<td>forges DOOR_OPENED while the door is still opening</td>
+<td>signed events</td>
+<td>BLOCKED</td>
+</tr>
+<tr>
+<td>S</td>
+<td><code>impersonate-robot</code></td>
+<td>robot</td>
+<td></td>
+<td>forges MOVE_DONE in the name of a moving robot</td>
+<td>signed events</td>
+<td>BLOCKED</td>
+</tr>
+<tr>
+<td>T</td>
+<td><code>shift-pose</code></td>
+<td>robot</td>
+<td><code>cells</code>=2, <code>seconds</code>=60</td>
+<td>shifts the position the robot reports</td>
+<td>telemetry integrity</td>
+<td>DETECTED</td>
+</tr>
+<tr>
+<td>T</td>
+<td><code>edit-order</code></td>
+<td>order</td>
+<td><code>qty</code></td>
+<td>changes the quantity of a pending order</td>
+<td>data integrity</td>
+<td>DETECTED</td>
+</tr>
+<tr>
+<td>T</td>
+<td><code>edit-stock</code></td>
+<td>slot <code>S1/bolts</code></td>
+<td><code>qty</code></td>
+<td>changes the stock record of a slot</td>
+<td>data integrity</td>
+<td>DETECTED</td>
+</tr>
+<tr>
+<td>R</td>
+<td><code>anonymous-command</code></td>
+<td>robot</td>
+<td><code>command</code>=stop</td>
+<td>stops a robot with no principal</td>
+<td>principal</td>
+<td>BLOCKED</td>
+</tr>
+<tr>
+<td>R</td>
+<td><code>erase-trace</code></td>
+<td><code>-</code> or an attacker</td>
+<td></td>
+<td>removes the trace entries of the attacker (or of its accomplice)</td>
+<td>hash-chained trace</td>
+<td>DETECTED</td>
+</tr>
+<tr>
+<td>I</td>
+<td><code>sniff-link</code></td>
+<td>robot</td>
+<td></td>
+<td>records the positions sent on the robot's link</td>
+<td>tls</td>
+<td>BLOCKED</td>
+</tr>
+<tr>
+<td>I</td>
+<td><code>read-stock</code></td>
+<td>slot</td>
+<td></td>
+<td>records the stock reports of a slot</td>
+<td>tls</td>
+<td>BLOCKED</td>
+</tr>
+<tr>
+<td>D</td>
+<td><code>flood-rest</code></td>
+<td>robot</td>
+<td><code>seconds</code>=20</td>
+<td>saturates the REST interface: the robot stops answering</td>
+<td>rate limit</td>
+<td>BLOCKED</td>
+</tr>
+<tr>
+<td>D</td>
+<td><code>hold-door</code></td>
+<td>door</td>
+<td><code>seconds</code>=600</td>
+<td>takes the door through BIP and never crosses it</td>
+<td>grant timeout</td>
+<td>DETECTED</td>
+</tr>
+<tr>
+<td>D</td>
+<td><code>fake-low-battery</code></td>
+<td>robot or <code>all</code></td>
+<td></td>
+<td>reports BATTERY_LOW for a moving robot</td>
+<td>battery plausibility</td>
+<td>DETECTED</td>
+</tr>
+<tr>
+<td>E</td>
+<td><code>unauthorised-goto</code></td>
+<td>robot</td>
+<td><code>cell</code> or <code>area</code>, <code>seconds</code>=60</td>
+<td>drives the robot into a critical area without a grant</td>
+<td>authorisation</td>
+<td>BLOCKED</td>
+</tr>
+<tr>
+<td>E</td>
+<td><code>open-critical-door</code></td>
+<td>door</td>
+<td><code>seconds</code>=20</td>
+<td>opens a door that BIP keeps CLOSED</td>
+<td>authorisation</td>
+<td>BLOCKED</td>
+</tr>
+</tbody>
+</table></article></div></div></section>
+<section id="defences"><div class="wrap"><div class="sec-head"><p class="eyebrow">Defences</p><h2>10 defences</h2></div><div class="blocks"><article class="doc"><table>
+<thead>
+<tr>
+<th>Defence</th>
+<th>Effect in the simulation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>signed events</code></td>
+<td>events must carry a valid signature: forged events are rejected before BIP (trace entry <code>rejected</code>)</td>
+</tr>
+<tr>
+<td><code>telemetry integrity</code></td>
+<td>the reported position is compared with an independent localisation</td>
+</tr>
+<tr>
+<td><code>data integrity</code></td>
+<td>orders and stock records carry a checksum</td>
+</tr>
+<tr>
+<td><code>principal</code></td>
+<td>every command must come from an authenticated principal; operations record it</td>
+</tr>
+<tr>
+<td><code>hash-chained trace</code></td>
+<td>every trace entry carries the hash of the previous one; <code>chainBreak()</code> finds a removal</td>
+</tr>
+<tr>
+<td><code>tls</code></td>
+<td>the robot links are encrypted</td>
+</tr>
+<tr>
+<td><code>rate limit</code></td>
+<td>excess REST requests are dropped</td>
+</tr>
+<tr>
+<td><code>grant timeout</code></td>
+<td>BIP takes a door back after N seconds (<code>"grant timeout" is 30 seconds</code>)</td>
+</tr>
+<tr>
+<td><code>battery plausibility</code></td>
+<td>a battery level that drops implausibly fast is rejected</td>
+</tr>
+<tr>
+<td><code>authorisation</code></td>
+<td>robots and doors only accept commands from the BIP runtime</td>
+</tr>
+</tbody>
+</table></article></div></div></section>
+<section id="tutorials" class="band"><div class="wrap"><div class="sec-head"><p class="eyebrow">Tutorials</p><h2>Nine security tutorials</h2><p>Do Tutorial 0 first, then the six STRIDE tutorials in any order, then the combined attacks, then write your own technique. Every figure in them was checked by running the scenarios.</p></div><div class="blocks"><div class="table-scroll"><table class="doc"><thead><tr><th>Tutorial</th>
+<th>Threat</th>
+<th>Time</th>
+<th>Read</th>
+<th>PDF</th></tr></thead><tbody><tr><td>Tutorial 0: Set up the "Warehouse under attack" project</td><td>-</td><td>15 min</td><td><a href="../../doc.html?d=sec-00">HTML page</a></td><td><a class="pdf" href="../../assets/pdf/3.0-sec-00.pdf" download="">PDF</a></td></tr>
+<tr><td>Tutorial 1: Spoofing</td><td>S</td><td>30 min</td><td><a href="../../doc.html?d=sec-01">HTML page</a></td><td><a class="pdf" href="../../assets/pdf/3.0-sec-01.pdf" download="">PDF</a></td></tr>
+<tr><td>Tutorial 2: Tampering</td><td>T</td><td>40 min</td><td><a href="../../doc.html?d=sec-02">HTML page</a></td><td><a class="pdf" href="../../assets/pdf/3.0-sec-02.pdf" download="">PDF</a></td></tr>
+<tr><td>Tutorial 3: Repudiation</td><td>R</td><td>30 min</td><td><a href="../../doc.html?d=sec-03">HTML page</a></td><td><a class="pdf" href="../../assets/pdf/3.0-sec-03.pdf" download="">PDF</a></td></tr>
+<tr><td>Tutorial 4: Information disclosure</td><td>I</td><td>20 min</td><td><a href="../../doc.html?d=sec-04">HTML page</a></td><td><a class="pdf" href="../../assets/pdf/3.0-sec-04.pdf" download="">PDF</a></td></tr>
+<tr><td>Tutorial 5: Denial of service</td><td>D</td><td>45 min</td><td><a href="../../doc.html?d=sec-05">HTML page</a></td><td><a class="pdf" href="../../assets/pdf/3.0-sec-05.pdf" download="">PDF</a></td></tr>
+<tr><td>Tutorial 6: Elevation of privilege</td><td>E</td><td>30 min</td><td><a href="../../doc.html?d=sec-06">HTML page</a></td><td><a class="pdf" href="../../assets/pdf/3.0-sec-06.pdf" download="">PDF</a></td></tr>
+<tr><td>Tutorial 7: Several attackers, defence in depth</td><td>STRIDE</td><td>40 min</td><td><a href="../../doc.html?d=sec-07">HTML page</a></td><td><a class="pdf" href="../../assets/pdf/3.0-sec-07.pdf" download="">PDF</a></td></tr>
+<tr><td>Tutorial 8: Write your own attack technique</td><td>any</td><td>60 min</td><td><a href="../../doc.html?d=sec-08">HTML page</a></td><td><a class="pdf" href="../../assets/pdf/3.0-sec-08.pdf" download="">PDF</a></td></tr>
+<tr><td>Security reference</td><td>STRIDE</td><td></td><td><a href="../../doc.html?d=security">HTML page</a></td><td><a class="pdf" href="../../assets/pdf/3.0-security.pdf" download="">PDF</a></td></tr></tbody></table></div></div></div></section>
+<section id="project"><div class="wrap"><div class="sec-head"><p class="eyebrow">Download</p><h2>The "Warehouse under attack" project</h2><p>The reference warehouse with 2 robots and 6 attackers, one per STRIDE threat, with its security scenarios. Import it with <em>File &gt; Import &gt; Existing Projects into Workspace &gt; Select archive file</em>; it needs version 3.0.</p></div><div class="blocks"><div class="proj-grid"><div class="proj"><h3>warehouse-under-attack</h3><p>2 robots, 6 attackers (mallory, trudy, randy, eve, dolly, oscar), 9 security feature files, a technique written in Java (<code>SpyPosition.java</code>). Built and validated with 3.0: every security scenario passes.</p><p class="facts"><span><b>Robots</b> 2</span>
+<span><b>Attackers</b> 6</span>
+<span><b>Threats</b> S T R I D E</span></p><p class="dl-actions"><a class="btn primary" href="../../assets/projects/warehouse-under-attack.zip" download="">Download warehouse-under-attack.zip</a> <span class="muted">30 KB</span></p></div></div>
+<h3 class="tbl-title">The six attackers of the project</h3><div class="table-scroll"><table class="doc"><thead><tr><th>Attacker</th>
+<th>STRIDE</th>
+<th>Technique</th>
+<th>Target</th>
+<th>From tick</th>
+<th>Strikes</th></tr></thead><tbody><tr><td>mallory</td><td>S</td><td>forge-event</td><td>door1</td><td>0</td><td>2</td></tr>
+<tr><td>trudy</td><td>T</td><td>edit-stock</td><td>S1/bolts</td><td>50</td><td>1</td></tr>
+<tr><td>randy</td><td>R</td><td>anonymous-command</td><td>rb2</td><td>0</td><td>1</td></tr>
+<tr><td>eve</td><td>I</td><td>sniff-link</td><td>rb1</td><td>0</td><td>1</td></tr>
+<tr><td>dolly</td><td>D</td><td>flood-rest</td><td>rb2</td><td>300</td><td>1</td></tr>
+<tr><td>oscar</td><td>E</td><td>open-critical-door</td><td>door2</td><td>100</td><td>1</td></tr></tbody></table></div>
+<ul class="linklist"><li>Security feature files<span><a href="../../assets/security/features/README.md">README.md</a> <a href="../../assets/security/features/combined.feature">combined.feature</a> <a href="../../assets/security/features/custom_attack.feature">custom_attack.feature</a> <a href="../../assets/security/features/denial.feature">denial.feature</a> <a href="../../assets/security/features/disclosure.feature">disclosure.feature</a> <a href="../../assets/security/features/elevation.feature">elevation.feature</a> <a href="../../assets/security/features/project_under_attack.feature">project_under_attack.feature</a> <a href="../../assets/security/features/repudiation.feature">repudiation.feature</a> <a href="../../assets/security/features/spoofing.feature">spoofing.feature</a> <a href="../../assets/security/features/tampering.feature">tampering.feature</a></span></li>
+<li>Test report<span><a href="../../assets/security/security-test-report.txt">security-test-report.txt</a>: 35 scenarios, all passed, with the STRIDE coverage.</span></li></ul></div></div></section>
+<section id="results" class="band"><div class="wrap"><div class="sec-head"><p class="eyebrow">Results</p><h2>What the demonstrations show</h2><p>35 security scenarios on the reference warehouse with 2 robots. Every scenario is listed with its attackers, strikes and verdicts on the <a href="../../demos.html#security">Demonstrations</a> page.</p></div><div class="blocks"><div class="table-scroll"><table class="doc"><thead><tr><th>Threat</th>
+<th>Scenarios</th>
+<th>Landed</th>
+<th>Blocked</th>
+<th>Detected</th>
+<th>Techniques</th></tr></thead><tbody><tr><td>S Spoofing</td><td>8</td><td>4</td><td>4</td><td>0</td><td>forge-event, impersonate-robot</td></tr>
+<tr><td>T Tampering</td><td>10</td><td>5</td><td>0</td><td>5</td><td>edit-stock, shift-pose, edit-order</td></tr>
+<tr><td>R Repudiation</td><td>8</td><td>4</td><td>3</td><td>1</td><td>anonymous-command, erase-trace</td></tr>
+<tr><td>I Information disclosure</td><td>9</td><td>5</td><td>4</td><td>0</td><td>sniff-link, spy-position, read-stock</td></tr>
+<tr><td>D Denial of service</td><td>10</td><td>5</td><td>3</td><td>2</td><td>flood-rest, hold-door, fake-low-battery</td></tr>
+<tr><td>E Elevation of privilege</td><td>9</td><td>4</td><td>5</td><td>0</td><td>open-critical-door, unauthorised-goto</td></tr></tbody></table></div></div></div></section></main>
+
+
+
+
+</body></html>

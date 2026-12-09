@@ -1,0 +1,1016 @@
+{
+  "_readme": "Content of the website. Edit this file only; the HTML pages are generic. Text fields may contain simple HTML (<a>, <em>, <strong>, <code>). See EDITING.md.",
+  "site": {
+    "title": "Robots Orchestration for BrainIoT Project",
+    "brand": "Robots Orchestration for BrainIoT",
+    "description": "BIP-driven deployment of warehouse robot fleets for the BRAIN-IoT use cases.",
+    "links": {
+      "brainiot": "https://www.eclipse.org/research/projects/brain_iot/",
+      "bip": "https://www-verimag.imag.fr/Rigorous-Design-of-Component-Based.html",
+      "paper": "https://link.springer.com/article/10.1007/s11227-023-05483-x"
+    },
+    "footer": [
+      "Robots Orchestration for BrainIoT Project. The BRAIN-IoT project has received funding from the European Union's Horizon 2020 research and innovation programme under grant agreement No 780089.",
+      "BRAIN-IoT: <a href=\"https://www.eclipse.org/research/projects/brain_iot/\" target=\"_blank\" rel=\"noopener\">eclipse.org/research/projects/brain_iot</a> &middot; BIP framework: <a href=\"https://www-verimag.imag.fr/Rigorous-Design-of-Component-Based.html\" target=\"_blank\" rel=\"noopener\">Verimag</a>"
+    ],
+    "logo": {
+      "src": "./assets/brand/brainiot_logo.png",
+      "alt": "BRAIN-IoT"
+    },
+    "favicon": "./assets/brand/brainiot32.png",
+    "version": "1.0",
+    "banner": "Archived version 1.0 (2 December 2026): BIP-driven deployment, without behaviour validation. <a href=\"../index.html\">Go to the current version 3.0</a>. <a href=\"../versions.html\">All versions and PDFs</a>.",
+    "versions": [
+      {
+        "id": "3.0",
+        "label": "Version 3.0",
+        "status": "current, with STRIDE security",
+        "date": "7 December 2026",
+        "summary": "Everything of 2.0 plus <b>security</b>: attackers declared in the model, one BIP component per attacker, 14 attack techniques covering the six STRIDE threats, 10 defences, security scenarios in Gherkin, 9 security tutorials and the \"Warehouse under attack\" project.",
+        "home": "../index.html",
+        "tutorial": "../tutorial.html",
+        "download": "../download.html",
+        "demos": "4 fleet deployments, plus 35 security scenarios with 2 robots, 6 STRIDE threats, 54 attacker instances and 66 strikes (<a href=\"../demos.html\">details</a>)<br>120 attack runs on 2, 4, 6 and 8 robots (<a href=\"../attacks.html\">details</a>)",
+        "source": "<a href=\"../download.html\">brainiot-robots-orchestration-src-3.0.zip</a> <span class=\"muted\">19.7 MB, SHA-256 3e56e50e4445ed34a0006e74986a65d8edd7777f487d539c534940929d2bd3e7</span>",
+        "updatesite": "<a href=\"../download.html\">brainiot-robots-orchestration-updatesite-3.0.zip</a> <span class=\"muted\">17.2 MB, SHA-256 e45622eece2f8a1d097e7b455ba2629690e1e545ca61826485a0e92bcdc1f301</span>",
+        "docs": [
+          {
+            "title": "Getting started (beginner guide)",
+            "html": "../start.html",
+            "pdf": "../assets/pdf/3.0-getting-started.pdf",
+            "file": "../assets/html/3.0-getting-started.html"
+          },
+          {
+            "title": "Deployment tutorial 3.0",
+            "html": "../tutorial.html",
+            "pdf": "../assets/pdf/3.0-tutorial.pdf",
+            "file": "../assets/html/3.0-tutorial.html"
+          },
+          {
+            "title": "Fleet case study: 2 robots",
+            "html": "../fleet.html?robots=2",
+            "pdf": "../assets/pdf/3.0-fleet-2-robots.pdf",
+            "file": "../assets/html/3.0-fleet-2-robots.html"
+          },
+          {
+            "title": "Fleet case study: 4 robots",
+            "html": "../fleet.html?robots=4",
+            "pdf": "../assets/pdf/3.0-fleet-4-robots.pdf",
+            "file": "../assets/html/3.0-fleet-4-robots.html"
+          },
+          {
+            "title": "Fleet case study: 6 robots",
+            "html": "../fleet.html?robots=6",
+            "pdf": "../assets/pdf/3.0-fleet-6-robots.pdf",
+            "file": "../assets/html/3.0-fleet-6-robots.html"
+          },
+          {
+            "title": "Fleet case study: 8 robots",
+            "html": "../fleet.html?robots=8",
+            "pdf": "../assets/pdf/3.0-fleet-8-robots.pdf",
+            "file": "../assets/html/3.0-fleet-8-robots.html"
+          },
+          {
+            "title": "Testing with Gherkin (guide and example projects)",
+            "html": "../testing.html",
+            "pdf": "../assets/pdf/3.0-testing.pdf",
+            "file": "../assets/html/3.0-testing.html"
+          },
+          {
+            "title": "Student labs: Lab 1 and Lab 2",
+            "html": "../students.html",
+            "pdf": "../assets/pdf/3.0-student-labs.pdf",
+            "file": "../assets/html/3.0-student-labs.html"
+          },
+          {
+            "title": "BIP model and traces",
+            "html": "../bip.html",
+            "pdf": "../assets/pdf/3.0-bip.pdf",
+            "file": "../assets/html/3.0-bip.html"
+          },
+          {
+            "title": "Security overview (STRIDE attackers and defences)",
+            "html": "../security.html",
+            "pdf": "../assets/pdf/3.0-security-overview.pdf",
+            "file": "../assets/html/3.0-security-overview.html"
+          },
+          {
+            "title": "Tutorial 0: Set up the \"Warehouse under attack\" project",
+            "html": "../doc.html?d=sec-00",
+            "pdf": "../assets/pdf/3.0-sec-00.pdf",
+            "file": "../assets/html/3.0-sec-00.html"
+          },
+          {
+            "title": "Tutorial 1: Spoofing",
+            "html": "../doc.html?d=sec-01",
+            "pdf": "../assets/pdf/3.0-sec-01.pdf",
+            "file": "../assets/html/3.0-sec-01.html"
+          },
+          {
+            "title": "Tutorial 2: Tampering",
+            "html": "../doc.html?d=sec-02",
+            "pdf": "../assets/pdf/3.0-sec-02.pdf",
+            "file": "../assets/html/3.0-sec-02.html"
+          },
+          {
+            "title": "Tutorial 3: Repudiation",
+            "html": "../doc.html?d=sec-03",
+            "pdf": "../assets/pdf/3.0-sec-03.pdf",
+            "file": "../assets/html/3.0-sec-03.html"
+          },
+          {
+            "title": "Tutorial 4: Information disclosure",
+            "html": "../doc.html?d=sec-04",
+            "pdf": "../assets/pdf/3.0-sec-04.pdf",
+            "file": "../assets/html/3.0-sec-04.html"
+          },
+          {
+            "title": "Tutorial 5: Denial of service",
+            "html": "../doc.html?d=sec-05",
+            "pdf": "../assets/pdf/3.0-sec-05.pdf",
+            "file": "../assets/html/3.0-sec-05.html"
+          },
+          {
+            "title": "Tutorial 6: Elevation of privilege",
+            "html": "../doc.html?d=sec-06",
+            "pdf": "../assets/pdf/3.0-sec-06.pdf",
+            "file": "../assets/html/3.0-sec-06.html"
+          },
+          {
+            "title": "Tutorial 7: Several attackers, defence in depth",
+            "html": "../doc.html?d=sec-07",
+            "pdf": "../assets/pdf/3.0-sec-07.pdf",
+            "file": "../assets/html/3.0-sec-07.html"
+          },
+          {
+            "title": "Tutorial 8: Write your own attack technique",
+            "html": "../doc.html?d=sec-08",
+            "pdf": "../assets/pdf/3.0-sec-08.pdf",
+            "file": "../assets/html/3.0-sec-08.html"
+          },
+          {
+            "title": "Security reference",
+            "html": "../doc.html?d=security",
+            "pdf": "../assets/pdf/3.0-security.pdf",
+            "file": "../assets/html/3.0-security.html"
+          },
+          {
+            "title": "Demonstrations (fleets and 35 security scenarios)",
+            "html": "../demos.html",
+            "pdf": "../assets/pdf/3.0-demonstrations.pdf",
+            "file": "../assets/html/3.0-demonstrations.html"
+          },
+          {
+            "title": "Attack demonstrations: all fleets (matrix)",
+            "html": "../attacks.html",
+            "pdf": "../assets/pdf/3.0-attacks-overview.pdf",
+            "file": "../assets/html/3.0-attacks-overview.html"
+          },
+          {
+            "title": "Attack demonstrations: 2 robots",
+            "html": "../attacks.html?robots=2",
+            "pdf": "../assets/pdf/3.0-attacks-2-robots.pdf",
+            "file": "../assets/html/3.0-attacks-2-robots.html"
+          },
+          {
+            "title": "Attack demonstrations: 4 robots",
+            "html": "../attacks.html?robots=4",
+            "pdf": "../assets/pdf/3.0-attacks-4-robots.pdf",
+            "file": "../assets/html/3.0-attacks-4-robots.html"
+          },
+          {
+            "title": "Attack demonstrations: 6 robots",
+            "html": "../attacks.html?robots=6",
+            "pdf": "../assets/pdf/3.0-attacks-6-robots.pdf",
+            "file": "../assets/html/3.0-attacks-6-robots.html"
+          },
+          {
+            "title": "Attack demonstrations: 8 robots",
+            "html": "../attacks.html?robots=8",
+            "pdf": "../assets/pdf/3.0-attacks-8-robots.pdf",
+            "file": "../assets/html/3.0-attacks-8-robots.html"
+          },
+          {
+            "title": "Step definitions 3.0",
+            "html": "../steps.html",
+            "pdf": "../assets/pdf/3.0-step-definitions.pdf",
+            "file": "../assets/html/3.0-step-definitions.html"
+          },
+          {
+            "title": "Test results (1.0, 2.0, 3.0)",
+            "html": "../tests.html",
+            "pdf": "../assets/pdf/3.0-test-results.pdf",
+            "file": "../assets/html/3.0-test-results.html"
+          }
+        ]
+      },
+      {
+        "id": "2.0",
+        "label": "Version 2.0",
+        "status": "archived, with Gherkin",
+        "date": "4 December 2026",
+        "summary": "BIP-driven deployment of 2 to 8 robots plus <b>behaviour validation</b>: Gherkin scenarios run by Cucumber-JVM 8.1 against the BIP execution, Scenarios tab, student steps in Java, two student labs, eight example projects.",
+        "home": "../v2/index.html",
+        "tutorial": "../v2/tutorial.html",
+        "download": "../v2/download.html",
+        "demos": "4 fleet deployments (2, 4, 6, 8 robots), no threat, no attack; Gherkin behaviour scenarios (<a href=\"../demos.html\">details</a>)",
+        "source": "<a href=\"../download.html\">brainiot-robots-orchestration-src-2.0.zip</a> <span class=\"muted\">23.1 MB, SHA-256 c691b4437948a00d10b280ae99e94e129126b9460e36c39c7742204d68c9c5a8</span>",
+        "updatesite": "<a href=\"../download.html\">brainiot-robots-orchestration-updatesite-2.0.zip</a> <span class=\"muted\">17.1 MB, SHA-256 02c7f5d502f00b27e600e8d5a6007f1a705a04d178a135e98a4940582025ba39</span>",
+        "docs": [
+          {
+            "title": "TP 3: Describe and check a behaviour with Gherkin",
+            "html": "../tp.html?id=v2-lab1",
+            "pdf": "../v2/assets/pdf/2.0-tp3-gherkin-scenarios.pdf",
+            "file": "../v2/assets/html/2.0-tp3-gherkin-scenarios.html"
+          },
+          {
+            "title": "TP 4: Write your own steps in Java",
+            "html": "../tp.html?id=v2-lab2",
+            "pdf": "../v2/assets/pdf/2.0-tp4-java-steps.pdf",
+            "file": "../v2/assets/html/2.0-tp4-java-steps.html"
+          },
+          {
+            "title": "Deployment tutorial 2.0",
+            "html": "../v2/tutorial.html",
+            "pdf": "../v2/assets/pdf/2.0-tutorial.pdf",
+            "file": "../v2/assets/html/2.0-tutorial.html"
+          },
+          {
+            "title": "Fleet case study: 2 robots",
+            "html": "../v2/fleet.html?robots=2",
+            "pdf": "../v2/assets/pdf/2.0-fleet-2-robots.pdf",
+            "file": "../v2/assets/html/2.0-fleet-2-robots.html"
+          },
+          {
+            "title": "Fleet case study: 4 robots",
+            "html": "../v2/fleet.html?robots=4",
+            "pdf": "../v2/assets/pdf/2.0-fleet-4-robots.pdf",
+            "file": "../v2/assets/html/2.0-fleet-4-robots.html"
+          },
+          {
+            "title": "Fleet case study: 6 robots",
+            "html": "../v2/fleet.html?robots=6",
+            "pdf": "../v2/assets/pdf/2.0-fleet-6-robots.pdf",
+            "file": "../v2/assets/html/2.0-fleet-6-robots.html"
+          },
+          {
+            "title": "Fleet case study: 8 robots",
+            "html": "../v2/fleet.html?robots=8",
+            "pdf": "../v2/assets/pdf/2.0-fleet-8-robots.pdf",
+            "file": "../v2/assets/html/2.0-fleet-8-robots.html"
+          },
+          {
+            "title": "Testing with Gherkin (guide and example projects)",
+            "html": "../v2/testing.html",
+            "pdf": "../v2/assets/pdf/2.0-testing.pdf",
+            "file": "../v2/assets/html/2.0-testing.html"
+          },
+          {
+            "title": "Student labs: Lab 1 and Lab 2",
+            "html": "../v2/students.html",
+            "pdf": "../v2/assets/pdf/2.0-student-labs.pdf",
+            "file": "../v2/assets/html/2.0-student-labs.html"
+          },
+          {
+            "title": "BIP model and traces",
+            "html": "../v2/bip.html",
+            "pdf": "../v2/assets/pdf/2.0-bip.pdf",
+            "file": "../v2/assets/html/2.0-bip.html"
+          },
+          {
+            "title": "Step definitions 2.0",
+            "html": "../v2/steps.html",
+            "pdf": "../v2/assets/pdf/2.0-step-definitions.pdf",
+            "file": "../v2/assets/html/2.0-step-definitions.html"
+          }
+        ]
+      },
+      {
+        "id": "1.0",
+        "label": "Version 1.0",
+        "status": "archived, without Gherkin",
+        "date": "2 December 2026",
+        "summary": "BIP-driven deployment of 2 to 8 robots: warehouse editor, BIP generator and engine, Robotnik simulator, PlantUML traces. No behaviour validation, no security.",
+        "home": "./index.html",
+        "tutorial": "./tutorial.html",
+        "download": "./download.html",
+        "demos": "4 fleet deployments (2, 4, 6, 8 robots), no threat, no attack (<a href=\"../demos.html\">details</a>)",
+        "source": "<a href=\"../download.html\">brainiot-robots-orchestration-src-1.0.zip</a> <span class=\"muted\">15.4 MB, SHA-256 76b3ed0defa3f4c6db1b8caf616337c635d177dd1dbe3fa01799381c925b2638</span>",
+        "updatesite": "<a href=\"../download.html\">brainiot-robots-orchestration-updatesite-1.0.zip</a> <span class=\"muted\">12.5 MB, SHA-256 85cb99774f93cf7c708695c806945c4f0d6337244752d0cc4024397cd3e54b06</span>",
+        "docs": [
+          {
+            "title": "TP 1: Deploy, observe and scale a BIP-driven fleet",
+            "html": "../tp.html?id=v1-tp1",
+            "pdf": "../v1/assets/pdf/1.0-tp1-deploy-and-scale.pdf",
+            "file": "../v1/assets/html/1.0-tp1-deploy-and-scale.html"
+          },
+          {
+            "title": "TP 2: Read the generated BIP model and the execution trace",
+            "html": "../tp.html?id=v1-tp2",
+            "pdf": "../v1/assets/pdf/1.0-tp2-bip-model.pdf",
+            "file": "../v1/assets/html/1.0-tp2-bip-model.html"
+          },
+          {
+            "title": "Deployment tutorial 1.0",
+            "html": "./tutorial.html",
+            "pdf": "./assets/pdf/1.0-tutorial.pdf",
+            "file": "./assets/html/1.0-tutorial.html"
+          },
+          {
+            "title": "Fleet case study: 2 robots",
+            "html": "./fleet.html?robots=2",
+            "pdf": "./assets/pdf/1.0-fleet-2-robots.pdf",
+            "file": "./assets/html/1.0-fleet-2-robots.html"
+          },
+          {
+            "title": "Fleet case study: 4 robots",
+            "html": "./fleet.html?robots=4",
+            "pdf": "./assets/pdf/1.0-fleet-4-robots.pdf",
+            "file": "./assets/html/1.0-fleet-4-robots.html"
+          },
+          {
+            "title": "Fleet case study: 6 robots",
+            "html": "./fleet.html?robots=6",
+            "pdf": "./assets/pdf/1.0-fleet-6-robots.pdf",
+            "file": "./assets/html/1.0-fleet-6-robots.html"
+          },
+          {
+            "title": "Fleet case study: 8 robots",
+            "html": "./fleet.html?robots=8",
+            "pdf": "./assets/pdf/1.0-fleet-8-robots.pdf",
+            "file": "./assets/html/1.0-fleet-8-robots.html"
+          },
+          {
+            "title": "BIP model and traces",
+            "html": "./bip.html",
+            "pdf": "./assets/pdf/1.0-bip.pdf",
+            "file": "./assets/html/1.0-bip.html"
+          }
+        ]
+      }
+    ]
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "href": "./index.html"
+    },
+    {
+      "label": "Getting started",
+      "href": "../start.html"
+    },
+    {
+      "label": "Tutorial",
+      "href": "./tutorial.html"
+    },
+    {
+      "fleets": true
+    },
+    {
+      "label": "BIP model &amp; traces",
+      "href": "./bip.html"
+    },
+    {
+      "label": "Test results",
+      "href": "../tests.html"
+    },
+    {
+      "label": "All versions",
+      "href": "../versions.html"
+    },
+    {
+      "label": "Labs (TP)",
+      "href": "../labs.html"
+    },
+    {
+      "label": "Download",
+      "href": "./download.html"
+    },
+    {
+      "label": "Contact",
+      "href": "./index.html#contact"
+    }
+  ],
+  "home": {
+    "eyebrow": "Version 1.0 (archived) &middot; BRAIN-IoT &middot; Horizon 2020 &middot; Service robotics use case",
+    "title": "Robots Orchestration for <span class=\"hl\">BrainIoT</span> Project",
+    "lead": "A model-driven tool that turns a warehouse scenario into a BIP model and deploys a fleet of Robotnik RB-1 robots under that model. It follows the deployment framework of the <a href=\"https://www.eclipse.org/research/projects/brain_iot/\" target=\"_blank\" rel=\"noopener\">BRAIN-IoT project</a>. The BIP engine decides which robot serves which request and grants every cart, door, shelf, drop area and charger, and every robot operation is traced back to the BIP interaction that started it.",
+    "actions": [
+      {
+        "label": "Deployment tutorial",
+        "href": "./tutorial.html",
+        "primary": true
+      },
+      {
+        "label": "BIP model and traces",
+        "href": "./bip.html"
+      },
+      {
+        "label": "Download",
+        "href": "./download.html"
+      }
+    ],
+    "facts": [
+      {
+        "label": "Grant",
+        "value": "H2020 No 780089"
+      },
+      {
+        "label": "Platform",
+        "value": "Eclipse 2024-06, Java 17"
+      },
+      {
+        "label": "Robots",
+        "value": "Robotnik RB-1 REST API"
+      },
+      {
+        "label": "Semantics",
+        "value": "<a href=\"https://www-verimag.imag.fr/Rigorous-Design-of-Component-Based.html\" target=\"_blank\" rel=\"noopener\">BIP</a> (Behavior, Interaction, Priority)"
+      }
+    ],
+    "overview": {
+      "eyebrow": "Overview",
+      "title": "From a warehouse scenario to a running fleet",
+      "intro": "BRAIN-IoT provides a model-based framework for dependable sensing and actuation in decentralized IoT systems, demonstrated on a service robotics scenario and a critical infrastructure scenario. This tool covers the service robotics part: robots that fetch carts, collect goods from shelves, cross automatic doors and deliver to drop areas.",
+      "paragraphs": [
+        "You describe the warehouse and the demand, not what each robot does. The scenario lists the floor plan, the robots, carts, shelves and their stock, doors, chargers, drop areas and the delivery requests. No robot is given a mission in advance: at run time the BIP engine assigns each request to a robot that is free and has enough battery, and grants the resources that robot needs, in an order that prevents deadlocks.",
+        "The scenario is saved as <code>src/&lt;name&gt;.brainiot</code>, validated, and transformed into a BIP model in <code>src-gen/&lt;name&gt;.bip</code>. The BIP engine executes that model. The runtime only performs what the BIP ports ask for (move, attach a cart, collect, unload, open a door, charge) and reports the results back to BIP."
+      ],
+      "pipeline": [
+        {
+          "tag": "PDM",
+          "title": "Scenario model",
+          "text": "Floor plan, robots, carts, shelves with stock, doors, chargers, areas and delivery requests in <code>src/*.brainiot</code>."
+        },
+        {
+          "tag": "Check",
+          "title": "Validation",
+          "text": "Ids, cells, stock, cart capacity, battery thresholds and reachability (A*) are checked before generation."
+        },
+        {
+          "tag": "PIM",
+          "title": "BIP generation",
+          "text": "Atoms and connectors in <code>src-gen/*.bip</code>, with hash headers that detect stale or hand-edited output."
+        },
+        {
+          "tag": "Engine",
+          "title": "BIP execution",
+          "text": "The BIP engine chooses every interaction: who serves which request, and who holds which cart, door, shelf or charger."
+        },
+        {
+          "tag": "PSM",
+          "title": "Robot runtime",
+          "text": "BIP ports bound to Robotnik RB-1 REST commands, on simulated robots or on robots reachable over the network."
+        }
+      ]
+    },
+    "fleets": {
+      "eyebrow": "Case studies",
+      "title": "Four fleet sizes, one warehouse",
+      "intro": "Each case study is an example project in the tool, deployed step by step with snapshots of its execution."
+    },
+    "scope": {
+      "eyebrow": "Scope and tool access",
+      "title": "For BRAIN-IoT use cases only",
+      "boxTitle": "Deployment scope",
+      "paragraphs": [
+        "The deployment described on this site applies exclusively to the use cases of the BRAIN-IoT project: the warehouse service robotics scenario with Robotnik RB-1 robots, automatic doors, carts, shelves and charging stations. The tool, its generated models and the tutorials are not intended for other robots, sites or applications.",
+        "The tool can be <a href=\"./download.html\">downloaded</a>, but you must <a href=\"#contact\">contact the maintainer</a> before downloading it, with a short description of your BRAIN-IoT use case."
+      ]
+    },
+    "credits": {
+      "eyebrow": "Credits",
+      "title": "BRAIN-IoT and the Grenoble contribution",
+      "paragraphs": [
+        "This tool builds on the deployment framework of the <a href=\"https://www.eclipse.org/research/projects/brain_iot/\" target=\"_blank\" rel=\"noopener\">BRAIN-IoT project</a> (Horizon 2020, grant agreement No 780089), a model-based framework for dependable sensing and actuation in intelligent decentralized IoT systems.",
+        "The Grenoble part of the project, Work Package 2, was led by <strong>Prof. Saddek Bensalem</strong> (Universit&eacute; Grenoble Alpes, Verimag).",
+        "Robot behaviour and coordination are expressed in <a href=\"https://www-verimag.imag.fr/Rigorous-Design-of-Component-Based.html\" target=\"_blank\" rel=\"noopener\">BIP, the component framework developed at Verimag</a>. The robot interface follows the REST API of the Robotnik RB-1 platform used in the BRAIN-IoT service robotics scenario."
+      ]
+    },
+    "versions": {
+      "eyebrow": "Versions",
+      "title": "Three versions of the tool",
+      "intro": "You are on the archived version 1.0. Version 2.0 adds Gherkin validation and 3.0 adds STRIDE security; each version has its own tutorials, sources and update site."
+    }
+  },
+  "citation": {
+    "eyebrow": "Citation",
+    "title": "How to cite the tool",
+    "intro": "If you use this tool or its results in your work, please cite the following journal paper.",
+    "reference": "A. Baouya, S. Chehida, S. Bensalem, L. G&uuml;rgen, R. Nicholson, M. Cantero, M. Diaznava and E. Ferrera. Deploying warehouse robots with confidence: the BRAIN-IoT framework's functional assurance. <em>The Journal of Supercomputing</em>, 80(1):1206&ndash;1237, 2024. <a href=\"https://link.springer.com/article/10.1007/s11227-023-05483-x\" target=\"_blank\" rel=\"noopener\">doi:10.1007/s11227-023-05483-x</a>",
+    "bibtex": "@article{baouya2024deploying,\n  title     = {Deploying warehouse robots with confidence: the {BRAIN-IoT}\n               framework's functional assurance},\n  author    = {Baouya, Abdelhakim and Chehida, Salim and Bensalem, Saddek and\n               G{\\\"u}rgen, Levent and Nicholson, Richard and Cantero, Miquel and\n               Diaznava, Mario and Ferrera, Enrico},\n  journal   = {The Journal of Supercomputing},\n  volume    = {80},\n  number    = {1},\n  pages     = {1206--1237},\n  year      = {2024},\n  publisher = {Springer},\n  doi       = {10.1007/s11227-023-05483-x}\n}"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Maintainer",
+    "intro": "The robot deployment generation tool is maintained by Abdelhakim Baouya. Write to request access for a BRAIN-IoT use case, to report a problem or to ask about the deployment.",
+    "name": "Abdelhakim Baouya",
+    "role": "Maintainer of the robot deployment generation tool",
+    "affiliation": "[affiliation]",
+    "email": "[email address]",
+    "web": "[personal page]",
+    "noteTitle": "When you write",
+    "note": "Say which BRAIN-IoT use case you work on, the fleet size you need (2, 4, 6 or 8 robots), and whether you deploy on simulated or physical Robotnik robots."
+  },
+  "tutorial": {
+    "eyebrow": "Deployment tutorial",
+    "title": "Deploy a BRAIN-IoT robot fleet",
+    "lead": "The same eight steps deploy every fleet size. Follow them once here, then open the page of your fleet size for its settings and snapshots of its execution.",
+    "prerequisites": [
+      {
+        "title": "Eclipse IDE 2024-06 with Java 17 or later",
+        "text": "The tool is a set of Eclipse plug-ins."
+      },
+      {
+        "title": "The BRAIN-IoT update site archive",
+        "text": "From the <a href=\"./download.html\">Download</a> page, after contacting the maintainer."
+      },
+      {
+        "title": "For live deployment: Robotnik RB-1 robots reachable over the network",
+        "text": "Host and port of each robot's REST API. For a rehearsal, the embedded Robotnik simulator is enough."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Install the BRAIN-IoT plug-ins",
+        "text": "In Eclipse, open <em>Help &gt; Install New Software</em>, click <em>Add... &gt; Archive...</em>, choose the downloaded archive, select the BRAIN-IoT feature and restart Eclipse."
+      },
+      {
+        "title": "Create the project from an example",
+        "text": "Open <em>File &gt; New &gt; BRAIN-IoT Robot Project</em>, choose <em>BIP-driven warehouse example</em> and select the fleet size. The project gets <code>src/&lt;name&gt;.brainiot</code> and the generated <code>src-gen/&lt;name&gt;.bip</code>."
+      },
+      {
+        "title": "Review the warehouse",
+        "text": "In the system editor, the <em>Configuration de la Surface</em> page shows the floor plan: two halls, two doors, six shelves, two chargers and the drop areas. The <em>Warehouse</em> page lists robots, carts, shelf stock, chargers, areas, delivery requests and timings. The validation line must read <em>0 error(s)</em>."
+      },
+      {
+        "title": "Set the robot endpoints",
+        "text": "On the <em>Configuration Sc&eacute;nario</em> page, set the host and port of each robot's Robotnik RB-1 REST API, and its battery. Leave the defaults to use the embedded simulator. There is no mission to define: the robots are assigned the delivery requests of the <em>Warehouse</em> page by BIP at run time."
+      },
+      {
+        "title": "Generate the BIP model",
+        "text": "Click <em>Generate BIP Model</em>. The editor saves the scenario, validates it and writes <code>src-gen/</code>. The source file is never rewritten. If <code>src-gen/</code> was edited by hand, you choose between running the edited file and regenerating it (the edited file is kept as <code>.bak</code>). See <a href=\"./bip.html\">BIP model and traces</a> for what is generated."
+      },
+      {
+        "title": "Run the deployment",
+        "text": "Click <em>Run BRAIN-IoT System</em>. Choose <em>Simulated robots</em> for a rehearsal or <em>Live robots</em> to send the commands to the configured REST endpoints. The generated model is compiled and executed by the BIP engine."
+      },
+      {
+        "title": "Monitor and control",
+        "text": "The floor plan shows each robot's BIP state, the cart it tows and its load, shelf stock going down unit by unit, and door requests. <em>Pause</em>, <em>Resume</em> and <em>Stop</em> act on the BIP engine and the robots together, and the BIP State view shows every component while paused."
+      },
+      {
+        "title": "Inspect the trace",
+        "text": "The PlantUML view draws sequence and state diagrams from the recorded execution trace only. The run ends with <em>COMPLETED</em> when every request is delivered and every robot is home, or with a <em>DEADLOCK</em> or <em>STALLED</em> report that names which robot holds which resource."
+      }
+    ],
+    "resultsCaption": "Measured with the embedded Robotnik simulator, 100 ms control period and sequential robot updates; every request was delivered with no failed operation. On every control period the runs checked that robots stay at least 0.5 m apart, each door is granted to one robot, area capacities hold and each charger serves one robot. These results come from simulation; no run on physical robots is reported here.",
+    "versionNote": "<h3>Which tutorial?</h3><p>This is the tutorial of <b>version 1.0 (without Gherkin)</b>. Current version: <a href=\"../tutorial.html\">tutorial 3.0</a>. Version 2.0: <a href=\"../v2/tutorial.html\">tutorial 2.0</a>. PDFs of every tutorial: <a href=\"../versions.html\">Versions and documentation</a>.</p>"
+  },
+  "fleetPage": {
+    "lead": "{robots} robots, {carts} carts and {requests} delivery requests in the two-hall warehouse. No robot has a fixed mission: BIP hands each request to a free robot and grants the cart, shelf, doors and drop area it needs.",
+    "snapshotsIntro": "Captured from the tool's floor plan during a simulated run of this example. Robot labels show the robot's current BIP place and the cart it tows; shelves show their remaining stock; door outlines are red when closed, amber while moving and green when open. Click a snapshot to enlarge it.",
+    "snapshotTypes": {
+      "start": {
+        "title": "Start",
+        "caption": "The run has just started. Robots that BIP has given a request and a cart leave their home cells in the dispatch hall; the others wait at home until a cart is free."
+      },
+      "collect": {
+        "title": "Collecting",
+        "caption": "A robot at a shelf moves goods into its cart one unit at a time. The cart load goes up and the shelf count goes down."
+      },
+      "door": {
+        "title": "Door request",
+        "caption": "A robot stops in front of a closed door and asks for it. The door opens for that robot only, and closes again after it has crossed."
+      },
+      "unload": {
+        "title": "Unloading",
+        "caption": "A loaded robot unloads its cart in a drop area, one unit at a time, then brings the cart back to its parking cell."
+      },
+      "end": {
+        "title": "Completed",
+        "caption": "Every request is delivered, every cart is back at its parking cell and every robot is home. The session ends with the outcome COMPLETED."
+      }
+    }
+  },
+  "fleets": [
+    {
+      "robots": 2,
+      "carts": 2,
+      "requests": 4,
+      "components": 33,
+      "connectors": 186,
+      "wizardExample": "2 robots, 2 carts, 4 orders",
+      "notes": [
+        "rb1 can lift the heavy cart (capacity 12) and the standard cart; rb2 lifts standard carts only. The BIP connectors only offer a robot the carts it can lift.",
+        "Use this fleet to check the REST endpoints of a new pair of robots before scaling up."
+      ],
+      "results": {
+        "simTime": "386.0",
+        "interactions": 187,
+        "operations": 77,
+        "deliveriesPerMin": "0.62",
+        "distance": "394.8",
+        "meanWait": "8.7",
+        "utilisation": "0.836",
+        "conflicts": 6,
+        "doorCrossings": 9,
+        "chargingSessions": 4,
+        "outcome": "COMPLETED"
+      },
+      "snapshots": [
+        {
+          "type": "start",
+          "time": "2.0",
+          "image": "./assets/img/runs/r2-start.png"
+        },
+        {
+          "type": "collect",
+          "time": "46.9",
+          "image": "./assets/img/runs/r2-collect.png"
+        },
+        {
+          "type": "door",
+          "time": "53.5",
+          "image": "./assets/img/runs/r2-door.png"
+        },
+        {
+          "type": "unload",
+          "time": "107.2",
+          "image": "./assets/img/runs/r2-unload.png"
+        },
+        {
+          "type": "end",
+          "time": "386.0",
+          "image": "./assets/img/runs/r2-end.png"
+        }
+      ]
+    },
+    {
+      "robots": 4,
+      "carts": 3,
+      "requests": 8,
+      "components": 40,
+      "connectors": 450,
+      "wizardExample": "4 robots, 3 carts, 8 orders",
+      "notes": [
+        "Four robots share three carts. BIP gives each cart to one robot at a time; a robot that gets no cart stays at home until one is released.",
+        "Give each robot its own REST endpoint before switching from simulated to live robots."
+      ],
+      "results": {
+        "simTime": "475.1",
+        "interactions": 365,
+        "operations": 154,
+        "deliveriesPerMin": "1.01",
+        "distance": "751.9",
+        "meanWait": "8.0",
+        "utilisation": "0.661",
+        "conflicts": 19,
+        "doorCrossings": 16,
+        "chargingSessions": 8,
+        "outcome": "COMPLETED"
+      },
+      "snapshots": [
+        {
+          "type": "start",
+          "time": "2.0",
+          "image": "./assets/img/runs/r4-start.png"
+        },
+        {
+          "type": "collect",
+          "time": "46.2",
+          "image": "./assets/img/runs/r4-collect.png"
+        },
+        {
+          "type": "door",
+          "time": "52.8",
+          "image": "./assets/img/runs/r4-door.png"
+        },
+        {
+          "type": "unload",
+          "time": "98.7",
+          "image": "./assets/img/runs/r4-unload.png"
+        },
+        {
+          "type": "end",
+          "time": "475.1",
+          "image": "./assets/img/runs/r4-end.png"
+        }
+      ]
+    },
+    {
+      "robots": 6,
+      "carts": 5,
+      "requests": 12,
+      "components": 48,
+      "connectors": 862,
+      "wizardExample": "6 robots, 5 carts, 12 orders",
+      "notes": [
+        "The two drop areas (capacity 2 each) and the single-robot intersection become shared resources granted by BIP.",
+        "A robot below its battery threshold reserves a free charger before it accepts new work."
+      ],
+      "results": {
+        "simTime": "487.2",
+        "interactions": 566,
+        "operations": 240,
+        "deliveriesPerMin": "1.48",
+        "distance": "1222.2",
+        "meanWait": "10.9",
+        "utilisation": "0.720",
+        "conflicts": 48,
+        "doorCrossings": 26,
+        "chargingSessions": 13,
+        "outcome": "COMPLETED"
+      },
+      "snapshots": [
+        {
+          "type": "start",
+          "time": "2.0",
+          "image": "./assets/img/runs/r6-start.png"
+        },
+        {
+          "type": "collect",
+          "time": "40.3",
+          "image": "./assets/img/runs/r6-collect.png"
+        },
+        {
+          "type": "door",
+          "time": "40.3",
+          "image": "./assets/img/runs/r6-door.png"
+        },
+        {
+          "type": "unload",
+          "time": "82.4",
+          "image": "./assets/img/runs/r6-unload.png"
+        },
+        {
+          "type": "end",
+          "time": "487.2",
+          "image": "./assets/img/runs/r6-end.png"
+        }
+      ]
+    },
+    {
+      "robots": 8,
+      "carts": 6,
+      "requests": 16,
+      "components": 55,
+      "connectors": 1322,
+      "wizardExample": "8 robots, 6 carts, 16 orders",
+      "notes": [
+        "This is the largest fleet of the use case. Doors and drop areas are the most contended resources; robots wait in front of them until BIP grants access.",
+        "The generated model has one connector per robot and resource pair, so generation and compilation take a few seconds longer."
+      ],
+      "results": {
+        "simTime": "534.8",
+        "interactions": 756,
+        "operations": 322,
+        "deliveriesPerMin": "1.79",
+        "distance": "1584.6",
+        "meanWait": "10.3",
+        "utilisation": "0.649",
+        "conflicts": 66,
+        "doorCrossings": 34,
+        "chargingSessions": 18,
+        "outcome": "COMPLETED"
+      },
+      "snapshots": [
+        {
+          "type": "start",
+          "time": "2.0",
+          "image": "./assets/img/runs/r8-start.png"
+        },
+        {
+          "type": "collect",
+          "time": "44.2",
+          "image": "./assets/img/runs/r8-collect.png"
+        },
+        {
+          "type": "door",
+          "time": "46.4",
+          "image": "./assets/img/runs/r8-door.png"
+        },
+        {
+          "type": "unload",
+          "time": "98.6",
+          "image": "./assets/img/runs/r8-unload.png"
+        },
+        {
+          "type": "end",
+          "time": "534.8",
+          "image": "./assets/img/runs/r8-end.png"
+        }
+      ]
+    }
+  ],
+  "bip": {
+    "eyebrow": "BIP model and traces",
+    "title": "What the BIP engine executes",
+    "lead": "Each deployment runs a BIP model generated from the scenario. BIP (Behavior, Interaction, Priority) is the component framework developed at Verimag, Grenoble; its language and tools are described on the <a href=\"https://www-verimag.imag.fr/Rigorous-Design-of-Component-Based.html\" target=\"_blank\" rel=\"noopener\">Verimag BIP page</a>.",
+    "actions": [
+      {
+        "label": "BIP at Verimag",
+        "href": "https://www-verimag.imag.fr/Rigorous-Design-of-Component-Based.html",
+        "primary": true,
+        "external": true
+      },
+      {
+        "label": "Generated model, 4 robots (.bip)",
+        "href": "./assets/bip/warehouse4.bip",
+        "download": true
+      }
+    ],
+    "links": [
+      {
+        "label": "Rigorous Design of Component-Based Systems: the BIP component framework",
+        "href": "https://www-verimag.imag.fr/Rigorous-Design-of-Component-Based.html",
+        "text": "Overview of the BIP language and toolset, from Verimag."
+      },
+      {
+        "label": "New BIP tools",
+        "href": "https://www-verimag.imag.fr/New-BIP-tools.html",
+        "text": "Current BIP compiler and engines."
+      },
+      {
+        "label": "BIP Tools",
+        "href": "https://www-verimag.imag.fr/BIP-Tools-93.html",
+        "text": "Earlier toolset: language documentation, compiler and runtimes, D-Finder deadlock detection, statistical model checking."
+      }
+    ],
+    "model": {
+      "title": "One component per warehouse element",
+      "intro": "The generator creates one atom per robot, request, shelf, stock slot, cart, door, charger and area, and one connector per robot and resource pair. The counts come from the scenario only. Mutual exclusion and capacities are guards and data transfers on the connectors, so the BIP engine is what decides who gets a resource. Below is an excerpt of the 4-robot model: the door component, the connector that gives a door to one robot, and the connector that assigns a request to a robot.",
+      "code": "  atom type Door(int did)\n    data int id\n    data int holder\n    export port Dr request(id, holder)\n    export port Dr grant(id, holder)\n    export port Dr release(id, holder)\n    port Dr opened(id, holder)\n    port Dr closed(id, holder)\n    place CLOSED, OPENING, OPEN, CROSSING, CLOSING\n    initial to CLOSED do { id = did; holder = 0; }\n    on request from CLOSED to OPENING\n    on opened from OPENING to OPEN\n    on grant from OPEN to CROSSING\n    on release from CROSSING to CLOSING\n    on closed from CLOSING to CLOSED do { holder = 0; }\n  end\n\n  connector type DoorRequest(Rs r, Dr d)\n    define r d\n    on r d provided (r.res == d.door) down { d.holder = r.robot; }\n  end\n\n  connector type Assign(Ord r, Ord o)\n    define r o\n    on r o down { r.order = o.order; r.product = o.product; r.qty = o.qty; r.drop = o.drop; o.robot = r.robot; }\n  end\n\n    component Robot rb1(1, 19, 17, 30, 60)\n    component Door d_door1(1)\n    connector Assign assign_o_ord1_rb1(rb1.receive, o_ord1.assign)",
+      "caption": "Excerpt of <a href=\"./assets/bip/warehouse4.bip\" download>src-gen/warehouse4.bip</a>, generated by WarehouseBipGenerator/3. The runtime binds ports such as <code>move</code>, <code>collect</code> and <code>unload</code> to Robotnik RB-1 REST commands, and reports their results back to event ports such as <code>moveDone</code>."
+    },
+    "sequence": {
+      "title": "Sequence diagram of a real execution",
+      "intro": "The tool draws PlantUML diagrams only from the recorded execution trace, never from the model. This diagram shows the first delivery served by robot rb1 in the 4-robot case study. Solid arrows to components are BIP interactions (connector, ports, engine step); arrows to <em>Runtime</em> are robot operations started by a BIP port; dashed arrows are the runtime results consumed by BIP.",
+      "image": "./assets/img/trace/seq_rb1_mission1.png",
+      "link": "./assets/img/trace/seq_rb1_mission1.svg",
+      "alt": "PlantUML sequence diagram of robot rb1 serving its first delivery request",
+      "caption": "Snapshot from the PlantUML view (trace: sequence of rb1), first request only. Full run: <a href=\"./assets/img/trace/seq_rb1_full.svg\" target=\"_blank\" rel=\"noopener\">SVG</a> &middot; PlantUML source: <a href=\"./assets/img/trace/seq_rb1_full.puml\" download>seq_rb1_full.puml</a>."
+    },
+    "gallery": [
+      {
+        "image": "./assets/img/w06-trace-sequence-rb1.png",
+        "title": "PlantUML view",
+        "caption": "The trace sequence diagram, inside Eclipse."
+      },
+      {
+        "image": "./assets/img/w05-bip-state-paused.png",
+        "title": "BIP State view",
+        "caption": "The place and data of every component, while paused."
+      },
+      {
+        "image": "./assets/img/states_door1.svg",
+        "title": "Door lifecycle",
+        "caption": "States of door1 observed in the 4-robot run, with transition counts.",
+        "contain": true
+      },
+      {
+        "image": "./assets/img/w00-new-project-wizard-examples.png",
+        "title": "Project wizard",
+        "caption": "The case studies are examples in the wizard."
+      },
+      {
+        "image": "./assets/img/w01-warehouse-form.png",
+        "title": "Warehouse page",
+        "caption": "Robots, carts, stock, chargers, areas and requests, with live validation."
+      },
+      {
+        "image": "./assets/img/w01b-robots-network-battery.png",
+        "title": "Robot endpoints",
+        "caption": "Address, port and battery per robot. No mission is defined here."
+      },
+      {
+        "image": "./assets/img/w02-floor-plan-editor.png",
+        "title": "Floor plan editor",
+        "caption": "Walls, doors, shelves, carts, chargers and areas on a 1 m grid."
+      }
+    ]
+  },
+  "download": {
+    "eyebrow": "Download",
+    "title": "Get the tool",
+    "lead": "This is the archived version 1.0. For new projects, use the <a href=\"../download.html\">current version 3.0</a>. The tool is offered for BRAIN-IoT use cases only, and the downloads open with a code that the maintainer sends you by email.",
+    "steps": [
+      {
+        "title": "Ask the maintainer for a code",
+        "text": "Use <b>Request a code by email</b> below (or the address in <a href=\"../index.html#contact\">Contact</a>) and give your name, your organisation, the BRAIN-IoT use case you work on and the fleet size you need. If your request is accepted, the maintainer answers with the code of the day."
+      },
+      {
+        "title": "Enter the code and download",
+        "text": "Each version has an Eclipse update site (to install the tool) and its Eclipse source code (to build it with Maven/Tycho). Choose 3.0 unless you must reproduce results of an earlier version. The tutorials of every version, in HTML and PDF, are listed on <a href=\"../versions.html\">Versions and documentation</a>."
+      },
+      {
+        "title": "Install it in Eclipse",
+        "text": "Eclipse 2024-06 with Java 17 or later: <em>Help &gt; Install New Software &gt; Add... &gt; Archive...</em>, choose the update site archive, select the BRAIN-IoT feature and restart. Then follow the tutorial of that version."
+      }
+    ],
+    "file": {
+      "title": "Version 1.0, without Gherkin",
+      "current": true,
+      "text": "Archived version, kept to show how the tool evolved.",
+      "href": "./assets/download/brainiot-robots-orchestration-updatesite-1.0.zip",
+      "details": [
+        {
+          "label": "Update site",
+          "value": "brainiot-robots-orchestration-updatesite-1.0.zip (12.5 MB)"
+        },
+        {
+          "label": "SHA-256",
+          "value": "85cb99774f93cf7c708695c806945c4f0d6337244752d0cc4024397cd3e54b06"
+        },
+        {
+          "label": "Source code",
+          "value": "brainiot-robots-orchestration-src-1.0.zip (15.4 MB): Eclipse/Tycho projects, build with mvn verify"
+        },
+        {
+          "label": "SHA-256",
+          "value": "76b3ed0defa3f4c6db1b8caf616337c635d177dd1dbe3fa01799381c925b2638"
+        },
+        {
+          "label": "Requires",
+          "value": "Eclipse 2024-06, Java 17+"
+        },
+        {
+          "label": "Includes",
+          "value": "editor, BIP generator, BIP engine, Robotnik simulator, 6 warehouse examples"
+        }
+      ],
+      "buttons": [
+        {
+          "label": "Update site 1.0",
+          "href": "./assets/download/brainiot-robots-orchestration-updatesite-1.0.zip"
+        },
+        {
+          "label": "Source code 1.0",
+          "href": "./assets/download/brainiot-robots-orchestration-src-1.0.zip"
+        }
+      ],
+      "tutorial": "./tutorial.html",
+      "tutorialLabel": "Tutorial 1.0"
+    },
+    "button": "Download the update site",
+    "files": [
+      {
+        "title": "Version 1.0, without Gherkin",
+        "current": true,
+        "text": "Archived version, kept to show how the tool evolved.",
+        "href": "./assets/download/brainiot-robots-orchestration-updatesite-1.0.zip",
+        "details": [
+          {
+            "label": "Update site",
+            "value": "brainiot-robots-orchestration-updatesite-1.0.zip (12.5 MB)"
+          },
+          {
+            "label": "SHA-256",
+            "value": "85cb99774f93cf7c708695c806945c4f0d6337244752d0cc4024397cd3e54b06"
+          },
+          {
+            "label": "Source code",
+            "value": "brainiot-robots-orchestration-src-1.0.zip (15.4 MB): Eclipse/Tycho projects, build with mvn verify"
+          },
+          {
+            "label": "SHA-256",
+            "value": "76b3ed0defa3f4c6db1b8caf616337c635d177dd1dbe3fa01799381c925b2638"
+          },
+          {
+            "label": "Requires",
+            "value": "Eclipse 2024-06, Java 17+"
+          },
+          {
+            "label": "Includes",
+            "value": "editor, BIP generator, BIP engine, Robotnik simulator, 6 warehouse examples"
+          }
+        ],
+        "buttons": [
+          {
+            "label": "Update site 1.0",
+            "href": "./assets/download/brainiot-robots-orchestration-updatesite-1.0.zip"
+          },
+          {
+            "label": "Source code 1.0",
+            "href": "./assets/download/brainiot-robots-orchestration-src-1.0.zip"
+          }
+        ],
+        "tutorial": "./tutorial.html",
+        "tutorialLabel": "Tutorial 1.0"
+      }
+    ],
+    "gate": {
+      "title": "Access code",
+      "text": "Downloads open with the <b>code of the day</b>, which the maintainer sends you by email after reading your request. A code is valid on the day it is sent and the day after (Paris time). Ask for a new one if it has expired.",
+      "label": "Code of the day",
+      "placeholder": "32 characters, for example 3f2a...",
+      "button": "Unlock the downloads",
+      "request": "Request a code by email",
+      "requestSubject": "BRAIN-IoT tool: download code request",
+      "requestBody": "Hello,\n\nI would like to download the BRAIN-IoT robots orchestration tool.\n\nName:\nOrganisation:\nBRAIN-IoT use case:\nFleet size (robots):\nVersion (3.0, 2.0 or 1.0):\n\nThank you.",
+      "ok": "Code accepted: the downloads are unlocked.",
+      "bad": "This code is not valid. Check that you copied all of it, or ask the maintainer for today's code.",
+      "contactHref": "../index.html#contact"
+    }
+  }
+}

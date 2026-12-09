@@ -1,0 +1,2443 @@
+{
+  "_readme": "Content of the website. Edit this file only; the HTML pages are generic. Text fields may contain simple HTML (<a>, <em>, <strong>, <code>). See EDITING.md.",
+  "site": {
+    "title": "Robots Orchestration for BrainIoT Project",
+    "brand": "Robots Orchestration for BrainIoT",
+    "description": "BIP-driven deployment of warehouse robot fleets for the BRAIN-IoT use cases.",
+    "links": {
+      "brainiot": "https://www.eclipse.org/research/projects/brain_iot/",
+      "bip": "https://www-verimag.imag.fr/Rigorous-Design-of-Component-Based.html",
+      "paper": "https://link.springer.com/article/10.1007/s11227-023-05483-x"
+    },
+    "footer": [
+      "Robots Orchestration for BrainIoT Project. The BRAIN-IoT project has received funding from the European Union's Horizon 2020 research and innovation programme under grant agreement No 780089.",
+      "BRAIN-IoT: <a href=\"https://www.eclipse.org/research/projects/brain_iot/\" target=\"_blank\" rel=\"noopener\">eclipse.org/research/projects/brain_iot</a> &middot; BIP framework: <a href=\"https://www-verimag.imag.fr/Rigorous-Design-of-Component-Based.html\" target=\"_blank\" rel=\"noopener\">Verimag</a>"
+    ],
+    "logo": {
+      "src": "./assets/brand/brainiot_logo.png",
+      "alt": "BRAIN-IoT"
+    },
+    "favicon": "./assets/brand/brainiot32.png",
+    "version": "2.0",
+    "versions": [
+      {
+        "id": "3.0",
+        "label": "Version 3.0",
+        "status": "current, with STRIDE security",
+        "date": "7 December 2026",
+        "summary": "Everything of 2.0 plus <b>security</b>: attackers declared in the model, one BIP component per attacker, 14 attack techniques covering the six STRIDE threats, 10 defences, security scenarios in Gherkin, 9 security tutorials and the \"Warehouse under attack\" project.",
+        "home": "../index.html",
+        "tutorial": "../tutorial.html",
+        "download": "../download.html",
+        "demos": "4 fleet deployments, plus 35 security scenarios with 2 robots, 6 STRIDE threats, 54 attacker instances and 66 strikes (<a href=\"../demos.html\">details</a>)<br>120 attack runs on 2, 4, 6 and 8 robots (<a href=\"../attacks.html\">details</a>)",
+        "source": "<a href=\"../download.html\">brainiot-robots-orchestration-src-3.0.zip</a> <span class=\"muted\">19.7 MB, SHA-256 3e56e50e4445ed34a0006e74986a65d8edd7777f487d539c534940929d2bd3e7</span>",
+        "updatesite": "<a href=\"../download.html\">brainiot-robots-orchestration-updatesite-3.0.zip</a> <span class=\"muted\">17.2 MB, SHA-256 e45622eece2f8a1d097e7b455ba2629690e1e545ca61826485a0e92bcdc1f301</span>",
+        "docs": [
+          {
+            "title": "Getting started (beginner guide)",
+            "html": "../start.html",
+            "pdf": "../assets/pdf/3.0-getting-started.pdf",
+            "file": "../assets/html/3.0-getting-started.html"
+          },
+          {
+            "title": "Deployment tutorial 3.0",
+            "html": "../tutorial.html",
+            "pdf": "../assets/pdf/3.0-tutorial.pdf",
+            "file": "../assets/html/3.0-tutorial.html"
+          },
+          {
+            "title": "Fleet case study: 2 robots",
+            "html": "../fleet.html?robots=2",
+            "pdf": "../assets/pdf/3.0-fleet-2-robots.pdf",
+            "file": "../assets/html/3.0-fleet-2-robots.html"
+          },
+          {
+            "title": "Fleet case study: 4 robots",
+            "html": "../fleet.html?robots=4",
+            "pdf": "../assets/pdf/3.0-fleet-4-robots.pdf",
+            "file": "../assets/html/3.0-fleet-4-robots.html"
+          },
+          {
+            "title": "Fleet case study: 6 robots",
+            "html": "../fleet.html?robots=6",
+            "pdf": "../assets/pdf/3.0-fleet-6-robots.pdf",
+            "file": "../assets/html/3.0-fleet-6-robots.html"
+          },
+          {
+            "title": "Fleet case study: 8 robots",
+            "html": "../fleet.html?robots=8",
+            "pdf": "../assets/pdf/3.0-fleet-8-robots.pdf",
+            "file": "../assets/html/3.0-fleet-8-robots.html"
+          },
+          {
+            "title": "Testing with Gherkin (guide and example projects)",
+            "html": "../testing.html",
+            "pdf": "../assets/pdf/3.0-testing.pdf",
+            "file": "../assets/html/3.0-testing.html"
+          },
+          {
+            "title": "Student labs: Lab 1 and Lab 2",
+            "html": "../students.html",
+            "pdf": "../assets/pdf/3.0-student-labs.pdf",
+            "file": "../assets/html/3.0-student-labs.html"
+          },
+          {
+            "title": "BIP model and traces",
+            "html": "../bip.html",
+            "pdf": "../assets/pdf/3.0-bip.pdf",
+            "file": "../assets/html/3.0-bip.html"
+          },
+          {
+            "title": "Security overview (STRIDE attackers and defences)",
+            "html": "../security.html",
+            "pdf": "../assets/pdf/3.0-security-overview.pdf",
+            "file": "../assets/html/3.0-security-overview.html"
+          },
+          {
+            "title": "Tutorial 0: Set up the \"Warehouse under attack\" project",
+            "html": "../doc.html?d=sec-00",
+            "pdf": "../assets/pdf/3.0-sec-00.pdf",
+            "file": "../assets/html/3.0-sec-00.html"
+          },
+          {
+            "title": "Tutorial 1: Spoofing",
+            "html": "../doc.html?d=sec-01",
+            "pdf": "../assets/pdf/3.0-sec-01.pdf",
+            "file": "../assets/html/3.0-sec-01.html"
+          },
+          {
+            "title": "Tutorial 2: Tampering",
+            "html": "../doc.html?d=sec-02",
+            "pdf": "../assets/pdf/3.0-sec-02.pdf",
+            "file": "../assets/html/3.0-sec-02.html"
+          },
+          {
+            "title": "Tutorial 3: Repudiation",
+            "html": "../doc.html?d=sec-03",
+            "pdf": "../assets/pdf/3.0-sec-03.pdf",
+            "file": "../assets/html/3.0-sec-03.html"
+          },
+          {
+            "title": "Tutorial 4: Information disclosure",
+            "html": "../doc.html?d=sec-04",
+            "pdf": "../assets/pdf/3.0-sec-04.pdf",
+            "file": "../assets/html/3.0-sec-04.html"
+          },
+          {
+            "title": "Tutorial 5: Denial of service",
+            "html": "../doc.html?d=sec-05",
+            "pdf": "../assets/pdf/3.0-sec-05.pdf",
+            "file": "../assets/html/3.0-sec-05.html"
+          },
+          {
+            "title": "Tutorial 6: Elevation of privilege",
+            "html": "../doc.html?d=sec-06",
+            "pdf": "../assets/pdf/3.0-sec-06.pdf",
+            "file": "../assets/html/3.0-sec-06.html"
+          },
+          {
+            "title": "Tutorial 7: Several attackers, defence in depth",
+            "html": "../doc.html?d=sec-07",
+            "pdf": "../assets/pdf/3.0-sec-07.pdf",
+            "file": "../assets/html/3.0-sec-07.html"
+          },
+          {
+            "title": "Tutorial 8: Write your own attack technique",
+            "html": "../doc.html?d=sec-08",
+            "pdf": "../assets/pdf/3.0-sec-08.pdf",
+            "file": "../assets/html/3.0-sec-08.html"
+          },
+          {
+            "title": "Security reference",
+            "html": "../doc.html?d=security",
+            "pdf": "../assets/pdf/3.0-security.pdf",
+            "file": "../assets/html/3.0-security.html"
+          },
+          {
+            "title": "Demonstrations (fleets and 35 security scenarios)",
+            "html": "../demos.html",
+            "pdf": "../assets/pdf/3.0-demonstrations.pdf",
+            "file": "../assets/html/3.0-demonstrations.html"
+          },
+          {
+            "title": "Attack demonstrations: all fleets (matrix)",
+            "html": "../attacks.html",
+            "pdf": "../assets/pdf/3.0-attacks-overview.pdf",
+            "file": "../assets/html/3.0-attacks-overview.html"
+          },
+          {
+            "title": "Attack demonstrations: 2 robots",
+            "html": "../attacks.html?robots=2",
+            "pdf": "../assets/pdf/3.0-attacks-2-robots.pdf",
+            "file": "../assets/html/3.0-attacks-2-robots.html"
+          },
+          {
+            "title": "Attack demonstrations: 4 robots",
+            "html": "../attacks.html?robots=4",
+            "pdf": "../assets/pdf/3.0-attacks-4-robots.pdf",
+            "file": "../assets/html/3.0-attacks-4-robots.html"
+          },
+          {
+            "title": "Attack demonstrations: 6 robots",
+            "html": "../attacks.html?robots=6",
+            "pdf": "../assets/pdf/3.0-attacks-6-robots.pdf",
+            "file": "../assets/html/3.0-attacks-6-robots.html"
+          },
+          {
+            "title": "Attack demonstrations: 8 robots",
+            "html": "../attacks.html?robots=8",
+            "pdf": "../assets/pdf/3.0-attacks-8-robots.pdf",
+            "file": "../assets/html/3.0-attacks-8-robots.html"
+          },
+          {
+            "title": "Step definitions 3.0",
+            "html": "../steps.html",
+            "pdf": "../assets/pdf/3.0-step-definitions.pdf",
+            "file": "../assets/html/3.0-step-definitions.html"
+          },
+          {
+            "title": "Test results (1.0, 2.0, 3.0)",
+            "html": "../tests.html",
+            "pdf": "../assets/pdf/3.0-test-results.pdf",
+            "file": "../assets/html/3.0-test-results.html"
+          }
+        ]
+      },
+      {
+        "id": "2.0",
+        "label": "Version 2.0",
+        "status": "archived, with Gherkin",
+        "date": "4 December 2026",
+        "summary": "BIP-driven deployment of 2 to 8 robots plus <b>behaviour validation</b>: Gherkin scenarios run by Cucumber-JVM 8.1 against the BIP execution, Scenarios tab, student steps in Java, two student labs, eight example projects.",
+        "home": "./index.html",
+        "tutorial": "./tutorial.html",
+        "download": "./download.html",
+        "demos": "4 fleet deployments (2, 4, 6, 8 robots), no threat, no attack; Gherkin behaviour scenarios (<a href=\"../demos.html\">details</a>)",
+        "source": "<a href=\"../download.html\">brainiot-robots-orchestration-src-2.0.zip</a> <span class=\"muted\">23.1 MB, SHA-256 c691b4437948a00d10b280ae99e94e129126b9460e36c39c7742204d68c9c5a8</span>",
+        "updatesite": "<a href=\"../download.html\">brainiot-robots-orchestration-updatesite-2.0.zip</a> <span class=\"muted\">17.1 MB, SHA-256 02c7f5d502f00b27e600e8d5a6007f1a705a04d178a135e98a4940582025ba39</span>",
+        "docs": [
+          {
+            "title": "TP 3: Describe and check a behaviour with Gherkin",
+            "html": "../tp.html?id=v2-lab1",
+            "pdf": "../v2/assets/pdf/2.0-tp3-gherkin-scenarios.pdf",
+            "file": "../v2/assets/html/2.0-tp3-gherkin-scenarios.html"
+          },
+          {
+            "title": "TP 4: Write your own steps in Java",
+            "html": "../tp.html?id=v2-lab2",
+            "pdf": "../v2/assets/pdf/2.0-tp4-java-steps.pdf",
+            "file": "../v2/assets/html/2.0-tp4-java-steps.html"
+          },
+          {
+            "title": "Deployment tutorial 2.0",
+            "html": "./tutorial.html",
+            "pdf": "./assets/pdf/2.0-tutorial.pdf",
+            "file": "./assets/html/2.0-tutorial.html"
+          },
+          {
+            "title": "Fleet case study: 2 robots",
+            "html": "./fleet.html?robots=2",
+            "pdf": "./assets/pdf/2.0-fleet-2-robots.pdf",
+            "file": "./assets/html/2.0-fleet-2-robots.html"
+          },
+          {
+            "title": "Fleet case study: 4 robots",
+            "html": "./fleet.html?robots=4",
+            "pdf": "./assets/pdf/2.0-fleet-4-robots.pdf",
+            "file": "./assets/html/2.0-fleet-4-robots.html"
+          },
+          {
+            "title": "Fleet case study: 6 robots",
+            "html": "./fleet.html?robots=6",
+            "pdf": "./assets/pdf/2.0-fleet-6-robots.pdf",
+            "file": "./assets/html/2.0-fleet-6-robots.html"
+          },
+          {
+            "title": "Fleet case study: 8 robots",
+            "html": "./fleet.html?robots=8",
+            "pdf": "./assets/pdf/2.0-fleet-8-robots.pdf",
+            "file": "./assets/html/2.0-fleet-8-robots.html"
+          },
+          {
+            "title": "Testing with Gherkin (guide and example projects)",
+            "html": "./testing.html",
+            "pdf": "./assets/pdf/2.0-testing.pdf",
+            "file": "./assets/html/2.0-testing.html"
+          },
+          {
+            "title": "Student labs: Lab 1 and Lab 2",
+            "html": "./students.html",
+            "pdf": "./assets/pdf/2.0-student-labs.pdf",
+            "file": "./assets/html/2.0-student-labs.html"
+          },
+          {
+            "title": "BIP model and traces",
+            "html": "./bip.html",
+            "pdf": "./assets/pdf/2.0-bip.pdf",
+            "file": "./assets/html/2.0-bip.html"
+          },
+          {
+            "title": "Step definitions 2.0",
+            "html": "./steps.html",
+            "pdf": "./assets/pdf/2.0-step-definitions.pdf",
+            "file": "./assets/html/2.0-step-definitions.html"
+          }
+        ]
+      },
+      {
+        "id": "1.0",
+        "label": "Version 1.0",
+        "status": "archived, without Gherkin",
+        "date": "2 December 2026",
+        "summary": "BIP-driven deployment of 2 to 8 robots: warehouse editor, BIP generator and engine, Robotnik simulator, PlantUML traces. No behaviour validation, no security.",
+        "home": "../v1/index.html",
+        "tutorial": "../v1/tutorial.html",
+        "download": "../v1/download.html",
+        "demos": "4 fleet deployments (2, 4, 6, 8 robots), no threat, no attack (<a href=\"../demos.html\">details</a>)",
+        "source": "<a href=\"../download.html\">brainiot-robots-orchestration-src-1.0.zip</a> <span class=\"muted\">15.4 MB, SHA-256 76b3ed0defa3f4c6db1b8caf616337c635d177dd1dbe3fa01799381c925b2638</span>",
+        "updatesite": "<a href=\"../download.html\">brainiot-robots-orchestration-updatesite-1.0.zip</a> <span class=\"muted\">12.5 MB, SHA-256 85cb99774f93cf7c708695c806945c4f0d6337244752d0cc4024397cd3e54b06</span>",
+        "docs": [
+          {
+            "title": "TP 1: Deploy, observe and scale a BIP-driven fleet",
+            "html": "../tp.html?id=v1-tp1",
+            "pdf": "../v1/assets/pdf/1.0-tp1-deploy-and-scale.pdf",
+            "file": "../v1/assets/html/1.0-tp1-deploy-and-scale.html"
+          },
+          {
+            "title": "TP 2: Read the generated BIP model and the execution trace",
+            "html": "../tp.html?id=v1-tp2",
+            "pdf": "../v1/assets/pdf/1.0-tp2-bip-model.pdf",
+            "file": "../v1/assets/html/1.0-tp2-bip-model.html"
+          },
+          {
+            "title": "Deployment tutorial 1.0",
+            "html": "../v1/tutorial.html",
+            "pdf": "../v1/assets/pdf/1.0-tutorial.pdf",
+            "file": "../v1/assets/html/1.0-tutorial.html"
+          },
+          {
+            "title": "Fleet case study: 2 robots",
+            "html": "../v1/fleet.html?robots=2",
+            "pdf": "../v1/assets/pdf/1.0-fleet-2-robots.pdf",
+            "file": "../v1/assets/html/1.0-fleet-2-robots.html"
+          },
+          {
+            "title": "Fleet case study: 4 robots",
+            "html": "../v1/fleet.html?robots=4",
+            "pdf": "../v1/assets/pdf/1.0-fleet-4-robots.pdf",
+            "file": "../v1/assets/html/1.0-fleet-4-robots.html"
+          },
+          {
+            "title": "Fleet case study: 6 robots",
+            "html": "../v1/fleet.html?robots=6",
+            "pdf": "../v1/assets/pdf/1.0-fleet-6-robots.pdf",
+            "file": "../v1/assets/html/1.0-fleet-6-robots.html"
+          },
+          {
+            "title": "Fleet case study: 8 robots",
+            "html": "../v1/fleet.html?robots=8",
+            "pdf": "../v1/assets/pdf/1.0-fleet-8-robots.pdf",
+            "file": "../v1/assets/html/1.0-fleet-8-robots.html"
+          },
+          {
+            "title": "BIP model and traces",
+            "html": "../v1/bip.html",
+            "pdf": "../v1/assets/pdf/1.0-bip.pdf",
+            "file": "../v1/assets/html/1.0-bip.html"
+          }
+        ]
+      }
+    ],
+    "banner": "Archived version 2.0 (4 December 2026): Gherkin behaviour validation, without security. <a href=\"../index.html\">Go to the current version 3.0</a>, which adds STRIDE attackers and defences. <a href=\"../versions.html\">All versions and PDFs</a>."
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "href": "./index.html"
+    },
+    {
+      "label": "Getting started",
+      "href": "../start.html"
+    },
+    {
+      "label": "Tutorial",
+      "href": "./tutorial.html"
+    },
+    {
+      "fleets": true
+    },
+    {
+      "label": "Testing",
+      "href": "./testing.html"
+    },
+    {
+      "label": "Step definitions",
+      "href": "./steps.html"
+    },
+    {
+      "label": "Test results",
+      "href": "../tests.html"
+    },
+    {
+      "label": "Student labs",
+      "href": "./students.html"
+    },
+    {
+      "label": "BIP model &amp; traces",
+      "href": "./bip.html"
+    },
+    {
+      "label": "All versions",
+      "href": "../versions.html"
+    },
+    {
+      "label": "Labs (TP)",
+      "href": "../labs.html"
+    },
+    {
+      "label": "Download",
+      "href": "./download.html"
+    },
+    {
+      "label": "Contact",
+      "href": "./index.html#contact"
+    }
+  ],
+  "home": {
+    "eyebrow": "Version 2.0 (archived) &middot; BRAIN-IoT &middot; Horizon 2020 &middot; Service robotics use case",
+    "title": "Robots Orchestration for <span class=\"hl\">BrainIoT</span> Project",
+    "lead": "A model-driven tool that turns a warehouse scenario into a BIP model and deploys a fleet of Robotnik RB-1 robots under that model. It follows the deployment framework of the <a href=\"https://www.eclipse.org/research/projects/brain_iot/\" target=\"_blank\" rel=\"noopener\">BRAIN-IoT project</a>. The BIP engine decides which robot serves which request and grants every cart, door, shelf, drop area and charger, and every robot operation is traced back to the BIP interaction that started it.",
+    "actions": [
+      {
+        "label": "Deployment tutorial",
+        "href": "./tutorial.html",
+        "primary": true
+      },
+      {
+        "label": "Student labs",
+        "href": "./students.html"
+      },
+      {
+        "label": "Testing with Gherkin",
+        "href": "./testing.html"
+      },
+      {
+        "label": "BIP model and traces",
+        "href": "./bip.html"
+      },
+      {
+        "label": "Download",
+        "href": "./download.html"
+      }
+    ],
+    "facts": [
+      {
+        "label": "Grant",
+        "value": "H2020 No 780089"
+      },
+      {
+        "label": "Platform",
+        "value": "Eclipse 2024-06, Java 17"
+      },
+      {
+        "label": "Robots",
+        "value": "Robotnik RB-1 REST API"
+      },
+      {
+        "label": "Semantics",
+        "value": "<a href=\"https://www-verimag.imag.fr/Rigorous-Design-of-Component-Based.html\" target=\"_blank\" rel=\"noopener\">BIP</a> (Behavior, Interaction, Priority)"
+      },
+      {
+        "label": "Validation",
+        "value": "Gherkin scenarios, Cucumber-JVM 8.1"
+      }
+    ],
+    "overview": {
+      "eyebrow": "Overview",
+      "title": "From a warehouse scenario to a running fleet",
+      "intro": "BRAIN-IoT provides a model-based framework for dependable sensing and actuation in decentralized IoT systems, demonstrated on a service robotics scenario and a critical infrastructure scenario. This tool covers the service robotics part: robots that fetch carts, collect goods from shelves, cross automatic doors and deliver to drop areas.",
+      "paragraphs": [
+        "You describe the warehouse and the demand, not what each robot does. The scenario lists the floor plan, the robots, carts, shelves and their stock, doors, chargers, drop areas and the delivery requests. No robot is given a mission in advance: at run time the BIP engine assigns each request to a robot that is free and has enough battery, and grants the resources that robot needs, in an order that prevents deadlocks.",
+        "The scenario is saved as <code>src/&lt;name&gt;.brainiot</code>, validated, and transformed into a BIP model in <code>src-gen/&lt;name&gt;.bip</code>. The BIP engine executes that model. The runtime only performs what the BIP ports ask for (move, attach a cart, collect, unload, open a door, charge) and reports the results back to BIP.",
+        "Version 2.0 closes the loop: scenarios written in Gherkin describe what must happen (every order is delivered, a robot with a low battery charges first, a door is never granted to two robots), and every step is checked against what the BIP engine, the runtime and the execution trace actually produced."
+      ],
+      "pipeline": [
+        {
+          "tag": "PDM",
+          "title": "Scenario model",
+          "text": "Floor plan, robots, carts, shelves with stock, doors, chargers, areas and delivery requests in <code>src/*.brainiot</code>."
+        },
+        {
+          "tag": "Check",
+          "title": "Validation",
+          "text": "Ids, cells, stock, cart capacity, battery thresholds and reachability (A*) are checked before generation."
+        },
+        {
+          "tag": "PIM",
+          "title": "BIP generation",
+          "text": "Atoms and connectors in <code>src-gen/*.bip</code>, with hash headers that detect stale or hand-edited output."
+        },
+        {
+          "tag": "Engine",
+          "title": "BIP execution",
+          "text": "The BIP engine chooses every interaction: who serves which request, and who holds which cart, door, shelf or charger."
+        },
+        {
+          "tag": "PSM",
+          "title": "Robot runtime",
+          "text": "BIP ports bound to Robotnik RB-1 REST commands, on simulated robots or on robots reachable over the network."
+        },
+        {
+          "tag": "Validate",
+          "title": "Gherkin scenarios",
+          "text": "Expected behaviours in <code>features/*.feature</code>, checked on the BIP execution and its trace, step by step."
+        }
+      ]
+    },
+    "fleets": {
+      "eyebrow": "Case studies",
+      "title": "Four fleet sizes, one warehouse",
+      "intro": "Each case study is an example project in the tool, deployed step by step with snapshots of its execution."
+    },
+    "scope": {
+      "eyebrow": "Scope and tool access",
+      "title": "For BRAIN-IoT use cases only",
+      "boxTitle": "Deployment scope",
+      "paragraphs": [
+        "The deployment described on this site applies exclusively to the use cases of the BRAIN-IoT project: the warehouse service robotics scenario with Robotnik RB-1 robots, automatic doors, carts, shelves and charging stations. The tool, its generated models and the tutorials are not intended for other robots, sites or applications.",
+        "The tool can be <a href=\"./download.html\">downloaded</a>, but you must <a href=\"#contact\">contact the maintainer</a> before downloading it, with a short description of your BRAIN-IoT use case."
+      ]
+    },
+    "credits": {
+      "eyebrow": "Credits",
+      "title": "BRAIN-IoT and the Grenoble contribution",
+      "paragraphs": [
+        "This tool builds on the deployment framework of the <a href=\"https://www.eclipse.org/research/projects/brain_iot/\" target=\"_blank\" rel=\"noopener\">BRAIN-IoT project</a> (Horizon 2020, grant agreement No 780089), a model-based framework for dependable sensing and actuation in intelligent decentralized IoT systems.",
+        "The Grenoble part of the project, Work Package 2, was led by <strong>Prof. Saddek Bensalem</strong> (Universit&eacute; Grenoble Alpes, Verimag).",
+        "Robot behaviour and coordination are expressed in <a href=\"https://www-verimag.imag.fr/Rigorous-Design-of-Component-Based.html\" target=\"_blank\" rel=\"noopener\">BIP, the component framework developed at Verimag</a>. The robot interface follows the REST API of the Robotnik RB-1 platform used in the BRAIN-IoT service robotics scenario."
+      ]
+    },
+    "whatsNew": {
+      "eyebrow": "What's new",
+      "title": "Version 2.0: behaviour validation with Gherkin",
+      "intro": "Version 2.0 keeps everything of version 1.0 and adds a way to state the expected behaviour of the warehouse in plain English and check it on the BIP execution.",
+      "items": [
+        {
+          "title": "Gherkin scenarios in every project",
+          "text": "A <code>features/</code> folder next to <code>src/</code> and <code>src-gen/</code>, with example scenarios written by the wizard (collect and deliver, charging, doors, orders, deadlock, 2 to 8 robots). Standard English keywords: <em>Given</em>, <em>When</em>, <em>Then</em>."
+        },
+        {
+          "title": "Testing guide and example projects",
+          "text": "A <a href=\"./testing.html\">Testing</a> page with every instruction to write and run Gherkin tests, and eight example projects to import with their tests."
+        },
+        {
+          "title": "A Scenarios tab in the editor",
+          "text": "<em>Validate all</em> or <em>Validate selection</em>, a verdict for every step, and for a refused step the reason, the expected and actual values and an excerpt of the execution trace. HTML and JUnit reports for continuous integration."
+        },
+        {
+          "title": "Steps written by students",
+          "text": "Any Java class in <code>features/steps/</code> is compiled at each validation and its Cucumber steps are used next to the built-in ones, through a read-only <code>Warehouse</code> API on the BIP state, the runtime and the trace."
+        },
+        {
+          "title": "A fix found by a scenario",
+          "text": "The scenario <em>a robot at 45 % charges before accepting its first order</em> failed on its first run: the BIP robot atom always started at 100 % battery. The generator now passes the real initial battery, so robots under their threshold charge first."
+        },
+        {
+          "title": "English user interface",
+          "text": "Every page of the editor is now in English (<em>Configuration / Scenario</em>, <em>Floor Plan</em>, <em>Warehouse</em>, <em>Scenarios</em>, ...)."
+        }
+      ],
+      "previous": {
+        "title": "Previous version",
+        "text": "Version 1.0 (2 December 2026) introduced the BIP-driven deployment of 2 to 8 robots, the execution snapshots and the trace diagrams. Its site and its update site stay available to show how the tool evolved.",
+        "link": {
+          "label": "Open version 1.0",
+          "href": "../v1/index.html"
+        }
+      }
+    },
+    "versions": {
+      "eyebrow": "Versions",
+      "title": "Three versions of the tool",
+      "intro": "You are on the archived version 2.0. Version 3.0 adds STRIDE security; each version has its own tutorials, sources and update site."
+    }
+  },
+  "citation": {
+    "eyebrow": "Citation",
+    "title": "How to cite the tool",
+    "intro": "If you use this tool or its results in your work, please cite the following journal paper.",
+    "reference": "A. Baouya, S. Chehida, S. Bensalem, L. G&uuml;rgen, R. Nicholson, M. Cantero, M. Diaznava and E. Ferrera. Deploying warehouse robots with confidence: the BRAIN-IoT framework's functional assurance. <em>The Journal of Supercomputing</em>, 80(1):1206&ndash;1237, 2024. <a href=\"https://link.springer.com/article/10.1007/s11227-023-05483-x\" target=\"_blank\" rel=\"noopener\">doi:10.1007/s11227-023-05483-x</a>",
+    "bibtex": "@article{baouya2024deploying,\n  title     = {Deploying warehouse robots with confidence: the {BRAIN-IoT}\n               framework's functional assurance},\n  author    = {Baouya, Abdelhakim and Chehida, Salim and Bensalem, Saddek and\n               G{\\\"u}rgen, Levent and Nicholson, Richard and Cantero, Miquel and\n               Diaznava, Mario and Ferrera, Enrico},\n  journal   = {The Journal of Supercomputing},\n  volume    = {80},\n  number    = {1},\n  pages     = {1206--1237},\n  year      = {2024},\n  publisher = {Springer},\n  doi       = {10.1007/s11227-023-05483-x}\n}"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Maintainer",
+    "intro": "The robot deployment generation tool is maintained by Abdelhakim Baouya. Write to request access for a BRAIN-IoT use case, to report a problem or to ask about the deployment.",
+    "name": "Abdelhakim Baouya",
+    "role": "Maintainer of the robot deployment generation tool",
+    "affiliation": "[affiliation]",
+    "email": "[email address]",
+    "web": "[personal page]",
+    "noteTitle": "When you write",
+    "note": "Say which BRAIN-IoT use case you work on, the fleet size you need (2, 4, 6 or 8 robots), and whether you deploy on simulated or physical Robotnik robots."
+  },
+  "tutorial": {
+    "eyebrow": "Deployment tutorial",
+    "title": "Deploy a BRAIN-IoT robot fleet",
+    "lead": "The same nine steps deploy and validate every fleet size. Follow them once here, then open the page of your fleet size for its settings and snapshots of its execution.",
+    "prerequisites": [
+      {
+        "title": "Eclipse IDE 2024-06 with Java 17 or later",
+        "text": "The tool is a set of Eclipse plug-ins."
+      },
+      {
+        "title": "The BRAIN-IoT update site archive",
+        "text": "Version 2.0 from the <a href=\"./download.html\">Download</a> page, after contacting the maintainer."
+      },
+      {
+        "title": "For live deployment: Robotnik RB-1 robots reachable over the network",
+        "text": "Host and port of each robot's REST API. For a rehearsal, the embedded Robotnik simulator is enough."
+      },
+      {
+        "title": "For the validation of student steps: Eclipse running on a JDK",
+        "text": "Or a JRE with the <code>jdk.compiler</code> module, as shipped with the Eclipse packages."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Install the BRAIN-IoT plug-ins",
+        "text": "In Eclipse, open <em>Help &gt; Install New Software</em>, click <em>Add... &gt; Archive...</em>, choose the downloaded archive, select the BRAIN-IoT feature and restart Eclipse."
+      },
+      {
+        "title": "Create the project from an example",
+        "text": "Open <em>File &gt; New &gt; BRAIN-IoT Robot Project</em>, choose <em>BIP-driven warehouse example</em> and select the fleet size. The project gets <code>src/&lt;name&gt;.brainiot</code> and the generated <code>src-gen/&lt;name&gt;.bip</code>. Version 2.0 also writes example scenarios in <code>features/</code>."
+      },
+      {
+        "title": "Review the warehouse",
+        "text": "In the system editor, the <em>Floor Plan</em> page shows the floor plan: two halls, two doors, six shelves, two chargers and the drop areas. The <em>Warehouse</em> page lists robots, carts, shelf stock, chargers, areas, delivery requests and timings. The validation line must read <em>0 error(s)</em>."
+      },
+      {
+        "title": "Set the robot endpoints",
+        "text": "On the <em>Configuration / Scenario</em> page, set the host and port of each robot's Robotnik RB-1 REST API, and its battery. Leave the defaults to use the embedded simulator. There is no mission to define: the robots are assigned the delivery requests of the <em>Warehouse</em> page by BIP at run time."
+      },
+      {
+        "title": "Generate the BIP model",
+        "text": "Click <em>Generate BIP Model</em>. The editor saves the scenario, validates it and writes <code>src-gen/</code>. The source file is never rewritten. If <code>src-gen/</code> was edited by hand, you choose between running the edited file and regenerating it (the edited file is kept as <code>.bak</code>). See <a href=\"./bip.html\">BIP model and traces</a> for what is generated."
+      },
+      {
+        "title": "Run the deployment",
+        "text": "Click <em>Run BRAIN-IoT System</em>. Choose <em>Simulated robots</em> for a rehearsal or <em>Live robots</em> to send the commands to the configured REST endpoints. The generated model is compiled and executed by the BIP engine."
+      },
+      {
+        "title": "Monitor and control",
+        "text": "The floor plan shows each robot's BIP state, the cart it tows and its load, shelf stock going down unit by unit, and door requests. <em>Pause</em>, <em>Resume</em> and <em>Stop</em> act on the BIP engine and the robots together, and the BIP State view shows every component while paused."
+      },
+      {
+        "title": "Inspect the trace",
+        "text": "The PlantUML view draws sequence and state diagrams from the recorded execution trace only. The run ends with <em>COMPLETED</em> when every request is delivered and every robot is home, or with a <em>DEADLOCK</em> or <em>STALLED</em> report that names which robot holds which resource."
+      },
+      {
+        "title": "Validate the behaviour",
+        "text": "Open the <em>Scenarios</em> tab of the editor and click <em>Validate all</em>. Each scenario of <code>features/</code> runs on the simulation; a refused step shows the reason, the expected and actual values and the trace excerpt. The <a href=\"./students.html\">student labs</a> explain how to write scenarios and steps."
+      }
+    ],
+    "resultsCaption": "Measured with version 2.0 (4 December 2026) and the embedded Robotnik simulator, 100 ms control period and sequential robot updates; every request was delivered with no failed operation. The 2 and 4 robot runs are identical to version 1.0; the 6 and 8 robot runs changed because robots that start under their battery threshold now charge first. On every control period the runs checked that robots stay at least 0.5 m apart, each door is granted to one robot, area capacities hold and each charger serves one robot. These results come from simulation; no run on physical robots is reported here.",
+    "versionNote": "<h3>Which tutorial?</h3><p>This is the tutorial of <b>version 2.0 (with Gherkin)</b>. Current version: <a href=\"../tutorial.html\">tutorial 3.0</a> (adds security). Version 1.0: <a href=\"../v1/tutorial.html\">tutorial 1.0</a>. PDFs of every tutorial: <a href=\"../versions.html\">Versions and documentation</a>.</p>"
+  },
+  "fleetPage": {
+    "lead": "{robots} robots, {carts} carts and {requests} delivery requests in the two-hall warehouse. No robot has a fixed mission: BIP hands each request to a free robot and grants the cart, shelf, doors and drop area it needs.",
+    "snapshotsIntro": "Captured from the tool's floor plan during a simulated run of this example. Robot labels show the robot's current BIP place and the cart it tows; shelves show their remaining stock; door outlines are red when closed, amber while moving and green when open. Click a snapshot to enlarge it.",
+    "snapshotTypes": {
+      "start": {
+        "title": "Start",
+        "caption": "The run has just started. Robots that BIP has given a request and a cart leave their home cells in the dispatch hall; the others wait at home until a cart is free."
+      },
+      "collect": {
+        "title": "Collecting",
+        "caption": "A robot at a shelf moves goods into its cart one unit at a time. The cart load goes up and the shelf count goes down."
+      },
+      "door": {
+        "title": "Door request",
+        "caption": "A robot stops in front of a closed door and asks for it. The door opens for that robot only, and closes again after it has crossed."
+      },
+      "unload": {
+        "title": "Unloading",
+        "caption": "A loaded robot unloads its cart in a drop area, one unit at a time, then brings the cart back to its parking cell."
+      },
+      "end": {
+        "title": "Completed",
+        "caption": "Every request is delivered, every cart is back at its parking cell and every robot is home. The session ends with the outcome COMPLETED."
+      }
+    }
+  },
+  "fleets": [
+    {
+      "robots": 2,
+      "carts": 2,
+      "requests": 4,
+      "components": 33,
+      "connectors": 186,
+      "wizardExample": "2 robots, 2 carts, 4 orders",
+      "notes": [
+        "rb1 can lift the heavy cart (capacity 12) and the standard cart; rb2 lifts standard carts only. The BIP connectors only offer a robot the carts it can lift.",
+        "Use this fleet to check the REST endpoints of a new pair of robots before scaling up."
+      ],
+      "results": {
+        "simTime": "386.0",
+        "interactions": 187,
+        "operations": 77,
+        "deliveriesPerMin": "0.62",
+        "distance": "394.8",
+        "meanWait": "8.7",
+        "utilisation": "0.836",
+        "conflicts": 6,
+        "doorCrossings": 9,
+        "chargingSessions": 4,
+        "outcome": "COMPLETED"
+      },
+      "snapshots": [
+        {
+          "type": "start",
+          "time": "2.0",
+          "image": "./assets/img/runs/r2-start.png"
+        },
+        {
+          "type": "collect",
+          "time": "46.9",
+          "image": "./assets/img/runs/r2-collect.png"
+        },
+        {
+          "type": "door",
+          "time": "53.5",
+          "image": "./assets/img/runs/r2-door.png"
+        },
+        {
+          "type": "unload",
+          "time": "107.2",
+          "image": "./assets/img/runs/r2-unload.png"
+        },
+        {
+          "type": "end",
+          "time": "386.0",
+          "image": "./assets/img/runs/r2-end.png"
+        }
+      ]
+    },
+    {
+      "robots": 4,
+      "carts": 3,
+      "requests": 8,
+      "components": 40,
+      "connectors": 450,
+      "wizardExample": "4 robots, 3 carts, 8 orders",
+      "notes": [
+        "Four robots share three carts. BIP gives each cart to one robot at a time; a robot that gets no cart stays at home until one is released.",
+        "Give each robot its own REST endpoint before switching from simulated to live robots."
+      ],
+      "results": {
+        "simTime": "475.1",
+        "interactions": 365,
+        "operations": 154,
+        "deliveriesPerMin": "1.01",
+        "distance": "751.9",
+        "meanWait": "8.0",
+        "utilisation": "0.661",
+        "conflicts": 19,
+        "doorCrossings": 16,
+        "chargingSessions": 8,
+        "outcome": "COMPLETED"
+      },
+      "snapshots": [
+        {
+          "type": "start",
+          "time": "2.0",
+          "image": "./assets/img/runs/r4-start.png"
+        },
+        {
+          "type": "collect",
+          "time": "46.2",
+          "image": "./assets/img/runs/r4-collect.png"
+        },
+        {
+          "type": "door",
+          "time": "52.8",
+          "image": "./assets/img/runs/r4-door.png"
+        },
+        {
+          "type": "unload",
+          "time": "98.7",
+          "image": "./assets/img/runs/r4-unload.png"
+        },
+        {
+          "type": "end",
+          "time": "475.1",
+          "image": "./assets/img/runs/r4-end.png"
+        }
+      ]
+    },
+    {
+      "robots": 6,
+      "carts": 5,
+      "requests": 12,
+      "components": 48,
+      "connectors": 862,
+      "wizardExample": "6 robots, 5 carts, 12 orders",
+      "notes": [
+        "The two drop areas (capacity 2 each) and the single-robot intersection become shared resources granted by BIP.",
+        "A robot below its battery threshold reserves a free charger before it accepts new work.",
+        "In version 2.0, rb6 starts at 55 %, under its threshold of 60 %: it charges before its first order, which is why this run is longer than with version 1.0."
+      ],
+      "results": {
+        "simTime": "530.9",
+        "interactions": 568,
+        "operations": 241,
+        "deliveriesPerMin": "1.36",
+        "distance": "1257.9",
+        "meanWait": "10.3",
+        "utilisation": "0.683",
+        "conflicts": 44,
+        "doorCrossings": 26,
+        "chargingSessions": 13,
+        "outcome": "COMPLETED"
+      },
+      "snapshots": [
+        {
+          "type": "start",
+          "time": "2.0",
+          "image": "./assets/img/runs/r6-start.png"
+        },
+        {
+          "type": "collect",
+          "time": "40.3",
+          "image": "./assets/img/runs/r6-collect.png"
+        },
+        {
+          "type": "door",
+          "time": "40.3",
+          "image": "./assets/img/runs/r6-door.png"
+        },
+        {
+          "type": "unload",
+          "time": "82.4",
+          "image": "./assets/img/runs/r6-unload.png"
+        },
+        {
+          "type": "end",
+          "time": "530.9",
+          "image": "./assets/img/runs/r6-end.png"
+        }
+      ]
+    },
+    {
+      "robots": 8,
+      "carts": 6,
+      "requests": 16,
+      "components": 55,
+      "connectors": 1322,
+      "wizardExample": "8 robots, 6 carts, 16 orders",
+      "notes": [
+        "This is the largest fleet of the use case. Doors and drop areas are the most contended resources; robots wait in front of them until BIP grants access.",
+        "The generated model has one connector per robot and resource pair, so generation and compilation take a few seconds longer.",
+        "In version 2.0, rb6, rb7 and rb8 start at 55, 46 and 37 % battery, under their threshold of 60 %: they charge before their first order."
+      ],
+      "results": {
+        "simTime": "555.3",
+        "interactions": 764,
+        "operations": 328,
+        "deliveriesPerMin": "1.73",
+        "distance": "1617.0",
+        "meanWait": "9.3",
+        "utilisation": "0.633",
+        "conflicts": 48,
+        "doorCrossings": 33,
+        "chargingSessions": 19,
+        "outcome": "COMPLETED"
+      },
+      "snapshots": [
+        {
+          "type": "start",
+          "time": "2.0",
+          "image": "./assets/img/runs/r8-start.png"
+        },
+        {
+          "type": "collect",
+          "time": "44.2",
+          "image": "./assets/img/runs/r8-collect.png"
+        },
+        {
+          "type": "door",
+          "time": "60.7",
+          "image": "./assets/img/runs/r8-door.png"
+        },
+        {
+          "type": "unload",
+          "time": "123.5",
+          "image": "./assets/img/runs/r8-unload.png"
+        },
+        {
+          "type": "end",
+          "time": "555.3",
+          "image": "./assets/img/runs/r8-end.png"
+        }
+      ]
+    }
+  ],
+  "bip": {
+    "eyebrow": "BIP model and traces",
+    "title": "What the BIP engine executes",
+    "lead": "Each deployment runs a BIP model generated from the scenario. BIP (Behavior, Interaction, Priority) is the component framework developed at Verimag, Grenoble; its language and tools are described on the <a href=\"https://www-verimag.imag.fr/Rigorous-Design-of-Component-Based.html\" target=\"_blank\" rel=\"noopener\">Verimag BIP page</a>.",
+    "actions": [
+      {
+        "label": "BIP at Verimag",
+        "href": "https://www-verimag.imag.fr/Rigorous-Design-of-Component-Based.html",
+        "primary": true,
+        "external": true
+      },
+      {
+        "label": "Generated model, 4 robots (.bip)",
+        "href": "./assets/bip/warehouse4.bip",
+        "download": true
+      }
+    ],
+    "links": [
+      {
+        "label": "Rigorous Design of Component-Based Systems: the BIP component framework",
+        "href": "https://www-verimag.imag.fr/Rigorous-Design-of-Component-Based.html",
+        "text": "Overview of the BIP language and toolset, from Verimag."
+      },
+      {
+        "label": "New BIP tools",
+        "href": "https://www-verimag.imag.fr/New-BIP-tools.html",
+        "text": "Current BIP compiler and engines."
+      },
+      {
+        "label": "BIP Tools",
+        "href": "https://www-verimag.imag.fr/BIP-Tools-93.html",
+        "text": "Earlier toolset: language documentation, compiler and runtimes, D-Finder deadlock detection, statistical model checking."
+      }
+    ],
+    "model": {
+      "title": "One component per warehouse element",
+      "intro": "The generator creates one atom per robot, request, shelf, stock slot, cart, door, charger and area, and one connector per robot and resource pair. The counts come from the scenario only. Mutual exclusion and capacities are guards and data transfers on the connectors, so the BIP engine is what decides who gets a resource. Below is an excerpt of the 4-robot model: the door component, the connector that gives a door to one robot, and the connector that assigns a request to a robot.",
+      "code": "  atom type Door(int did)\n    data int id\n    data int holder\n    export port Dr request(id, holder)\n    export port Dr grant(id, holder)\n    export port Dr release(id, holder)\n    port Dr opened(id, holder)\n    port Dr closed(id, holder)\n    place CLOSED, OPENING, OPEN, CROSSING, CLOSING\n    initial to CLOSED do { id = did; holder = 0; }\n    on request from CLOSED to OPENING\n    on opened from OPENING to OPEN\n    on grant from OPEN to CROSSING\n    on release from CROSSING to CLOSING\n    on closed from CLOSING to CLOSED do { holder = 0; }\n  end\n\n  connector type DoorRequest(Rs r, Dr d)\n    define r d\n    on r d provided (r.res == d.door) down { d.holder = r.robot; }\n  end\n\n  connector type Assign(Ord r, Ord o)\n    define r o\n    on r o down { r.order = o.order; r.product = o.product; r.qty = o.qty; r.drop = o.drop; o.robot = r.robot; }\n  end\n\n    component Robot rb1(1, 19, 17, 30, 60, 100)\n    component Door d_door1(1)\n    connector Assign assign_o_ord1_rb1(rb1.receive, o_ord1.assign)",
+      "caption": "Excerpt of <a href=\"./assets/bip/warehouse4.bip\" download>src-gen/warehouse4.bip</a>, generated by WarehouseBipGenerator/4 (version 2.0: the last parameter of <code>Robot</code> is the initial battery <code>bat0</code>). The runtime binds ports such as <code>move</code>, <code>collect</code> and <code>unload</code> to Robotnik RB-1 REST commands, and reports their results back to event ports such as <code>moveDone</code>."
+    },
+    "sequence": {
+      "title": "Sequence diagram of a real execution",
+      "intro": "The tool draws PlantUML diagrams only from the recorded execution trace, never from the model. This diagram shows the first delivery served by robot rb1 in the 4-robot case study. Solid arrows to components are BIP interactions (connector, ports, engine step); arrows to <em>Runtime</em> are robot operations started by a BIP port; dashed arrows are the runtime results consumed by BIP.",
+      "image": "./assets/img/trace/seq_rb1_mission1.png",
+      "link": "./assets/img/trace/seq_rb1_mission1.svg",
+      "alt": "PlantUML sequence diagram of robot rb1 serving its first delivery request",
+      "caption": "Snapshot from the PlantUML view (trace: sequence of rb1), first request only. Full run: <a href=\"./assets/img/trace/seq_rb1_full.svg\" target=\"_blank\" rel=\"noopener\">SVG</a> &middot; PlantUML source: <a href=\"./assets/img/trace/seq_rb1_full.puml\" download>seq_rb1_full.puml</a>."
+    },
+    "gallery": [
+      {
+        "image": "./assets/img/v2/w06-trace-sequence-rb1.png",
+        "title": "PlantUML view",
+        "caption": "The trace sequence diagram, inside Eclipse."
+      },
+      {
+        "image": "./assets/img/v2/w05-bip-state-paused.png",
+        "title": "BIP State view",
+        "caption": "The place and data of every component, while paused."
+      },
+      {
+        "image": "./assets/img/states_door1.svg",
+        "title": "Door lifecycle",
+        "caption": "States of door1 observed in the 4-robot run, with transition counts.",
+        "contain": true
+      },
+      {
+        "image": "./assets/img/v2/w00-new-project-wizard-examples.png",
+        "title": "Project wizard",
+        "caption": "The case studies are examples in the wizard."
+      },
+      {
+        "image": "./assets/img/v2/w01-warehouse-form.png",
+        "title": "Warehouse page",
+        "caption": "Robots, carts, stock, chargers, areas and requests, with live validation."
+      },
+      {
+        "image": "./assets/img/v2/w01b-robots-network-battery.png",
+        "title": "Robot endpoints",
+        "caption": "Configuration / Scenario page: address, port and battery per robot. No mission is defined here."
+      },
+      {
+        "image": "./assets/img/v2/w02-floor-plan-editor.png",
+        "title": "Floor plan editor",
+        "caption": "Walls, doors, shelves, carts, chargers and areas on a 1 m grid."
+      },
+      {
+        "image": "./assets/img/validation/v06-passed-step-evidence.png",
+        "title": "Scenarios tab",
+        "caption": "Gherkin scenarios validated on the BIP execution (version 2.0)."
+      }
+    ]
+  },
+  "download": {
+    "eyebrow": "Download",
+    "title": "Get version 2.0 (archived)",
+    "lead": "This is the archived version 2.0. For new projects, use the <a href=\"../download.html\">current version 3.0</a>. The tool is offered for BRAIN-IoT use cases only, and the downloads open with a code that the maintainer sends you by email.",
+    "steps": [
+      {
+        "title": "Ask the maintainer for a code",
+        "text": "Use <b>Request a code by email</b> below (or the address in <a href=\"../index.html#contact\">Contact</a>) and give your name, your organisation, the BRAIN-IoT use case you work on and the fleet size you need. If your request is accepted, the maintainer answers with the code of the day."
+      },
+      {
+        "title": "Enter the code and download",
+        "text": "Each version has an Eclipse update site (to install the tool) and its Eclipse source code (to build it with Maven/Tycho). Choose 3.0 unless you must reproduce results of an earlier version. The tutorials of every version, in HTML and PDF, are listed on <a href=\"../versions.html\">Versions and documentation</a>."
+      },
+      {
+        "title": "Install it in Eclipse",
+        "text": "Eclipse 2024-06 with Java 17 or later: <em>Help &gt; Install New Software &gt; Add... &gt; Archive...</em>, choose the update site archive, select the BRAIN-IoT feature and restart. Then follow the tutorial of that version."
+      }
+    ],
+    "button": "Download the update site",
+    "files": [
+      {
+        "title": "Version 2.0, with Gherkin",
+        "current": true,
+        "text": "Archived version, kept to show how the tool evolved.",
+        "href": "./assets/download/brainiot-robots-orchestration-updatesite-2.0.zip",
+        "details": [
+          {
+            "label": "Update site",
+            "value": "brainiot-robots-orchestration-updatesite-2.0.zip (17.1 MB)"
+          },
+          {
+            "label": "SHA-256",
+            "value": "02c7f5d502f00b27e600e8d5a6007f1a705a04d178a135e98a4940582025ba39"
+          },
+          {
+            "label": "Source code",
+            "value": "brainiot-robots-orchestration-src-2.0.zip (23.1 MB): Eclipse/Tycho projects, build with mvn verify"
+          },
+          {
+            "label": "SHA-256",
+            "value": "c691b4437948a00d10b280ae99e94e129126b9460e36c39c7742204d68c9c5a8"
+          },
+          {
+            "label": "Requires",
+            "value": "Eclipse 2024-06, Java 17+ (a JDK for Java steps)"
+          },
+          {
+            "label": "Includes",
+            "value": "editor, BIP generator, BIP engine, Robotnik simulator, 6 warehouse examples, Gherkin validation (Cucumber-JVM 8.1) with example scenarios"
+          }
+        ],
+        "buttons": [
+          {
+            "label": "Update site 2.0",
+            "href": "./assets/download/brainiot-robots-orchestration-updatesite-2.0.zip"
+          },
+          {
+            "label": "Source code 2.0",
+            "href": "./assets/download/brainiot-robots-orchestration-src-2.0.zip"
+          }
+        ],
+        "tutorial": "./tutorial.html",
+        "tutorialLabel": "Tutorial 2.0"
+      },
+      {
+        "title": "Version 1.0, without Gherkin",
+        "current": false,
+        "text": "Archived version, kept to show how the tool evolved.",
+        "href": "../v1/assets/download/brainiot-robots-orchestration-updatesite-1.0.zip",
+        "details": [
+          {
+            "label": "Update site",
+            "value": "brainiot-robots-orchestration-updatesite-1.0.zip (12.5 MB)"
+          },
+          {
+            "label": "SHA-256",
+            "value": "85cb99774f93cf7c708695c806945c4f0d6337244752d0cc4024397cd3e54b06"
+          },
+          {
+            "label": "Source code",
+            "value": "brainiot-robots-orchestration-src-1.0.zip (15.4 MB): Eclipse/Tycho projects, build with mvn verify"
+          },
+          {
+            "label": "SHA-256",
+            "value": "76b3ed0defa3f4c6db1b8caf616337c635d177dd1dbe3fa01799381c925b2638"
+          },
+          {
+            "label": "Requires",
+            "value": "Eclipse 2024-06, Java 17+"
+          },
+          {
+            "label": "Includes",
+            "value": "editor, BIP generator, BIP engine, Robotnik simulator, 6 warehouse examples"
+          }
+        ],
+        "buttons": [
+          {
+            "label": "Update site 1.0",
+            "href": "../v1/assets/download/brainiot-robots-orchestration-updatesite-1.0.zip"
+          },
+          {
+            "label": "Source code 1.0",
+            "href": "../v1/assets/download/brainiot-robots-orchestration-src-1.0.zip"
+          }
+        ],
+        "tutorial": "../v1/tutorial.html",
+        "tutorialLabel": "Tutorial 1.0"
+      }
+    ],
+    "gate": {
+      "title": "Access code",
+      "text": "Downloads open with the <b>code of the day</b>, which the maintainer sends you by email after reading your request. A code is valid on the day it is sent and the day after (Paris time). Ask for a new one if it has expired.",
+      "label": "Code of the day",
+      "placeholder": "32 characters, for example 3f2a...",
+      "button": "Unlock the downloads",
+      "request": "Request a code by email",
+      "requestSubject": "BRAIN-IoT tool: download code request",
+      "requestBody": "Hello,\n\nI would like to download the BRAIN-IoT robots orchestration tool.\n\nName:\nOrganisation:\nBRAIN-IoT use case:\nFleet size (robots):\nVersion (3.0, 2.0 or 1.0):\n\nThank you.",
+      "ok": "Code accepted: the downloads are unlocked.",
+      "bad": "This code is not valid. Check that you copied all of it, or ask the maintainer for today's code.",
+      "contactHref": "../index.html#contact"
+    }
+  },
+  "students": {
+    "eyebrow": "Student labs",
+    "title": "Validating robot behaviour with Gherkin",
+    "lead": "Two labs for students. In the first one you describe the expected behaviour of the warehouse in Gherkin and check it on the BIP execution. In the second one you write your own validation steps in Java. The complete testing guide is on the <a href=\"./testing.html\">Testing</a> page.",
+    "actions": [
+      {
+        "label": "Lab 1",
+        "href": "#lab1",
+        "primary": true
+      },
+      {
+        "label": "Lab 2",
+        "href": "#lab2"
+      },
+      {
+        "label": "Step reference",
+        "href": "#reference"
+      }
+    ],
+    "intro": {
+      "eyebrow": "How it works",
+      "title": "Scenarios, steps and evidence",
+      "text": "A Gherkin scenario is a short text that states an expected behaviour: a context (<em>Given</em>), an action (<em>When</em>) and the expected results (<em>Then</em>).",
+      "paragraphs": [
+        "In this tool, every scenario runs on the simulation of the BIP-driven warehouse. The <em>Given</em> steps build or change the warehouse (number of robots, battery, stock, orders). The <em>When</em> step runs the BIP engine and the simulated robots. The <em>Then</em> steps read what really happened: the places of the BIP atoms, their variables, the runtime and the execution trace.",
+        "Steps only observe. They never decide what a robot does: the BIP engine stays the only decision maker. A refused step therefore points either to a wrong expectation or to a real problem in the model, and the Scenarios tab shows the evidence: the reason, the expected value, the actual value and the lines of the trace that explain it.",
+        "Each scenario runs in a temporary folder with virtual time and sequential robot updates, so the same scenario always gives the same trace and the same verdict."
+      ],
+      "example": {
+        "name": "features/charging.feature (written by the wizard)",
+        "text": "Feature: Charging decided by BIP\n\n  Scenario: a robot at 45 % charges before accepting its first order\n    Given a reference warehouse with 2 robots\n    And robot rb1 has a battery of 45 %\n    When the simulation runs to the end\n    Then the outcome is COMPLETED\n    And robot rb1 reaches place CHARGING before place ORDERED\n    And robot rb1 charges at least 1 time\n    And every order is done\n"
+      },
+      "gallery": [
+        {
+          "image": "./assets/img/validation/v01-scenarios-page-before-run.png",
+          "title": "Scenarios tab",
+          "caption": "Feature files and scenarios of the project, before a run."
+        },
+        {
+          "image": "./assets/img/validation/v02-validation-running.png",
+          "title": "Validation running",
+          "caption": "Scenarios are updated one by one."
+        },
+        {
+          "image": "./assets/img/validation/v06-passed-step-evidence.png",
+          "title": "Evidence of a passed step",
+          "caption": "What the step observed in the simulation."
+        },
+        {
+          "image": "./assets/img/validation/v03-refused-step-expected-actual-trace.png",
+          "title": "Refused step",
+          "caption": "Reason, expected, actual and an excerpt of the execution trace."
+        },
+        {
+          "image": "./assets/img/validation/v05-undefined-step.png",
+          "title": "Undefined step",
+          "caption": "The step definition skeleton suggested by Cucumber, ready to paste."
+        },
+        {
+          "image": "./assets/img/validation/v07-student-step.png",
+          "title": "Step written by students",
+          "caption": "Steps from <code>features/steps/CustomSteps.java</code> used next to the built-in ones."
+        }
+      ]
+    },
+    "setup": {
+      "title": "Set up the project",
+      "text": "About 15 minutes. Both labs use the same project.",
+      "steps": [
+        {
+          "title": "Install version 2.0",
+          "text": "Install the update site in Eclipse 2024-06 started on a JDK 17 or later (see the <a href=\"./tutorial.html\">tutorial</a>). Your teacher gives you the archive."
+        },
+        {
+          "title": "Create the project",
+          "text": "<em>File &gt; New &gt; BRAIN-IoT Robot Project</em>, choose <em>BIP-driven warehouse example</em> and <em>2 robots, 2 carts, 4 orders</em>. Name it <code>lab</code>. The project contains <code>src/lab.brainiot</code>, the generated <code>src-gen/lab.bip</code> and the example scenarios in <code>features/</code>. Or download the ready project <a href=\"./assets/projects/lab.zip\" download><code>lab.zip</code></a> and import it with <em>File &gt; Import &gt; Existing Projects into Workspace &gt; Select archive file</em> (see <a href=\"./testing.html#quickstart\">Testing</a>)."
+        },
+        {
+          "title": "Run the examples",
+          "text": "Open <code>src/lab.brainiot</code>, go to the <em>Scenarios</em> tab and click <em>Validate all</em>. Every example passes (scenarios tagged <code>@long</code>, with 6 and 8 robots, run only if <em>Include @long</em> is checked). Click a scenario, then a step, and read what it observed."
+        },
+        {
+          "title": "Look at the warehouse",
+          "text": "Open the <em>Warehouse</em> and <em>Floor Plan</em> tabs: robots rb1 and rb2, carts, six shelves (S1 to S6) with their products (nuts, bolts, ...), two doors, two chargers and two drop areas (DROP-N, DROP-S). The scenario steps use these names."
+        }
+      ]
+    },
+    "labs": [
+      {
+        "id": "lab1",
+        "eyebrow": "Lab 1 &middot; about 2 hours",
+        "title": "Describe and check a behaviour with Gherkin",
+        "goal": "Write scenarios with the built-in steps, read the verdict of every step, understand a refusal, and connect each expected behaviour to the BIP model that produces it.",
+        "facts": [
+          {
+            "label": "You write",
+            "value": "features/lab1.feature"
+          },
+          {
+            "label": "You use",
+            "value": "built-in steps only"
+          },
+          {
+            "label": "You hand in",
+            "value": "the feature file and your answers"
+          }
+        ],
+        "tasks": [
+          {
+            "title": "Read an example",
+            "text": "Open <code>features/collect.feature</code>. For the first scenario, list the BIP places that rb1 goes through, and find each of them in the <code>Robot</code> atom of <code>src-gen/lab.bip</code>. Validate the scenario alone (<em>Validate selection</em>) and compare with what the steps observed."
+          },
+          {
+            "title": "Two orders, two products, two drop areas",
+            "text": "Create <code>features/lab1.feature</code> with a scenario where the orders are replaced by two orders: 2 units of nuts to DROP-N and 3 units of bolts to DROP-S. Check that the outcome is COMPLETED, that both orders are DONE, the quantities delivered per product, and that the BIP inventory equals the physical stock. Use the table form of <em>the orders are:</em>.",
+            "code": {
+              "name": "Hint",
+              "text": "    Given a reference warehouse with 2 robots\n    And the orders are:\n      | id   | product | quantity | drop   |\n      | ...  | ...     | ...      | ...    |\n    When the simulation runs to the end\n    Then ..."
+            }
+          },
+          {
+            "title": "Make a step fail on purpose",
+            "text": "Change the expected quantity of bolts to 4 and validate again. Read the <em>Reason</em>, <em>Expected</em>, <em>Actual</em> and the trace excerpt of the refused step, and note what happens to the steps after it. Put the correct value back."
+          },
+          {
+            "title": "A robot with a low battery",
+            "text": "Add a scenario where rb2 starts with 40 % battery. Check that rb2 enters CHARGING before ORDERED, that it charges at least once, and that every order is still done."
+          },
+          {
+            "title": "The rules of the warehouse, for 2 and 4 robots",
+            "text": "Write a <em>Scenario Outline</em> with an <em>Examples</em> table for 2 and 4 robots. Check that every order is done, that orders are accepted only by a robot at its home position, that no door is ever granted to two robots at the same time, that no safety violation is observed and that every runtime operation is traceable to a BIP port."
+          },
+          {
+            "title": "Optional: larger fleets",
+            "text": "Add a second <em>Examples</em> table tagged <code>@long</code> for 6 and 8 robots, check <em>Include @long</em> and validate. Compare the simulated times reported by the <em>When</em> step."
+          }
+        ],
+        "questions": [
+          "In the low battery scenario, which guard of the BIP <code>Robot</code> atom prevents rb2 from accepting an order at once? Give the transition and the values of <code>battery</code> and <code>minBat</code>.",
+          "Why can a door crossing never involve two robots, even if their controllers run in parallel? Name the connector and the places of the <code>Door</code> atom involved.",
+          "In the refused step of task 3, which lines of the trace excerpt show the real quantity? Why are the following steps <em>skipped</em> and not <em>refused</em>?",
+          "Why does the same scenario always give the same verdict and the same trace?"
+        ],
+        "solution": {
+          "title": "Teacher's solution for Lab 1",
+          "intro": "This file passes on version 2.0 (4 scenarios, checked on 4 December 2026; see the <a href=\"./assets/labs/lab-solutions-report.txt\">validation report</a>). In the low battery scenario, the report shows rb2 entering CHARGING at entry 5 and ORDERED at entry 9.",
+          "files": [
+            {
+              "name": "features/lab1.feature",
+              "href": "./assets/labs/lab1.feature",
+              "text": "# Lab 1 - Describe and check the behaviour of the warehouse with Gherkin\n# Built-in steps only (see the step catalogue). Copy this file into features/ and validate it\n# from the Scenarios tab of the .brainiot editor.\n\nFeature: Lab 1 - behaviour of the BIP-driven warehouse\n\n  Scenario: two orders for two products are delivered to two drop areas\n    Given a reference warehouse with 2 robots\n    And the orders are:\n      | id   | product | quantity | drop   |\n      | ord1 | nuts    | 2        | DROP-N |\n      | ord2 | bolts   | 3        | DROP-S |\n    When the simulation runs to the end\n    Then the outcome is COMPLETED\n    And order ord1 is DONE\n    And order ord2 is DONE\n    And 2 units of nuts have been delivered\n    And 3 units of bolts have been delivered\n    And the BIP inventory equals the physical stock\n\n  Scenario: a robot that starts with a low battery charges before its first order\n    Given a reference warehouse with 2 robots\n    And robot rb2 has a battery of 40 %\n    When the simulation runs to the end\n    Then the outcome is COMPLETED\n    And robot rb2 reaches place CHARGING before place ORDERED\n    And robot rb2 charges at least 1 time\n    And every order is done\n\n  Scenario Outline: <robots> robots respect the rules of the warehouse\n    Given a reference warehouse with <robots> robots\n    When the simulation runs to the end\n    Then the outcome is COMPLETED\n    And every order is done\n    And orders are accepted only by a robot at its home position\n    And no door is ever granted to two robots at the same time\n    And no safety violation is observed\n    And every runtime operation is traceable to a BIP port\n\n    Examples:\n      | robots |\n      | 2      |\n      | 4      |\n"
+            }
+          ],
+          "answers": [
+            "The transition <code>receive</code> (IDLE to ORDERED) is guarded by <code>battery &gt;= minBat</code>. For these robots <code>lowBat</code> is 30 and <code>minBat</code> is 60, so at 40 % the guard is false; <code>needCharge</code> sends the robot to LOW_BATTERY, BIP reserves a charger and the robot charges before taking an order.",
+            "A door is given by the <code>DoorRequest</code> connector, which records the robot as <code>holder</code> of the door, and the door goes CLOSED, OPENING, OPEN, then CROSSING through <code>grant</code> for that holder only (<code>DoorHolder</code> checks the holder). A second robot cannot be granted the door until it is released and back to CLOSED. The BIP engine fires one interaction at a time, whatever the robot threads do.",
+            "The <code>physical</code> lines (\"unloaded 1 unit in DROP-S (k/3)\") show the units really unloaded. After a refused step, Cucumber does not run the following steps of the scenario: they are reported <em>skipped</em> because they were never evaluated.",
+            "The simulation uses virtual time (100 ms ticks) and updates the robots one after the other, and the BIP engine is deterministic for a given model, so the trace is the same at every run."
+          ]
+        }
+      },
+      {
+        "id": "lab2",
+        "eyebrow": "Lab 2 &middot; about 2 to 3 hours",
+        "title": "Write your own steps in Java",
+        "goal": "Extend the vocabulary of the scenarios with steps that read the BIP state, the runtime and the trace through the <code>Warehouse</code> API, and give clear evidence when a step is refused.",
+        "facts": [
+          {
+            "label": "You write",
+            "value": "features/lab2.feature, features/steps/LabSteps.java"
+          },
+          {
+            "label": "You use",
+            "value": "the Warehouse API, Cucumber expressions"
+          },
+          {
+            "label": "Requires",
+            "value": "Eclipse on a JDK"
+          }
+        ],
+        "tasks": [
+          {
+            "title": "Read the example class",
+            "text": "Open <code>features/steps/CustomSteps.java</code> and <code>features/custom_steps.feature</code>. Note how a step gets the scenario being validated (<code>Warehouse.current()</code>), refuses with <code>Warehouse.check(ok, what, expected, actual)</code> and records what it observed with <code>Warehouse.note(...)</code>."
+          },
+          {
+            "title": "Start from the scenarios",
+            "text": "Copy <code>lab2.feature</code> below into <code>features/</code> and validate it. Its new steps are <em>undefined</em>: select one and copy the skeleton that the Scenarios tab suggests.",
+            "code": {
+              "name": "features/lab2.feature",
+              "href": "./assets/labs/lab2.feature",
+              "text": "# Lab 2 - Write your own steps in Java\n# The steps of this file are not built in: they are defined in features/steps/LabSteps.java.\n\nFeature: Lab 2 - steps written by the students\n\n  Scenario: the work is shared between the robots\n    Given a reference warehouse with 4 robots\n    When the simulation runs to the end\n    Then the outcome is COMPLETED\n    And every robot delivered at least 1 unit\n    And no robot delivered more than 50 % of the units\n\n  Scenario: robots stop in front of the doors before crossing them\n    Given a reference warehouse with 2 robots\n    When the simulation runs to the end\n    Then robot rb1 stopped in front of a door at least 2 times\n\n  Scenario: progress after a fixed time\n    Given a reference warehouse with 2 robots\n    When the simulation runs for 120 simulated seconds\n    Then the outcome is RUNNING\n    And at most 2 orders are DONE\n    When the simulation runs to the end\n    Then the outcome is COMPLETED\n    And at least 4 orders are DONE\n"
+            }
+          },
+          {
+            "title": "Units delivered per robot",
+            "text": "Create <code>features/steps/LabSteps.java</code> and implement <em>every robot delivered at least {int} unit(s)</em>. Read the <code>delivered</code> variable of each BIP <code>Robot</code> atom: <code>Warehouse.intVar(w.robotAtom(robot), \"delivered\")</code>. Refuse with the robot, the expected minimum and the actual value, and add <code>w.traceAbout(robot, 6)</code> as evidence."
+          },
+          {
+            "title": "A fair share of the work",
+            "text": "Implement <em>no robot delivered more than {int} % of the units</em>: compute the total over <code>w.robotIds()</code>, then the share of each robot. Make the actual value readable, for example <code>32 % (9 of 28)</code>."
+          },
+          {
+            "title": "Stops in front of the doors",
+            "text": "Implement <em>robot {word} stopped in front of a door at least {int} time(s)</em> by counting the entries into the place <code>AT_DOOR</code> in <code>w.placesEntered(robot)</code>."
+          },
+          {
+            "title": "Your own When step",
+            "text": "Implement <em>the simulation runs for {int} simulated seconds</em> with <code>w.runTicks(seconds * 10)</code> (one tick is 100 ms), then <em>at most {int} orders are DONE</em> and <em>at least {int} orders are DONE</em> by counting the <code>Order</code> atoms whose marking contains <code>DONE</code> (<code>w.atoms(\"Order\")</code>)."
+          },
+          {
+            "title": "Errors on purpose",
+            "text": "Remove a semicolon and validate: the page reports the compile error as <code>features/steps/LabSteps.java:line: message</code> and runs nothing. Then set the fair share to 20 % and read the refusal. Restore both."
+          }
+        ],
+        "questions": [
+          "Why must a step only observe the BIP state and never call the runtime to move a robot or change a resource?",
+          "With 4 robots, which robot delivered the most units in your run, and why is the share not exactly 25 % each? Use the trace to explain.",
+          "Your <em>When</em> step stops after 120 simulated seconds. Why is the outcome RUNNING, and why can a later <em>the simulation runs to the end</em> continue the same run?",
+          "What would make a step <em>ambiguous</em> for Cucumber, and how do you avoid it?"
+        ],
+        "solution": {
+          "title": "Teacher's solution for Lab 2",
+          "intro": "This class and <code>lab2.feature</code> pass on version 2.0 (3 scenarios, checked on 4 December 2026). Observed values in that run: with 4 robots, rb1 6 units, rb2 8, rb3 5, rb4 9 (28 in total, at most 32 %); rb1 stopped 5 times in front of a door with 2 robots; after 120 s no order was DONE yet, and all 4 were DONE at the end. See the <a href=\"./assets/labs/lab-solutions-report.txt\">validation report</a>.",
+          "files": [
+            {
+              "name": "features/steps/LabSteps.java",
+              "href": "./assets/labs/LabSteps.java",
+              "text": "import io.cucumber.java.en.Then;\nimport io.cucumber.java.en.When;\n\nimport java.util.List;\n\nimport org.verimag.brainiot.bip.runtime.observe.AtomState;\nimport org.verimag.brainiot.validation.Warehouse;\n\n/**\n * Lab 2 - solution. Step definitions written by students, in features/steps/ of the project.\n * They only observe: the BIP state (atoms, places, variables), the runtime and the execution trace.\n */\npublic class LabSteps {\n\n    /** Units delivered by each robot: the \"delivered\" variable of its BIP Robot atom. */\n    @Then(\"every robot delivered at least {int} unit(s)\")\n    public void everyRobotDelivered(int min) {\n        Warehouse w = Warehouse.current();\n        for (String robot : w.robotIds()) {\n            int d = Warehouse.intVar(w.robotAtom(robot), \"delivered\");\n            Warehouse.check(d >= min, \"Units delivered by \" + robot, \">= \" + min, String.valueOf(d), w.traceAbout(robot, 6));\n            Warehouse.note(robot + \": \" + d + \" unit(s)\");\n        }\n    }\n\n    /** No robot does more than a given share of the total work. */\n    @Then(\"no robot delivered more than {int} % of the units\")\n    public void fairShare(int percent) {\n        Warehouse w = Warehouse.current();\n        int total = 0;\n        for (String robot : w.robotIds()) total += Warehouse.intVar(w.robotAtom(robot), \"delivered\");\n        for (String robot : w.robotIds()) {\n            int d = Warehouse.intVar(w.robotAtom(robot), \"delivered\");\n            int share = total == 0 ? 0 : 100 * d / total;\n            Warehouse.check(share <= percent, \"Share of the units delivered by \" + robot, \"<= \" + percent + \" %\",\n                    share + \" % (\" + d + \" of \" + total + \")\");\n            Warehouse.note(robot + \": \" + share + \" % of \" + total);\n        }\n    }\n\n    /** Door requests: every time the robot stops in front of a door, its BIP atom enters AT_DOOR. */\n    @Then(\"robot {word} stopped in front of a door at least {int} time(s)\")\n    public void stoppedAtDoors(String robot, int min) {\n        Warehouse w = Warehouse.current();\n        long n = w.placesEntered(robot).stream().filter(p -> p.equals(\"AT_DOOR\")).count();\n        Warehouse.check(n >= min, \"Stops of \" + robot + \" in front of a door (place AT_DOOR)\", \">= \" + min, String.valueOf(n), w.traceAbout(robot, 6));\n        Warehouse.note(robot + \" stopped \" + n + \" time(s) in front of a door\");\n    }\n\n    /** A When step written by students: runs the simulation for some simulated time (one tick = 100 ms). */\n    @When(\"the simulation runs for {int} simulated seconds\")\n    public void runFor(int seconds) throws Exception {\n        Warehouse.current().runTicks(seconds * 10);\n        Warehouse.note(\"simulated \" + seconds + \" s, \" + Warehouse.current().ticks() + \" ticks in total\");\n    }\n\n    @Then(\"at most {int} orders are DONE\")\n    public void atMostDone(int max) { ordersDone(Integer.MIN_VALUE, max); }\n\n    @Then(\"at least {int} orders are DONE\")\n    public void atLeastDone(int min) { ordersDone(min, Integer.MAX_VALUE); }\n\n    private static void ordersDone(int min, int max) {\n        Warehouse w = Warehouse.current();\n        List<AtomState> orders = w.atoms(\"Order\");\n        long done = orders.stream().filter(o -> o.marking().contains(\"DONE\")).count();\n        String expected = min == Integer.MIN_VALUE ? \"<= \" + max : \">= \" + min;\n        Warehouse.check(done >= min && done <= max, \"Orders in BIP place DONE\", expected, done + \" of \" + orders.size());\n        Warehouse.note(done + \" of \" + orders.size() + \" orders DONE\");\n    }\n}\n"
+            }
+          ],
+          "answers": [
+            "The BIP engine is the only decision maker. A step that acted on the runtime would change the behaviour it is supposed to check, and the verdict would no longer say anything about the model.",
+            "Orders are given by BIP to a free robot at its home position that has enough battery, and the quantities differ per order; robots that wait for a cart, a door or a charger take fewer orders. The <code>receive</code> interactions in the trace show which robot took which order.",
+            "120 s are not enough to finish the first missions, so the session is still running. The simulation state is kept between steps of a scenario, so the next <em>When</em> step continues from tick 1200.",
+            "Two step definitions whose expressions match the same text, for example a student step with the same text as a built-in one. Choose a text that no built-in step uses (see the reference below)."
+          ]
+        }
+      }
+    ],
+    "reference": {
+      "title": "Built-in steps",
+      "text": "The most used built-in steps. The keyword (<em>Given</em>, <em>When</em>, <em>Then</em>, <em>And</em>) does not take part in matching; only the text does.",
+      "rows": [
+        [
+          "a reference warehouse with {int} robots",
+          "Given: 2 halls, 2 doors, 6 shelves, 2 chargers, 2 drop areas, 2 orders per robot"
+        ],
+        [
+          "robot rb1 has a battery of 45 %",
+          "Given: initial battery of a robot"
+        ],
+        [
+          "the orders are: (table id, product, quantity, drop)",
+          "Given: replaces every order"
+        ],
+        [
+          "15 units of bolts are physically missing on shelf S1",
+          "Given: physical stock lower than the BIP bookkeeping"
+        ],
+        [
+          "the next attach of robot rb1 fails",
+          "Given: injects an attach failure"
+        ],
+        [
+          "the simulation runs to the end",
+          "When: until COMPLETED, DEADLOCK or STALLED"
+        ],
+        [
+          "the simulation runs for 500 ticks",
+          "When: a fixed number of 100 ms ticks"
+        ],
+        [
+          "the outcome is COMPLETED",
+          "Then: outcome of the session (also DEADLOCK, STALLED, RUNNING)"
+        ],
+        [
+          "every order is done / order ord1 is DONE",
+          "Then: BIP place of the orders"
+        ],
+        [
+          "3 units of nuts have been delivered",
+          "Then: quantities of the DONE orders of a product"
+        ],
+        [
+          "the BIP inventory equals the physical stock",
+          "Then: BIP stock equals physical stock, collected equals delivered"
+        ],
+        [
+          "robot rb1 reaches place CHARGING before place ORDERED",
+          "Then: order of two BIP places entered by a robot"
+        ],
+        [
+          "robot rb1 goes through the places \"IDLE, ORDERED, ...\" in this order",
+          "Then: sub-sequence of the places entered"
+        ],
+        [
+          "robot rb1 never reaches place BLOCKED",
+          "Then: a place never entered"
+        ],
+        [
+          "robot rb1 charges at least 1 time",
+          "Then: charging operations decided by BIP"
+        ],
+        [
+          "orders are accepted only by a robot at its home position",
+          "Then: every receive from IDLE on the home cell"
+        ],
+        [
+          "no door is ever granted to two robots at the same time",
+          "Then: checked on every tick and on the BIP trace"
+        ],
+        [
+          "no safety violation is observed",
+          "Then: distance, doors, areas and chargers on every tick"
+        ],
+        [
+          "every runtime operation is traceable to a BIP port",
+          "Then: every operation has a BIP cause"
+        ]
+      ]
+    }
+  },
+  "testing": {
+    "eyebrow": "Version 2.0 &middot; Testing",
+    "title": "Test robot projects with Gherkin scenarios",
+    "lead": "Everything you need to write, run and read behaviour tests of a BIP-driven warehouse, and ready-made projects that you import into Eclipse and validate in one click.",
+    "actions": [
+      {
+        "label": "Example projects",
+        "href": "#projects",
+        "primary": true
+      },
+      {
+        "label": "Quick start",
+        "href": "#quickstart"
+      },
+      {
+        "label": "Step catalogue",
+        "href": "#catalogue"
+      },
+      {
+        "label": "Your own steps",
+        "href": "#own-steps"
+      }
+    ],
+    "toc": [
+      {
+        "id": "quickstart",
+        "label": "Quick start"
+      },
+      {
+        "id": "projects",
+        "label": "Example projects"
+      },
+      {
+        "id": "layout",
+        "label": "Project layout"
+      },
+      {
+        "id": "scenarios-tab",
+        "label": "Scenarios tab"
+      },
+      {
+        "id": "writing",
+        "label": "Writing a scenario"
+      },
+      {
+        "id": "catalogue",
+        "label": "Step catalogue"
+      },
+      {
+        "id": "own-steps",
+        "label": "Your own steps"
+      },
+      {
+        "id": "ci",
+        "label": "Without the GUI"
+      },
+      {
+        "id": "how",
+        "label": "How it works"
+      },
+      {
+        "id": "troubleshooting",
+        "label": "Troubleshooting"
+      }
+    ],
+    "sections": [
+      {
+        "id": "quickstart",
+        "eyebrow": "Quick start",
+        "title": "From download to a validated project in five steps",
+        "intro": "Needs version 2.0 of the tool. Version 1.0 has no Gherkin validation.",
+        "blocks": [
+          {
+            "type": "steps",
+            "items": [
+              {
+                "title": "Install version 2.0 on a JDK",
+                "text": "Install the update site 2.0 in Eclipse 2024-06 (see the <a href=\"./tutorial.html\">tutorial</a> and <a href=\"./download.html\">Download</a>). Start Eclipse on a JDK 17 or later: steps written in Java are compiled at every validation."
+              },
+              {
+                "title": "Download an example project",
+                "text": "Pick one of the <a href=\"#projects\">example projects</a> below. Each archive is a complete Eclipse project: the warehouse scenario, its generated BIP model and a <code>features/</code> folder with Gherkin scenarios and Java steps."
+              },
+              {
+                "title": "Import it",
+                "text": "<em>File &gt; Import &gt; General &gt; Existing Projects into Workspace</em>, choose <em>Select archive file</em>, select the downloaded <code>.zip</code>, check the project and click <em>Finish</em>. Do not unzip it first."
+              },
+              {
+                "title": "Validate",
+                "text": "Open <code>src/&lt;project&gt;.brainiot</code>, go to the <em>Scenarios</em> tab and click <em>Validate all</em>. Scenarios tagged <code>@long</code> (6 and 8 robots) run only if <em>Include @long</em> is checked."
+              },
+              {
+                "title": "Read the results",
+                "text": "Click a scenario, then a step: the details show what the step observed or, for a refused step, the reason, the expected and actual values and an excerpt of the execution trace. Reports are written to <code>reports/validation/</code>."
+              }
+            ]
+          },
+          {
+            "type": "notice",
+            "title": "Prefer to start from scratch?",
+            "text": "<em>File &gt; New &gt; BRAIN-IoT Robot Project</em>, choose <em>BIP-driven warehouse example</em> and one of the six examples: the wizard writes the same <code>features/</code> folder. In an existing project, the <em>New scenario</em> button of the Scenarios tab creates <code>features/new_scenario.feature</code>."
+          }
+        ]
+      },
+      {
+        "id": "projects",
+        "eyebrow": "Downloads",
+        "title": "Example projects ready to import",
+        "intro": "Created with the code of the New Project wizard, then checked on 7 December 2026: each archive was imported into an empty Eclipse workspace, built without errors, and its scenarios passed.",
+        "blocks": [
+          {
+            "type": "projects",
+            "items": [
+              {
+                "name": "warehouse-2-robots",
+                "text": "2 robots, 2 carts, 4 orders. Two halls, two doors, six shelves, two chargers, two drop areas: the reference warehouse.",
+                "facts": [
+                  {
+                    "label": "Robots",
+                    "value": "2"
+                  },
+                  {
+                    "label": "Orders",
+                    "value": "4"
+                  },
+                  {
+                    "label": "Feature files",
+                    "value": "8"
+                  },
+                  {
+                    "label": "Step definitions",
+                    "value": "94 steps, all defined"
+                  }
+                ],
+                "href": "./assets/projects/warehouse-2-robots.zip",
+                "file": "warehouse-2-robots.zip",
+                "size": "27 KB",
+                "stepdefs": "Gherkin with its step definitions: <code>features/STEP-DEFINITIONS.md</code> maps each step to its Java method; project steps in <code>features/steps/</code> (CustomSteps.java); built-in steps (read-only copy) in <code>features/step-definitions/</code>."
+              },
+              {
+                "name": "warehouse-4-robots",
+                "text": "The same warehouse with 4 robots, 3 carts and 8 orders.",
+                "facts": [
+                  {
+                    "label": "Robots",
+                    "value": "4"
+                  },
+                  {
+                    "label": "Orders",
+                    "value": "8"
+                  },
+                  {
+                    "label": "Feature files",
+                    "value": "8"
+                  },
+                  {
+                    "label": "Step definitions",
+                    "value": "94 steps, all defined"
+                  }
+                ],
+                "href": "./assets/projects/warehouse-4-robots.zip",
+                "file": "warehouse-4-robots.zip",
+                "size": "29 KB",
+                "stepdefs": "Gherkin with its step definitions: <code>features/STEP-DEFINITIONS.md</code> maps each step to its Java method; project steps in <code>features/steps/</code> (CustomSteps.java); built-in steps (read-only copy) in <code>features/step-definitions/</code>."
+              },
+              {
+                "name": "warehouse-6-robots",
+                "text": "The same warehouse with 6 robots, 5 carts and 12 orders.",
+                "facts": [
+                  {
+                    "label": "Robots",
+                    "value": "6"
+                  },
+                  {
+                    "label": "Orders",
+                    "value": "12"
+                  },
+                  {
+                    "label": "Feature files",
+                    "value": "8"
+                  },
+                  {
+                    "label": "Step definitions",
+                    "value": "94 steps, all defined"
+                  }
+                ],
+                "href": "./assets/projects/warehouse-6-robots.zip",
+                "file": "warehouse-6-robots.zip",
+                "size": "32 KB",
+                "stepdefs": "Gherkin with its step definitions: <code>features/STEP-DEFINITIONS.md</code> maps each step to its Java method; project steps in <code>features/steps/</code> (CustomSteps.java); built-in steps (read-only copy) in <code>features/step-definitions/</code>."
+              },
+              {
+                "name": "warehouse-8-robots",
+                "text": "The same warehouse with 8 robots, 6 carts and 16 orders.",
+                "facts": [
+                  {
+                    "label": "Robots",
+                    "value": "8"
+                  },
+                  {
+                    "label": "Orders",
+                    "value": "16"
+                  },
+                  {
+                    "label": "Feature files",
+                    "value": "8"
+                  },
+                  {
+                    "label": "Step definitions",
+                    "value": "94 steps, all defined"
+                  }
+                ],
+                "href": "./assets/projects/warehouse-8-robots.zip",
+                "file": "warehouse-8-robots.zip",
+                "size": "35 KB",
+                "stepdefs": "Gherkin with its step definitions: <code>features/STEP-DEFINITIONS.md</code> maps each step to its Java method; project steps in <code>features/steps/</code> (CustomSteps.java); built-in steps (read-only copy) in <code>features/step-definitions/</code>."
+              },
+              {
+                "name": "warehouse-shared-carts",
+                "text": "3 robots and 2 carts (1 heavy, 1 standard): carts are shared under mutual exclusion.",
+                "facts": [
+                  {
+                    "label": "Robots",
+                    "value": "3"
+                  },
+                  {
+                    "label": "Carts",
+                    "value": "2"
+                  },
+                  {
+                    "label": "Feature files",
+                    "value": "8"
+                  },
+                  {
+                    "label": "Step definitions",
+                    "value": "94 steps, all defined"
+                  }
+                ],
+                "href": "./assets/projects/warehouse-shared-carts.zip",
+                "file": "warehouse-shared-carts.zip",
+                "size": "28 KB",
+                "stepdefs": "Gherkin with its step definitions: <code>features/STEP-DEFINITIONS.md</code> maps each step to its Java method; project steps in <code>features/steps/</code> (CustomSteps.java); built-in steps (read-only copy) in <code>features/step-definitions/</code>."
+              },
+              {
+                "name": "warehouse-low-battery",
+                "text": "2 robots, rb1 starts at 45 % battery: BIP sends it to charge before its first mission.",
+                "facts": [
+                  {
+                    "label": "Robots",
+                    "value": "2"
+                  },
+                  {
+                    "label": "rb1 battery",
+                    "value": "45 %"
+                  },
+                  {
+                    "label": "Feature files",
+                    "value": "8"
+                  },
+                  {
+                    "label": "Step definitions",
+                    "value": "94 steps, all defined"
+                  }
+                ],
+                "href": "./assets/projects/warehouse-low-battery.zip",
+                "file": "warehouse-low-battery.zip",
+                "size": "27 KB",
+                "stepdefs": "Gherkin with its step definitions: <code>features/STEP-DEFINITIONS.md</code> maps each step to its Java method; project steps in <code>features/steps/</code> (CustomSteps.java); built-in steps (read-only copy) in <code>features/step-definitions/</code>."
+              },
+              {
+                "name": "lab",
+                "text": "Starting project of the <a href=\"./students.html\">student labs</a>: the reference warehouse with 2 robots, named <code>lab</code> as in the lab instructions.",
+                "facts": [
+                  {
+                    "label": "Robots",
+                    "value": "2"
+                  },
+                  {
+                    "label": "For",
+                    "value": "Lab 1 and Lab 2"
+                  },
+                  {
+                    "label": "Feature files",
+                    "value": "8"
+                  },
+                  {
+                    "label": "Step definitions",
+                    "value": "94 steps, all defined"
+                  }
+                ],
+                "href": "./assets/projects/lab.zip",
+                "file": "lab.zip",
+                "size": "26 KB",
+                "stepdefs": "Gherkin with its step definitions: <code>features/STEP-DEFINITIONS.md</code> maps each step to its Java method; project steps in <code>features/steps/</code> (CustomSteps.java); built-in steps (read-only copy) in <code>features/step-definitions/</code>."
+              },
+              {
+                "name": "lab-solution",
+                "text": "The <code>lab</code> project with the solutions of both labs: <code>features/lab1.feature</code>, <code>features/lab2.feature</code> and <code>features/steps/LabSteps.java</code>. For teachers.",
+                "facts": [
+                  {
+                    "label": "Robots",
+                    "value": "2"
+                  },
+                  {
+                    "label": "Extra",
+                    "value": "lab1, lab2, LabSteps.java"
+                  },
+                  {
+                    "label": "Feature files",
+                    "value": "10"
+                  },
+                  {
+                    "label": "Step definitions",
+                    "value": "133 steps, all defined"
+                  }
+                ],
+                "href": "./assets/projects/lab-solution.zip",
+                "file": "lab-solution.zip",
+                "size": "30 KB",
+                "stepdefs": "Gherkin with its step definitions: <code>features/STEP-DEFINITIONS.md</code> maps each step to its Java method; project steps in <code>features/steps/</code> (CustomSteps.java, LabSteps.java); built-in steps (read-only copy) in <code>features/step-definitions/</code>."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": "All warehouse projects contain the same eight example features and <code>steps/CustomSteps.java</code>. The scenarios that build their own warehouse (<code>Given a reference warehouse with ...</code>) do not depend on the project; <code>project.feature</code> uses <code>Given the project scenario</code> and therefore tests the warehouse of the project you imported."
+          }
+        ]
+      },
+      {
+        "id": "layout",
+        "eyebrow": "Where the tests live",
+        "title": "Project layout",
+        "intro": "Every robot project has a <code>features/</code> folder at its root, next to <code>src/</code> and <code>src-gen/</code>.",
+        "blocks": [
+          {
+            "type": "code",
+            "name": "layout of a project",
+            "text": "my-project/\n  .project, .classpath           Eclipse project files\n  src/my-project.brainiot        warehouse scenario (edited in the system editor)\n  src-gen/my-project.bip         generated BIP model\n  src-gen/my-project.psm.json    generated bindings\n  features/                      validation scenarios (.feature, Gherkin)\n    README.md\n    project.feature              the project scenario runs to the end without violation\n    collect.feature              collect and deliver, missing goods, failed cart attach\n    charging.feature             charging before a mission (low battery), charging on the way\n    doors.feature                mutual exclusion on doors and carts\n    orders.feature               orders accepted only at the home position; rejection by the validator\n    deadlock.feature             DEADLOCK and STALLED detected and explained\n    fleet.feature                Scenario Outline on 2, 4, 6 and 8 robots (6 and 8 tagged @long)\n    custom_steps.feature         uses the steps written in steps/CustomSteps.java\n    steps/\n      CustomSteps.java           step definitions written in the project (Java)\n  reports/validation/            written by every validation\n    cucumber.html                Cucumber's HTML report\n    cucumber-junit.xml           JUnit report (continuous integration)\n    last-run.json                detailed report read back by the Scenarios tab\n    traces/<file>_L<line>.jsonl  full execution trace of every simulated scenario"
+          },
+          {
+            "type": "list",
+            "items": [
+              "A validation never changes the project: every scenario runs in its own temporary folder, and only <code>reports/validation/</code> is written.",
+              "The simulation uses virtual time and sequential robot ticks, so two validations of the same scenario give the same trace and the same verdict.",
+              "Unsaved changes in the editor are saved before a validation, because <code>Given the project scenario</code> reads the file."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "scenarios-tab",
+        "eyebrow": "Running tests",
+        "title": "The Scenarios tab of the editor",
+        "intro": "The <code>*.brainiot</code> editor has a <em>Scenarios</em> tab, just before <em>Source</em>.",
+        "blocks": [
+          {
+            "type": "table",
+            "head": [
+              "Area",
+              "Content"
+            ],
+            "rows": [
+              [
+                "Toolbar",
+                "<b>Validate all</b> (every scenario except <code>@long</code>, unless \"Include @long\" is checked), <b>Validate selection</b> (selected scenarios or files, <code>@long</code> included), <b>Stop</b>, <b>Reload</b>, <b>HTML report</b>, <b>New scenario</b>"
+              ],
+              [
+                "Summary",
+                "number of passed, refused and not run scenarios; date and duration of the last validation; project step classes used; problems (Gherkin syntax error, compile error in <code>features/steps</code>, interruption)"
+              ],
+              [
+                "Tree (left)",
+                "<code>.feature</code> files and their scenarios (one line per example row of a Scenario Outline), with verdict and duration; double-click opens the file at the scenario line"
+              ],
+              [
+                "Table (right)",
+                "the steps of the selected scenario: verdict (passed, refused, skipped, undefined), text, duration, and what was observed or why it was refused"
+              ],
+              [
+                "Details (bottom)",
+                "for the selected step: <b>Reason</b>, <b>Expected</b>, <b>Actual</b>, values observed in the simulation, <b>excerpt of the execution trace</b> (BIP interactions with connector and transitions, runtime operations and events); for an undefined step, the definition skeleton suggested by Cucumber, ready to paste into <code>features/steps/</code>"
+              ]
+            ]
+          },
+          {
+            "type": "gallery",
+            "items": [
+              {
+                "image": "./assets/img/validation/v01-scenarios-page-before-run.png",
+                "title": "Before a run",
+                "caption": "Every feature file and scenario of the project, one line per example row of a Scenario Outline."
+              },
+              {
+                "image": "./assets/img/validation/v02-validation-running.png",
+                "title": "During a run",
+                "caption": "The tree is updated scenario by scenario; the running one is marked."
+              },
+              {
+                "image": "./assets/img/validation/v06-passed-step-evidence.png",
+                "title": "A passed step",
+                "caption": "Each passed step records what it observed in the simulation."
+              },
+              {
+                "image": "./assets/img/validation/v03-refused-step-expected-actual-trace.png",
+                "title": "A refused step",
+                "caption": "Reason, expected value, actual value and the excerpt of the trace that explains it."
+              },
+              {
+                "image": "./assets/img/validation/v05-undefined-step.png",
+                "title": "An undefined step",
+                "caption": "The skeleton suggested by Cucumber, ready to paste into features/steps/."
+              },
+              {
+                "image": "./assets/img/validation/v04-refused-place-order.png",
+                "title": "Order of BIP places",
+                "caption": "A refused check on the order in which a robot enters BIP places."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "writing",
+        "eyebrow": "Gherkin",
+        "title": "Writing a scenario",
+        "intro": "A scenario states an expected behaviour: a context (<em>Given</em>), an action (<em>When</em>) and expected results (<em>Then</em>). Every step is checked against what the BIP engine, the warehouse runtime and the execution trace actually produced.",
+        "blocks": [
+          {
+            "type": "code",
+            "name": "features/charging.feature",
+            "text": "Feature: Charging decided by BIP\n\n  Scenario: a robot at 45 % charges before accepting its first order\n    Given a reference warehouse with 2 robots\n    And robot rb1 has a battery of 45 %\n    When the simulation runs to the end\n    Then the outcome is COMPLETED\n    And robot rb1 reaches place CHARGING before place ORDERED"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "title": "Keywords",
+                "text": "Standard English Gherkin: <code>Feature</code>, <code>Background</code>, <code>Rule</code>, <code>Scenario</code> (or <code>Example</code>), <code>Scenario Outline</code> with <code>Examples</code>, <code>Given</code>, <code>When</code>, <code>Then</code>, <code>And</code>, <code>But</code>, <code>*</code>, tags <code>@...</code>, data tables <code>| ... |</code>, doc strings <code>\"\"\"</code>, comments <code>#</code>."
+              },
+              {
+                "title": "Order of the steps",
+                "text": "<code>Given</code> steps must come before the first <code>When</code>; otherwise the step is refused with an explanation."
+              },
+              {
+                "title": "Names",
+                "text": "Robots are <code>rb1</code>, <code>rb2</code>, ...; shelves <code>S1</code> to <code>S6</code>; drop areas <code>DROP-N</code> and <code>DROP-S</code>; orders <code>ord1</code>, ... The BIP places of a robot are those of the <code>Robot</code> atom in <code>src-gen/*.bip</code> (IDLE, ORDERED, GOODS_RESERVED, CHARGING, AT_DOOR, CROSSING, ...)."
+              },
+              {
+                "title": "Tags",
+                "text": "Tags filter a run. <em>Validate all</em> skips <code>@long</code> unless <em>Include @long</em> is checked; <em>Validate selection</em> runs what you selected, <code>@long</code> included."
+              }
+            ]
+          },
+          {
+            "type": "code",
+            "name": "a data table: replace the orders",
+            "text": "  Scenario: two orders for two products\n    Given a reference warehouse with 2 robots\n    And the orders are:\n      | id   | product | quantity | drop   |\n      | ord1 | nuts    | 2        | DROP-N |\n      | ord2 | bolts   | 3        | DROP-S |\n    When the simulation runs to the end\n    Then order ord1 is DONE\n    And 3 units of bolts have been delivered"
+          },
+          {
+            "type": "code",
+            "name": "features/fleet.feature: one scenario, several fleets",
+            "text": "Feature: Scaling the fleet\n\n  Scenario Outline: <robots> robots deliver all their orders\n    Given a reference warehouse with <robots> robots\n    When the simulation runs to the end within <ticks> ticks\n    Then the outcome is COMPLETED\n    And every order is done\n    And <units> units have been delivered in total\n    And no safety violation is observed\n\n    Examples: small fleets\n      | robots | ticks | units |\n      | 2      | 12000 | 14    |\n      | 4      | 12000 | 28    |\n\n    @long\n    Examples: large fleets\n      | robots | ticks | units |\n      | 6      | 12000 | 42    |\n      | 8      | 15000 | 56    |"
+          }
+        ]
+      },
+      {
+        "id": "catalogue",
+        "eyebrow": "Reference",
+        "title": "Built-in step catalogue",
+        "intro": "Only the text of a step counts, not its keyword. Values in the examples (<code>rb1</code>, <code>45</code>, <code>nuts</code>, ...) can be changed: <code>{int}</code> is an integer, <code>{word}</code> a word, <code>{string}</code> a text in double quotes.",
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Context, before the simulation (Given)",
+            "head": [
+              "Step text",
+              "Effect"
+            ],
+            "rows": [
+              [
+                "the project scenario",
+                "loads the <code>src/*.brainiot</code> of the editor"
+              ],
+              [
+                "the scenario file \"src/x.brainiot\"",
+                "loads a file of the project"
+              ],
+              [
+                "a reference warehouse with {int} robots",
+                "<code>WarehouseScenarios.build(n)</code>: 2 halls, 2 doors, 6 shelves, 2 chargers, 2 drop areas, 2 orders per robot"
+              ],
+              [
+                "a reference warehouse with {int} robots, {int} carts and {int} orders",
+                "the same with the chosen number of carts and orders"
+              ],
+              [
+                "robot rb1 has a battery of 45 %",
+                "initial battery"
+              ],
+              [
+                "shelf S1 holds 5 units of nuts",
+                "initial stock"
+              ],
+              [
+                "the orders are:",
+                "replaces every order <span class=\"muted\">+ table <code>id, product, quantity, drop[, priority]</code></span>"
+              ],
+              [
+                "order ord1 asks for 2 units of nuts to area DROP-N",
+                "adds or replaces an order"
+              ],
+              [
+                "area DROP-N has a capacity of 1",
+                "capacity of an area"
+              ],
+              [
+                "15 units of bolts are physically missing on shelf S1",
+                "physical stock lower than the BIP bookkeeping"
+              ],
+              [
+                "the next attach of robot rb1 fails",
+                "injects ATTACH_FAILED"
+              ],
+              [
+                "the drop areas accept no robot in the BIP model",
+                "<code>.bip</code> edited by hand (capacity 0)"
+              ],
+              [
+                "the stall timeout is 600 seconds",
+                "threshold of the STALLED outcome"
+              ]
+            ],
+            "codeFirst": true
+          },
+          {
+            "type": "table",
+            "title": "Actions (When)",
+            "head": [
+              "Step text",
+              "Effect"
+            ],
+            "rows": [
+              [
+                "the simulation runs to the end",
+                "until COMPLETED, DEADLOCK or STALLED (at most 20,000 ticks of 100 ms)"
+              ],
+              [
+                "the simulation runs to the end within 12000 ticks",
+                "the same with a limit"
+              ],
+              [
+                "the simulation runs for 500 ticks",
+                "fixed number of ticks"
+              ],
+              [
+                "the BIP model is generated",
+                "validation and generation only (to test a rejection)"
+              ]
+            ],
+            "codeFirst": true
+          },
+          {
+            "type": "table",
+            "title": "Checks (Then)",
+            "head": [
+              "Step text",
+              "Checks"
+            ],
+            "rows": [
+              [
+                "the outcome is COMPLETED",
+                "outcome of the session <span class=\"muted\">(or DEADLOCK, STALLED, RUNNING)</span>"
+              ],
+              [
+                "the stall report mentions \"rb1 in [LOADED]\"",
+                "explanation of the blocking"
+              ],
+              [
+                "the scenario is rejected with a message containing \"is on no shelf\"",
+                "rejection by <code>WarehouseValidator</code>"
+              ],
+              [
+                "every order is done",
+                "every Order atom in DONE"
+              ],
+              [
+                "order ord1 is DONE",
+                "BIP place of an order <span class=\"muted\">(or FAILED, ...)</span>"
+              ],
+              [
+                "shelf S1 has 3 units of nuts left",
+                "BIP and physical stock of a slot"
+              ],
+              [
+                "the total stock of nuts is 19 units",
+                "BIP and physical stock of a product"
+              ],
+              [
+                "3 units of nuts have been delivered",
+                "quantities of the DONE orders of that product"
+              ],
+              [
+                "14 units have been delivered in total",
+                "BIP deliveries = runtime deliveries = value"
+              ],
+              [
+                "robot rb1 delivered at least 3 units",
+                "<code>delivered</code> counter of the atom"
+              ],
+              [
+                "the BIP inventory equals the physical stock",
+                "BIP stock = physical, no reservation left, collected = delivered = DONE orders"
+              ],
+              [
+                "every robot is back home",
+                "IDLE and on its home cell"
+              ],
+              [
+                "robot rb1 goes through the places \"IDLE, ORDERED, ...\" in this order",
+                "sub-sequence of the BIP places entered"
+              ],
+              [
+                "robot rb1 reaches place CHARGING before place ORDERED",
+                "order of two places"
+              ],
+              [
+                "robot rb1 never reaches place BLOCKED",
+                "place never entered"
+              ],
+              [
+                "robot rb1 charges at least 1 time",
+                "CHARGE_AT operations decided by BIP"
+              ],
+              [
+                "orders are accepted only by a robot at its home position",
+                "every <code>receive</code> from IDLE, robot on its home cell"
+              ],
+              [
+                "no door is ever granted to two robots at the same time",
+                "on every tick (runtime) and on the BIP trace (CROSSING)"
+              ],
+              [
+                "at least 4 door crossings happened",
+                "number of entries into CROSSING"
+              ],
+              [
+                "no safety violation is observed",
+                "distance, doors, areas, chargers on every tick"
+              ],
+              [
+                "every runtime operation is traceable to a BIP port",
+                "BIP cause of every operation, every event consumed"
+              ]
+            ],
+            "codeFirst": true
+          },
+          {
+            "type": "table",
+            "title": "Example steps of the project (features/steps/CustomSteps.java)",
+            "head": [
+              "Step text",
+              "Checks"
+            ],
+            "rows": [
+              [
+                "every robot ends with at least 20 % battery",
+                "final battery of each robot in the runtime"
+              ],
+              [
+                "robot rb1 charged at most 5 times",
+                "number of entries into CHARGING"
+              ],
+              [
+                "robot rb2 completed at least 1 mission",
+                "<code>missions</code> counter of the BIP Robot atom"
+              ]
+            ],
+            "codeFirst": true
+          }
+        ]
+      },
+      {
+        "id": "own-steps",
+        "eyebrow": "Java",
+        "title": "Writing your own steps",
+        "intro": "Every <code>.java</code> file under <code>features/steps/</code> is compiled at each validation against the framework and used next to the built-in steps. No change to the framework is needed.",
+        "blocks": [
+          {
+            "type": "code",
+            "name": "features/steps/MySteps.java",
+            "text": "import io.cucumber.java.en.Then;\nimport org.verimag.brainiot.validation.Warehouse;\n\npublic class MySteps {\n\n    @Then(\"robot {word} delivered more than {int} units\")\n    public void deliveredMore(String robot, int n) {\n        Warehouse w = Warehouse.current();\n        int d = Warehouse.intVar(w.robotAtom(robot), \"delivered\");\n        Warehouse.check(d > n, \"Units delivered by \" + robot, \"> \" + n, String.valueOf(d), w.traceAbout(robot, 6));\n        Warehouse.note(robot + \" delivered \" + d + \" units\");\n    }\n}"
+          },
+          {
+            "type": "code",
+            "name": "a scenario that uses it",
+            "text": "Scenario: rb1 works hard\n  Given a reference warehouse with 2 robots\n  When the simulation runs to the end\n  Then robot rb1 delivered more than 3 units"
+          },
+          {
+            "type": "table",
+            "title": "The Warehouse API (org.verimag.brainiot.validation.Warehouse)",
+            "head": [
+              "Method",
+              "Gives"
+            ],
+            "rows": [
+              [
+                "<code>Warehouse.current()</code>",
+                "the scenario being validated (valid inside a step or hook)"
+              ],
+              [
+                "<code>scenario()</code>",
+                "the scenario model (<code>BrainIoTSystem</code> with its <code>WarehouseSpec</code>); change it in <code>Given</code> steps, before the run"
+              ],
+              [
+                "<code>started()</code>, <code>runToEnd(maxTicks)</code>, <code>runTicks(n)</code>, <code>ticks()</code>",
+                "run the simulation from a <code>When</code> step written by the student"
+              ],
+              [
+                "<code>session()</code>, <code>outcome()</code>",
+                "the simulation session and its outcome (COMPLETED, DEADLOCK, STALLED, RUNNING)"
+              ],
+              [
+                "<code>robotIds()</code>, <code>battery(robot)</code>",
+                "robots of the scenario, battery in the runtime (%)"
+              ],
+              [
+                "<code>atom(component)</code>, <code>atoms(type)</code>, <code>robotAtom(robot)</code>",
+                "BIP atom state (current place, variables); types Robot, Order, Cart, Door, Stock, Shelf, Charger, Area"
+              ],
+              [
+                "<code>Warehouse.intVar(atom, \"delivered\")</code>",
+                "an integer variable of an atom"
+              ],
+              [
+                "<code>component(element)</code>, <code>element(component)</code>",
+                "BRAIN-IoT id &lt;-&gt; BIP component name (<code>ord1</code> &lt;-&gt; <code>o_ord1</code>)"
+              ],
+              [
+                "<code>trace()</code>, <code>placesEntered(robot)</code>, <code>traceAbout(robot, n)</code>",
+                "execution trace, places entered in order, last readable lines"
+              ],
+              [
+                "<code>violations()</code>",
+                "safety violations observed on every tick"
+              ],
+              [
+                "<code>Warehouse.check(ok, what, expected, actual[, excerpt])</code>",
+                "refuses the step: shown as Reason / Expected / Actual / trace excerpt"
+              ],
+              [
+                "<code>Warehouse.note(text)</code>",
+                "records what a passed step observed (shown in the page)"
+              ],
+              [
+                "<code>Warehouse.fail(what, expected, actual)</code>",
+                "refuses the step unconditionally"
+              ]
+            ]
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "title": "Annotations",
+                "text": "Use <code>io.cucumber.java.en.Given / When / Then</code>. Cucumber expressions: <code>{int}</code>, <code>{word}</code>, <code>{string}</code>, <code>{double}</code>, optional text <code>unit(s)</code>, alternatives <code>robot/robots</code>."
+              },
+              {
+                "title": "Undefined steps",
+                "text": "Select the undefined step in the Scenarios tab, copy the suggested skeleton into a class of <code>features/steps/</code> and fill it."
+              },
+              {
+                "title": "No duplicates",
+                "text": "A step text must not duplicate a built-in step, or Cucumber reports an ambiguous step."
+              },
+              {
+                "title": "Observe only",
+                "text": "Steps read BIP, the runtime and the trace; <code>check</code> and <code>note</code> only report. Change the scenario model only in <code>Given</code> steps, before the run. The BIP engine stays the only decision maker."
+              },
+              {
+                "title": "Compile errors",
+                "text": "A compile error stops the validation before anything runs; the tab lists each error as <code>features/steps/File.java:line: message</code>."
+              },
+              {
+                "title": "Completion",
+                "text": "<code>features/steps/</code> is not on the Java build path, so the Java editor gives no completion there. The validator only needs the sources."
+              }
+            ]
+          },
+          {
+            "type": "code",
+            "name": "features/steps/CustomSteps.java (in every example project)",
+            "text": "import io.cucumber.java.en.Then;\n\nimport org.verimag.brainiot.bip.runtime.observe.AtomState;\nimport org.verimag.brainiot.validation.Warehouse;\n\n/**\n * Step definitions written in the project. Every public class of features/steps/ is compiled when the scenarios\n * are validated and used as Cucumber glue, next to the built-in steps.\n *\n * Warehouse.current() gives the scenario being validated: the scenario model before the run, then the BIP\n * engine state, the runtime and the execution trace. Warehouse.check(...) refuses a step with what was expected\n * and what was obtained; Warehouse.note(...) records what a passed step observed. Both are shown in the\n * Scenarios page of the editor.\n */\npublic class CustomSteps {\n\n    @Then(\"every robot ends with at least {int} % battery\")\n    public void minimumBattery(int min) {\n        Warehouse w = Warehouse.current();\n        for (String robot : w.robotIds()) {\n            int battery = w.battery(robot);\n            Warehouse.check(battery >= min, \"Final battery of \" + robot, \">= \" + min + \" %\", battery + \" %\");\n            Warehouse.note(robot + \": \" + battery + \" %\");\n        }\n    }\n\n    @Then(\"robot {word} charged at most {int} times\")\n    public void chargedAtMost(String robot, int max) {\n        Warehouse w = Warehouse.current();\n        long n = w.placesEntered(robot).stream().filter(p -> p.equals(\"CHARGING\")).count();\n        Warehouse.check(n <= max, \"Charging sessions of \" + robot, \"<= \" + max, String.valueOf(n), w.traceAbout(robot, 6));\n        Warehouse.note(robot + \" charged \" + n + \" time(s)\");\n    }\n\n    @Then(\"robot {word} completed at least {int} mission(s)\")\n    public void missions(String robot, int min) {\n        Warehouse w = Warehouse.current();\n        AtomState a = w.robotAtom(robot);\n        int missions = Warehouse.intVar(a, \"missions\");\n        Warehouse.check(missions >= min, \"Missions of \" + robot, \">= \" + min, String.valueOf(missions));\n        Warehouse.note(robot + \": \" + missions + \" mission(s), \" + Warehouse.intVar(a, \"delivered\") + \" unit(s) delivered\");\n    }\n}\n"
+          },
+          {
+            "type": "code",
+            "name": "features/custom_steps.feature",
+            "text": "Feature: Steps written by students\n  The steps of this file are defined in features/steps/CustomSteps.java, a Java class\n  of the project. It is compiled and loaded each time the scenarios are validated.\n\n  Scenario: every robot keeps some battery and visits a charger at most a few times\n    Given a reference warehouse with 2 robots\n    When the simulation runs to the end\n    Then the outcome is COMPLETED\n    And every robot ends with at least 20 % battery\n    And robot rb1 charged at most 5 times\n    And robot rb2 completed at least 1 mission\n"
+          },
+          {
+            "type": "gallery",
+            "items": [
+              {
+                "image": "./assets/img/validation/v07-student-step.png",
+                "title": "A step written in the project",
+                "caption": "Steps of features/steps/ appear in the tab like built-in ones, with their own evidence."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ci",
+        "eyebrow": "Automation",
+        "title": "Running without the GUI",
+        "intro": "The same validation runs from JUnit, for example in a Tycho build (<code>mvn verify</code>) or in continuous integration.",
+        "blocks": [
+          {
+            "type": "code",
+            "name": "JUnit",
+            "text": "ScenarioValidator.Request req = new ScenarioValidator.Request();\nreq.project = project;                                  // folder that contains features/\nreq.scenarioFile = project.resolve(\"src/my-project.brainiot\");\nreq.selection.add(\"features/collect.feature\");          // empty = everything; \"file:line\" = one scenario\nreq.tags = \"not @long\";                                 // Cucumber tag expression (optional)\nreq.compiler = (bip, compound, dir) -> ModelLoader.compileOnTheFly(bip, compound, dir).compound();\nValidationReport r = ScenarioValidator.run(req);\nassertTrue(r.toText(), r.passed());"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "title": "cucumber.html",
+                "text": "Cucumber's HTML report, also opened by the <em>HTML report</em> button."
+              },
+              {
+                "title": "cucumber-junit.xml",
+                "text": "JUnit XML for continuous integration servers."
+              },
+              {
+                "title": "last-run.json",
+                "text": "Detailed report with every step, its evidence and its trace excerpt; read back by the Scenarios tab."
+              },
+              {
+                "title": "traces/",
+                "text": "Full execution trace of every simulated scenario, one JSON object per line."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "how",
+        "eyebrow": "Under the hood",
+        "title": "How a validation works",
+        "intro": "Steps never drive the robots: the BIP engine decides, the runtime executes, the steps observe.",
+        "blocks": [
+          {
+            "type": "code",
+            "name": "pipeline",
+            "text": "features/*.feature --Gherkin--> Cucumber-JVM 8.1 --> built-in steps + features/steps/*.java\n                                                   | Given: builds or changes the scenario\n                                                   | When : prepares and runs the simulation\n                                                   v\n src/*.brainiot -> validator -> src-gen/*.bip -> BIP engine <-> warehouse runtime <-> simulated robots\n                                                   | Then : reads BIP atoms, runtime and trace\n                                                   v\n        validation report (verdict, reason, expected, actual, trace excerpt) -> Scenarios tab / HTML / JUnit"
+          },
+          {
+            "type": "list",
+            "items": [
+              "On every tick the validator checks the distance between robots (at least 0.5 m), that a door is granted to at most one robot, the capacity of each area and one robot per charger.",
+              "The Cucumber, Gherkin and Jackson libraries are embedded in the <code>org.verimag.brainiot.validation</code> bundle; step classes are given to Cucumber by name.",
+              "One validation runs at a time."
+            ]
+          },
+          {
+            "type": "table",
+            "head": [
+              "Element",
+              "Class",
+              "Bundle"
+            ],
+            "rows": [
+              [
+                "Runs Cucumber, report, selection by line, tags",
+                "<code>ScenarioValidator</code>, <code>ValidationReport</code>",
+                "<code>org.verimag.brainiot.validation</code>"
+              ],
+              [
+                "Lists scenarios without running them (Gherkin parser)",
+                "<code>FeatureCatalog</code>",
+                "validation"
+              ],
+              [
+                "Compiles and loads <code>features/steps/*.java</code>",
+                "<code>ProjectGlue</code>",
+                "validation"
+              ],
+              [
+                "Public API for step definitions",
+                "<code>Warehouse</code>",
+                "validation"
+              ],
+              [
+                "Built-in step definitions",
+                "<code>steps.WarehouseSteps</code>",
+                "validation"
+              ],
+              [
+                "Prepares and runs the simulation, checks on every tick",
+                "<code>steps.WarehouseWorld</code> (a <code>Warehouse</code>)",
+                "validation"
+              ],
+              [
+                "Readable trace lines and excerpts",
+                "<code>steps.TraceText</code>",
+                "validation"
+              ],
+              [
+                "Structured failure (expected, actual, excerpt)",
+                "<code>ValidationFailure</code>",
+                "validation"
+              ],
+              [
+                "Editor page",
+                "<code>ui.editor.pages.ScenariosPage</code>",
+                "<code>org.verimag.brainiot.ui</code>"
+              ],
+              [
+                "Example files written by the wizard",
+                "<code>RobotProjectFactory.FEATURE_TEMPLATES</code>, <code>templates/features/</code>",
+                "ui"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "troubleshooting",
+        "eyebrow": "When something goes wrong",
+        "title": "Troubleshooting and limits",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              {
+                "title": "\"No Java compiler available\"",
+                "text": "Eclipse runs on a JRE without the <code>jdk.compiler</code> module. Start it on a JDK 17 or later (or use the JRE shipped with the Eclipse packages)."
+              },
+              {
+                "title": "\"Unbound classpath container: BRAIN-IoT BIP runtime\"",
+                "text": "The example projects need the update site 2.0 built on 7 December 2026 or later (see the Build line on <a href=\"./download.html\">Download</a>). Install it, then right-click the project and choose <em>Refresh</em>."
+              },
+              {
+                "title": "The import shows no project",
+                "text": "Choose <em>Select archive file</em> and the <code>.zip</code> itself, not a folder. A project with the same name must not already exist in the workspace."
+              },
+              {
+                "title": "A step is undefined",
+                "text": "Its text matches no step: check the spelling against the <a href=\"#catalogue\">catalogue</a>, or write it in <code>features/steps/</code>."
+              },
+              {
+                "title": "A step is ambiguous",
+                "text": "Two definitions match the same text, often a project step that repeats a built-in one. Rename one of them."
+              },
+              {
+                "title": "A scenario takes long",
+                "text": "Fleets of 6 and 8 robots take more than a minute; tag them <code>@long</code>. <em>Stop</em> interrupts the run at most 100 ticks later and marks the scenario refused."
+              },
+              {
+                "title": "Generated model is stale",
+                "text": "After editing the warehouse, <code>src-gen/</code> is regenerated before the validation; models from version 1.0 are reported as stale and regenerated."
+              },
+              {
+                "title": "Limits",
+                "text": "Scenarios run on the simulation (simulated Robotnik server), not on physical robots. <code>Then</code> steps read the final state and the trace; a temporal property that no built-in step covers needs a project step. The vocabulary covers BIP-driven warehouses only. <code>.feature</code> files open in the text editor, without syntax colouring."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "stepsPage": {
+    "eyebrow": "Gherkin, version 2.0",
+    "title": "Step definitions",
+    "lead": "Every Gherkin step of the examples, the labs and the example projects, with the Java method that runs it.",
+    "actions": [
+      {
+        "label": "Testing with Gherkin",
+        "href": "./testing.html",
+        "primary": true
+      },
+      {
+        "label": "Test results",
+        "href": "../tests.html"
+      }
+    ],
+    "howTitle": "How it works",
+    "howHeading": "From a Gherkin step to a Java method",
+    "how": [
+      {
+        "type": "p",
+        "text": "A Gherkin step is plain English. It runs because a Java method carries an annotation whose <b>Cucumber expression</b> matches the step text: <code>@Then(\"robot {word} charges at least {int} time(s)\")</code> matches <code>Then robot rb1 charges at least 1 time</code>, with <code>rb1</code> and <code>1</code> passed to the method. Every Gherkin example of this site is followed by a <b>Step definitions</b> table that gives, for each step, the annotation, the Java method, its file and line, and the code of the method."
+      },
+      {
+        "type": "list",
+        "items": [
+          {
+            "title": "Built-in steps",
+            "text": "Classes of the framework (bundle <code>org.verimag.brainiot.validation</code>): <code>WarehouseSteps</code>. You use them without writing any Java."
+          },
+          {
+            "title": "Project steps",
+            "text": "Your own classes in <code>features/steps/</code> of the robot project, compiled by the Scenarios page at every validation: <code>CustomSteps</code> in every example project, <code>LabSteps</code> in the lab solution."
+          },
+          {
+            "title": "In every example project",
+            "text": "Each project zip of the Download and Testing pages contains <code>features/STEP-DEFINITIONS.md</code>: every step of every <code>.feature</code> file of the project with the Java method that runs it (file and line). The built-in classes are copied, read-only, in <code>features/step-definitions/</code>; that folder is not compiled, only <code>features/steps/</code> is."
+          },
+          {
+            "title": "A step without definition",
+            "text": "The Scenarios page reports it as <em>undefined</em> and proposes the Java skeleton to paste in <code>features/steps/</code> (Lab 2). On this site, such a step is shown in red in the Step definitions table."
+          }
+        ]
+      }
+    ],
+    "howIntro": "",
+    "featuresHeading": "The feature files of the example projects",
+    "featuresIntro": "The <code>.feature</code> files shipped in the example projects of version 2.0, each followed by the step definitions of its steps."
+  }
+}

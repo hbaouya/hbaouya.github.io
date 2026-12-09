@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Step definitions | Robots Orchestration for BrainIoT</title>
+<meta name="description" content="BIP-driven deployment of warehouse robot fleets for the BRAIN-IoT use cases.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>/* Layout: sticky top bar, one centred reading column with wide bands for the tutorial and the preview gallery.
+   Palette: warehouse floor (blue-grey) with the yellow-black safety marking as the single accent. */
+:root {
+  --bg: #f5f7f9;
+  --surface: #ffffff;
+  --ink: #17212b;
+  --muted: #526273;
+  --line: #d7dee5;
+  --accent: #f2b705;          /* floor-marking yellow */
+  --accent-ink: #17212b;
+  --link: #0b5c8a;
+  --band: #e9eef2;
+  --code-bg: #eef2f5;
+  --ok: #2e7d32;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --maxw: 72rem;
+  --textw: 44rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171d; --surface: #182028; --ink: #e6ebf0; --muted: #9fb0c0; --line: #2b3742;
+    --accent: #f2b705; --accent-ink: #11171d; --link: #7cc4ef; --band: #151d24; --code-bg: #1d2832; --ok: #81c784;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171d; --surface: #182028; --ink: #e6ebf0; --muted: #9fb0c0; --line: #2b3742;
+  --accent: #f2b705; --accent-ink: #11171d; --link: #7cc4ef; --band: #151d24; --code-bg: #1d2832; --ok: #81c784;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.65 var(--font-body);
+}
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: 600; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+code, pre, kbd { font-family: var(--font-mono); font-size: 0.9em; }
+code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
+.wrap {
+  max-width: var(--maxw); margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* top bar */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.topbar .wrap { display: flex; align-items: center; gap: 1rem; min-height: 3.5rem; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-weight: 700; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.6rem; }
+.brand .mark { width: 22px; height: 22px; border-radius: 3px; background: repeating-linear-gradient(-45deg, var(--accent) 0 5px, var(--ink) 5px 10px); flex: none; }
+.nav { display: flex; gap: 0.2rem 1rem; flex-wrap: wrap; margin-left: auto; font-size: 0.92rem; }
+.nav a { color: var(--muted); text-decoration: none; padding: 0.3rem 0; }
+.nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero { border-bottom: 1px solid var(--line); background:
+  linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 32px 32px,
+  linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 32px 32px, var(--bg); }
+.hero .wrap { padding-block: 3.5rem 3rem; display: grid; gap: 1.25rem; }
+.eyebrow { font: 500 0.8rem/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.4rem); font-weight: 700; max-width: 20ch; }
+.hero h1 .hl { background: linear-gradient(transparent 62%, var(--accent) 62% 92%, transparent 92%); }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: var(--textw); }
+.actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1rem; border-radius: 6px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font: 400 0.85rem/1.4 var(--font-mono); color: var(--muted); }
+.facts b { color: var(--ink); font-weight: 500; }
+
+/* sections */
+section { padding-block: 3.5rem; border-bottom: 1px solid var(--line); }
+section.band { background: var(--band); }
+.sec-head { display: grid; gap: 0.6rem; margin-bottom: 1.75rem; max-width: var(--textw); }
+.prose { display: grid; gap: 1rem; max-width: var(--textw); }
+.notice { border: 1px solid var(--line); border-left: 6px solid var(--accent); background: var(--surface); border-radius: 6px; padding: 1.1rem 1.25rem; display: grid; gap: 0.6rem; max-width: var(--textw); }
+.notice h3 { font-size: 1rem; }
+
+/* pipeline */
+.pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; margin-top: 1.75rem; counter-reset: stage; }
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; display: grid; gap: 0.35rem; align-content: start; min-width: 0; }
+.stage .tag { font: 500 0.75rem/1.3 var(--font-mono); color: var(--muted); }
+.stage .tag::before { counter-increment: stage; content: counter(stage) " / "; color: var(--ink); }
+.stage h3 { font-size: 1rem; }
+.stage p { font-size: 0.92rem; color: var(--muted); }
+.stage code { font-size: 0.82em; }
+
+/* tutorial */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; max-width: var(--textw); counter-reset: step; }
+.steps > li { position: relative; padding-left: 2.6rem; min-width: 0; }
+.steps > li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0.05rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center; font: 600 0.85rem/1 var(--font-display); background: var(--ink); color: var(--bg); }
+.steps h3 { font-size: 1rem; margin-bottom: 0.2rem; }
+.steps p { color: var(--muted); }
+.tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 2.25rem 0 1rem; }
+.tab { font: 600 0.95rem/1 var(--font-display); padding: 0.65rem 1rem; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.fleet { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.4rem; display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.fleet[hidden] { display: none; }
+@media (max-width: 760px) { .fleet { grid-template-columns: minmax(0, 1fr); } }
+.fleet ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1rem; font-size: 0.92rem; align-content: start; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.table-scroll { overflow-x: auto; margin-top: 1.5rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; background: var(--surface); }
+th, td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font: 500 0.78rem/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+td.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.caption { font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; max-width: var(--textw); }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+figure a { display: block; background: var(--code-bg); }
+figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+figure.svg img { object-fit: contain; background: #fff; padding: 0.5rem; }
+figcaption { padding: 0.75rem 0.9rem; font-size: 0.88rem; color: var(--muted); }
+figcaption b { color: var(--ink); font-weight: 600; display: block; margin-bottom: 0.15rem; }
+
+/* citation */
+.cite { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: var(--textw); }
+.ref { overflow-wrap: anywhere; }
+.ref { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; }
+.bib-wrap { position: relative; }
+pre.bib { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; overflow-x: auto; line-height: 1.5; font-size: 0.85rem; }
+.copy { position: absolute; top: 0.5rem; right: 0.5rem; font: 500 0.8rem/1 var(--font-body); padding: 0.45rem 0.7rem; border-radius: 5px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+
+/* contact */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.2rem; display: grid; gap: 0.5rem; align-content: start; }
+.ph { font-family: var(--font-mono); font-size: 0.9rem; background: var(--code-bg); border: 1px dashed var(--muted); padding: 0.1rem 0.4rem; border-radius: 4px; }
+
+footer { padding-block: 2rem 3rem; color: var(--muted); font-size: 0.85rem; }
+footer .wrap { display: grid; gap: 0.6rem; }
+
+/* multi-page additions */
+.nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+.page-hero { border-bottom: 1px solid var(--line); background: var(--band); }
+.page-hero .wrap { padding-block: 2.5rem 2rem; display: grid; gap: 0.9rem; }
+.page-hero h1 { font-size: clamp(1.7rem, 1.3rem + 2vw, 2.6rem); font-weight: 700; }
+.fleet-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+.fleet-link { display: grid; gap: 0.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem; color: var(--ink); text-decoration: none; }
+.fleet-link:hover { border-color: var(--ink); }
+.fleet-link .big { font: 700 2rem/1 var(--font-display); }
+.fleet-link .big small { font-size: 1rem; font-weight: 500; color: var(--muted); }
+.fleet-link p { color: var(--muted); font-size: 0.9rem; }
+.timeline { display: grid; gap: 1.5rem; }
+.timeline figure img { aspect-ratio: auto; object-fit: contain; }
+.timeline figcaption { font-size: 0.95rem; }
+.timeline .t { font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink); background: var(--accent); color: var(--accent-ink); padding: 0.05rem 0.4rem; border-radius: 3px; margin-right: 0.4rem; }
+.split { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
+pre.code { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.5; }
+.diagram { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem; overflow: auto; max-height: 80vh; }
+.diagram img { max-width: none; width: 100%; min-width: 560px; }
+.pager { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+.linklist { display: grid; gap: 0.6rem; padding: 0; margin: 0; list-style: none; max-width: var(--textw); }
+.linklist li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0.8rem 1rem; }
+.linklist li span { display: block; color: var(--muted); font-size: 0.9rem; }
+.kv { grid-template-columns: max-content minmax(0, 1fr); } .kv dd { overflow-wrap: anywhere; } .notice { min-width: 0; }
+.notice { grid-template-columns: minmax(0, 1fr); }
+
+/* BRAIN-IoT logo: shown on a white chip so its navy lettering stays readable in dark mode */
+.brand-logo, .hero-logo { display: inline-flex; align-items: center; background: #fff; border-radius: 6px; flex: none; }
+.brand-logo { padding: 3px 6px; border: 1px solid var(--line); }
+.brand-logo img { height: 26px; width: auto; }
+.hero-logo { padding: 10px 14px; justify-self: start; box-shadow: 0 1px 2px rgba(0,0,0,.08); border: 1px solid var(--line); }
+.hero-logo img { height: 64px; width: auto; }
+@media (max-width: 520px) { .brand > span:last-child { font-size: 0.95rem; } .hero-logo img { height: 48px; } }
+
+/* version 2.0: version badge, archive banner, code files, labs */
+.ver { font: 600 0.72rem/1 var(--font-mono); background: var(--accent); color: var(--accent-ink); padding: 0.2rem 0.4rem; border-radius: 4px; }
+.banner { background: var(--accent); color: var(--accent-ink); font-size: 0.9rem; }
+.banner .wrap { min-height: 0; padding-block: 0.45rem; display: block; }
+.banner a { color: var(--accent-ink); font-weight: 600; }
+.codefile { margin-top: 0.75rem; min-width: 0; }
+.codefile-head { display: flex; justify-content: space-between; gap: 1rem; font: 500 0.8rem/1.4 var(--font-mono); color: var(--muted);
+  background: var(--surface); border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0; padding: 0.4rem 0.75rem; }
+.codefile-head + pre.code { border-top-left-radius: 0; border-top-right-radius: 0; }
+.lab-steps { max-width: 52rem; }
+.lab-steps > li { min-width: 0; }
+ol.questions { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.5rem; }
+details.solution { margin-top: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; max-width: 52rem; }
+details.solution summary { cursor: pointer; padding: 0.9rem 1.1rem; font: 600 1rem/1.3 var(--font-display); }
+details.solution[open] summary { border-bottom: 1px solid var(--line); }
+.solution-body { padding: 1rem 1.1rem 1.25rem; display: grid; gap: 0.75rem; min-width: 0; }
+
+/* versions */
+.vswitch { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.vswitch a { display: flex; flex-direction: column; padding: 0.55rem 0.9rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); text-decoration: none; min-width: 10rem; }
+.vswitch a span { font-size: 0.85rem; color: var(--muted); }
+.vswitch a[aria-current] { border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+.vswitch a:hover { border-color: var(--ink); }
+table.versions tr.cur td { background: var(--band); }
+.muted { color: var(--muted); font-size: 0.9em; }
+.ack { display: flex; gap: 0.6rem; align-items: flex-start; margin-top: 2rem; max-width: var(--textw); }
+.ack input { margin-top: 0.35rem; }
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+.dl-card { margin: 0; }
+.dl-card.cur { border-color: var(--accent); }
+.dl-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.dl-card { max-width: none; align-content: start; }
+.dl-card:not(.cur) { border-left-color: var(--muted); }
+
+/* testing page */
+.blocks { display: grid; gap: 1.25rem; }
+.blocks > .notice, .blocks > .prose { max-width: var(--textw); }
+.tbl-title { font-size: 1rem; margin-top: 0.5rem; }
+table.doc td { white-space: normal; vertical-align: top; }
+table.doc td:first-child { min-width: 14rem; }
+.toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; padding-top: 1.25rem; padding-bottom: 0.25rem; font-size: 0.92rem; }
+.toc a { color: var(--muted); }
+.proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.proj { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 1rem 1.1rem; display: grid; gap: 0.5rem; align-content: start; }
+.proj h3 { font-family: var(--font-mono); font-size: 1rem; }
+.proj p { margin: 0; }
+
+/* version 3.0: security, documents, demonstrations */
+.st { display: inline-block; min-width: 1.4em; text-align: center; font: 600 0.75rem/1.5 var(--font-mono); border-radius: 3px; color: #fff; margin-right: 1px; }
+.st-S { background: #8e24aa; } .st-T { background: #c62828; } .st-R { background: #6d4c41; }
+.st-I { background: #1565c0; } .st-D { background: #ef6c00; } .st-E { background: #2e7d32; }
+.vd { display: inline-block; font: 500 0.75rem/1.5 var(--font-mono); padding: 0 0.4em; border-radius: 3px; border: 1px solid currentColor; }
+.vd-landed, .vd-failed { color: #c62828; } .vd-blocked, .vd-passed { color: var(--ok); } .vd-detected { color: #b26a00; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vd-landed, :root:not([data-theme="light"]) .vd-failed { color: #ef9a9a; } :root:not([data-theme="light"]) .vd-detected { color: #ffcc80; } }
+a.pdf { font: 500 0.85rem var(--font-mono); }
+table.demo td { font-size: 0.9rem; }
+table.demo .att { white-space: nowrap; margin: 0.1rem 0; }
+tr.demo-more td { border-top: 0; padding-top: 0; }
+tr.demo-more summary { cursor: pointer; color: var(--link); font-size: 0.88rem; }
+ol.steplog { font-size: 0.85rem; padding-left: 1.2rem; } ol.steplog ul { color: var(--muted); padding-left: 1rem; margin: 0.15rem 0 0.4rem; }
+ol.steplog code { background: none; padding: 0; }
+ul.viol { font-size: 0.88rem; color: #c62828; }
+.demo-feature { margin-bottom: 2.5rem; } .demo-feature h3 { margin-bottom: 0.25rem; }
+article.doc { max-width: 52rem; }
+article.doc h1 { display: none; }
+article.doc h2 { margin: 2.2rem 0 0.6rem; font-size: 1.4rem; } article.doc h3 { margin: 1.6rem 0 0.5rem; }
+article.doc pre { background: var(--code-bg); padding: 0.9rem 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; }
+article.doc pre code { background: none; padding: 0; }
+article.doc table { margin: 0.8rem 0; display: block; overflow-x: auto; }
+article.doc td, article.doc th { white-space: normal; vertical-align: top; }
+article.doc hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+.doc-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.kvs { margin-top: 1.25rem; max-width: var(--textw); }
+
+/* print and PDF */
+@media print {
+  @page { size: A4; margin: 16mm 14mm; }
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  body::before, .nav, .banner, .actions, .vswitch, .toc, .doc-nav, .dl-actions, .ack { display: none !important; }
+  .topbar { position: static; border: 0; }
+  .hero, .page-hero { background: #fff !important; }
+  section.band { background: #fff; }
+  a { color: #000; }
+  pre, figure, tr, .notice, .card, table { break-inside: avoid; }
+  table.attack-runs, table.attack-matrix { break-inside: auto; }
+  h2, h3 { break-after: avoid; }
+  .wrap { max-width: none; }
+  details > summary { list-style: none; }
+}
+.blocks > *, .wrap > *, article.doc { min-width: 0; }
+article.doc pre { max-width: 100%; }
+article.doc :not(pre) > code, .att, table.demo code { overflow-wrap: anywhere; }
+table.demo .att { white-space: normal; }
+.codefile-head span { min-width: 0; overflow-wrap: anywhere; }
+details summary { overflow-wrap: anywhere; }
+#summary table.doc td:first-child, #fleets table.doc td:first-child, #coverage table.doc td:first-child, table.doc.demo td:first-child { min-width: 0; }
+table.doc.demo td:nth-child(2) { min-width: 11rem; }
+#fleets td a { white-space: nowrap; }
+@media print {
+  .table-scroll, article.doc table { overflow: visible !important; }
+  table { width: 100% !important; font-size: 8pt; }
+  td, th { white-space: normal !important; min-width: 0 !important; padding: 3px 5px !important; overflow-wrap: anywhere; }
+  pre, pre code { white-space: pre-wrap !important; word-break: break-word; font-size: 7.5pt !important; }
+  table.demo .att { white-space: normal; }
+  tr.demo-more details > summary { display: none; }
+}
+@media print { th { overflow-wrap: normal !important; font-size: 7pt; } }
+
+/* 3.0 attack demonstrations (attacks.html) */
+.tut-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1rem; margin: 0.6rem 0 1.4rem; }
+.tut { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem 1.2rem; display: grid; gap: 0.45rem; align-content: start; min-width: 0; }
+.tut h4 { margin: 0; font: 600 1.05rem/1.3 var(--font-display); }
+.tut p { margin: 0; }
+.tut ul { margin: 0; padding-left: 1.1rem; }
+.small { font-size: 0.88rem; }
+.vd-none { color: var(--muted); }
+.attack-matrix td { white-space: nowrap; }
+table.attack-runs { font-size: .82rem; }
+table.attack-runs th, table.attack-runs td { padding: .45rem .5rem; }
+table.attack-runs code, table.attack-runs td.num { white-space: nowrap; }
+@media print { .tut { break-inside: avoid; } .pager { display: none; } table.attack-runs, table.attack-matrix { font-size: 7.5pt !important; break-inside: auto !important; } thead { display: table-header-group; } table.attack-runs th, table.attack-runs td { padding: 3px 4px !important; } }
+.steps code, .linklist code, .prose code { overflow-wrap: anywhere; }
+
+/* step definitions under every Gherkin example */
+.stepdefs { margin-top: 0.5rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; background: var(--surface); padding: 0.6rem 0.8rem; min-width: 0; }
+.sd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; }
+.sd-head h4 { margin: 0; font-size: 0.95rem; }
+.sd-head span { color: var(--muted); font-size: 0.85rem; }
+.sd-head a { margin-left: auto; font-size: 0.85rem; }
+table.sd { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 0.4rem; }
+table.sd th, table.sd td { text-align: left; vertical-align: top; padding: 0.3rem 0.45rem; border-top: 1px solid var(--line); }
+table.sd th { color: var(--muted); font-weight: 600; }
+table.sd td.sd-l { color: var(--muted); font-family: var(--font-mono); width: 2.5rem; }
+table.sd td.sd-s { min-width: 12rem; }
+table.sd td.sd-d code { white-space: normal; overflow-wrap: anywhere; }
+.sd-m { font-family: var(--font-mono); font-size: 0.8rem; }
+.sd-o { display: inline-block; font-size: 0.72rem; padding: 0 0.35rem; border-radius: 3px; border: 1px solid var(--line); color: var(--muted); }
+.sd-o.sd-builtin { background: color-mix(in srgb, var(--link) 12%, transparent); }
+.sd-o.sd-project, .sd-o.sd-page { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.sd-none { color: #c62828; font-weight: 600; }
+details.sd-code { margin-top: 0.5rem; }
+details.sd-code summary, details.sd-class summary { cursor: pointer; font-size: 0.88rem; }
+.sd-meth p { margin: 0.6rem 0 0.2rem; font-size: 0.85rem; }
+.sd-meth pre.code { font-size: 0.76rem; }
+details.sd-class { border: 1px solid var(--line); border-radius: 6px; padding: 0.5rem 0.8rem; margin: 0.5rem 0; background: var(--surface); }
+details.sd-class summary a { margin-left: 0.6rem; font-size: 0.82rem; }
+table.sd td code { font-size: 0.78rem; }
+.sd-note { font-size: 0.85rem; color: var(--muted); }
+@media print { .stepdefs { break-inside: auto; } details.sd-code[open] pre { white-space: pre-wrap; } }
+</style>
+
+</head>
+<body data-page="steps">
+
+<div style="background:#0f2b3d;color:#fff;font:14px/1.4 sans-serif;padding:.6rem 1rem">Step definitions 2.0 &middot; Robots Orchestration for BrainIoT Project. Offline copy of the page <code>v2/steps.html</code>; its links to other pages work when it sits in the docs folder of the website.</div><main id="app"><div class="page-hero"><div class="wrap"><p class="eyebrow">Gherkin, version 2.0</p><h1>Step definitions</h1><p class="lead">Every Gherkin step of the examples, the labs and the example projects, with the Java method that runs it.</p><div class="actions"><a class="btn primary" href="../../../v2/testing.html">Testing with Gherkin</a>
+<a class="btn" href="../../../tests.html">Test results</a></div></div></div><section><div class="wrap"><div class="sec-head"><p class="eyebrow">How it works</p><h2>From a Gherkin step to a Java method</h2></div><div class="blocks"><div class="prose"><p>A Gherkin step is plain English. It runs because a Java method carries an annotation whose <b>Cucumber expression</b> matches the step text: <code>@Then("robot {word} charges at least {int} time(s)")</code> matches <code>Then robot rb1 charges at least 1 time</code>, with <code>rb1</code> and <code>1</code> passed to the method. Every Gherkin example of this site is followed by a <b>Step definitions</b> table that gives, for each step, the annotation, the Java method, its file and line, and the code of the method.</p></div>
+<ul class="linklist"><li>Built-in steps<span>Classes of the framework (bundle <code>org.verimag.brainiot.validation</code>): <code>WarehouseSteps</code>. You use them without writing any Java.</span></li>
+<li>Project steps<span>Your own classes in <code>features/steps/</code> of the robot project, compiled by the Scenarios page at every validation: <code>CustomSteps</code> in every example project, <code>LabSteps</code> in the lab solution.</span></li>
+<li>In every example project<span>Each project zip of the Download and Testing pages contains <code>features/STEP-DEFINITIONS.md</code>: every step of every <code>.feature</code> file of the project with the Java method that runs it (file and line). The built-in classes are copied, read-only, in <code>features/step-definitions/</code>; that folder is not compiled, only <code>features/steps/</code> is.</span></li>
+<li>A step without definition<span>The Scenarios page reports it as <em>undefined</em> and proposes the Java skeleton to paste in <code>features/steps/</code> (Lab 2). On this site, such a step is shown in red in the Step definitions table.</span></li></ul></div></div></section><section><div class="wrap"><div class="sec-head"><p class="eyebrow">Reference</p><h2>Every step definition of version 2.0</h2><p>47 step definitions in 3 Java classes. Open a class to read its code.</p></div><details open class="sd-class"><summary><b>WarehouseSteps</b> <span class="muted">38 steps, built-in step of the framework</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java</a></summary><div class="table-scroll"><table class="sd"><thead><tr><th>Annotation</th><th>Method</th><th>Line</th></tr></thead><tbody><tr><td><code>@Given("the project scenario")</code></td><td>public void projectScenario() throws Exception</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">68</a></td></tr>
+<tr><td><code>@Given("the scenario file {string}")</code></td><td>public void scenarioFile(String path) throws Exception</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">76</a></td></tr>
+<tr><td><code>@Given("a reference warehouse with {int} robots")</code></td><td>public void reference(int robots)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">90</a></td></tr>
+<tr><td><code>@Given("a reference warehouse with {int} robots, {int} carts and {int} orders")</code></td><td>public void reference(int robots, int carts, int orders)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">98</a></td></tr>
+<tr><td><code>@Given("robot {word} has a battery of {int} %")</code></td><td>public void battery(String robot, int pct)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">112</a></td></tr>
+<tr><td><code>@Given("shelf {word} holds {int} units of {word}")</code></td><td>public void shelfStock(String shelf, int qty, String product)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">120</a></td></tr>
+<tr><td><code>@Given("the orders are:")</code></td><td>public void orders(DataTable table)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">131</a></td></tr>
+<tr><td><code>@Given("order {word} asks for {int} units of {word} to area {word}")</code></td><td>public void order(String id, int qty, String product, String area)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">160</a></td></tr>
+<tr><td><code>@Given("area {word} has a capacity of {int}")</code></td><td>public void areaCapacity(String area, int cap)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">173</a></td></tr>
+<tr><td><code>@Given("{int} units of {word} are physically missing on shelf {word}")</code></td><td>public void missingGoods(int n, String product, String shelf)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">182</a></td></tr>
+<tr><td><code>@Given("the next attach of robot {word} fails")</code></td><td>public void attachFails(String robot)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">195</a></td></tr>
+<tr><td><code>@Given("the drop areas accept no robot in the BIP model")</code></td><td>public void noDropCapacityInBip()</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">203</a></td></tr>
+<tr><td><code>@Given("the stall timeout is {int} seconds")</code></td><td>public void stall(int seconds)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">211</a></td></tr>
+<tr><td><code>@When("the BIP model is generated")</code></td><td>public void generate() throws Exception</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">220</a></td></tr>
+<tr><td><code>@When("the simulation runs to the end")</code></td><td>public void runToEnd() throws Exception { runToEnd(w.defaultMaxTicks); }</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">227</a></td></tr>
+<tr><td><code>@When("the simulation runs to the end within {int} ticks")</code></td><td>public void runToEnd(int max) throws Exception</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">230</a></td></tr>
+<tr><td><code>@When("the simulation runs for {int} ticks")</code></td><td>public void runFor(int n) throws Exception</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">237</a></td></tr>
+<tr><td><code>@Then("the outcome is {word}")</code></td><td>public void outcome(String expected)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">245</a></td></tr>
+<tr><td><code>@Then("the stall report mentions {string}")</code></td><td>public void reportMentions(String text)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">258</a></td></tr>
+<tr><td><code>@Then("the scenario is rejected with a message containing {string}")</code></td><td>public void rejected(String text) throws Exception</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">265</a></td></tr>
+<tr><td><code>@Then("every order is done")</code></td><td>public void allOrdersDone()</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">277</a></td></tr>
+<tr><td><code>@Then("order {word} is {word}")</code></td><td>public void orderIs(String id, String place)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">291</a></td></tr>
+<tr><td><code>@Then("shelf {word} has {int} units of {word} left")</code></td><td>public void stockLeft(String shelf, int qty, String product)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">305</a></td></tr>
+<tr><td><code>@Then("the total stock of {word} is {int} units")</code></td><td>public void totalStock(String product, int qty)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">319</a></td></tr>
+<tr><td><code>@Then("{int} units of {word} have been delivered")</code></td><td>public void deliveredProduct(int qty, String product)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">338</a></td></tr>
+<tr><td><code>@Then("{int} units have been delivered in total")</code></td><td>public void deliveredTotal(int qty)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">354</a></td></tr>
+<tr><td><code>@Then("robot {word} delivered at least {int} units")</code></td><td>public void robotDelivered(String robot, int min)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">363</a></td></tr>
+<tr><td><code>@Then("the BIP inventory equals the physical stock")</code></td><td>public void inventory()</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">371</a></td></tr>
+<tr><td><code>@Then("every robot is back home")</code></td><td>public void allHome()</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">398</a></td></tr>
+<tr><td><code>@Then("robot {word} goes through the places {string} in this order")</code></td><td>public void placesInOrder(String robot, String list)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">413</a></td></tr>
+<tr><td><code>@Then("robot {word} reaches place {word} before place {word}")</code></td><td>public void before(String robot, String first, String second)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">450</a></td></tr>
+<tr><td><code>@Then("robot {word} never reaches place {word}")</code></td><td>public void never(String robot, String place)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">468</a></td></tr>
+<tr><td><code>@Then("robot {word} charges at least {int} time(s)")</code></td><td>public void charges(String robot, int min)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">481</a></td></tr>
+<tr><td><code>@Then("orders are accepted only by a robot at its home position")</code></td><td>public void acceptedAtHome()</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">493</a></td></tr>
+<tr><td><code>@Then("no door is ever granted to two robots at the same time")</code></td><td>public void doorExclusion()</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">510</a></td></tr>
+<tr><td><code>@Then("at least {int} door crossings happened")</code></td><td>public void crossings(int min)</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">537</a></td></tr>
+<tr><td><code>@Then("no safety violation is observed")</code></td><td>public void safety()</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">546</a></td></tr>
+<tr><td><code>@Then("every runtime operation is traceable to a BIP port")</code></td><td>public void traceability()</td><td><a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">555</a></td></tr></tbody></table></div></details>
+<details open class="sd-class"><summary><b>CustomSteps</b> <span class="muted">3 steps, step of the example projects (features/steps/)</span> <a href="../../../v2/assets/steps/CustomSteps.java" target="_blank" rel="noopener">CustomSteps.java</a></summary><div class="table-scroll"><table class="sd"><thead><tr><th>Annotation</th><th>Method</th><th>Line</th></tr></thead><tbody><tr><td><code>@Then("every robot ends with at least {int} % battery")</code></td><td>public void minimumBattery(int min)</td><td><a href="../../../v2/assets/steps/CustomSteps.java" target="_blank" rel="noopener">17</a></td></tr>
+<tr><td><code>@Then("robot {word} charged at most {int} times")</code></td><td>public void chargedAtMost(String robot, int max)</td><td><a href="../../../v2/assets/steps/CustomSteps.java" target="_blank" rel="noopener">27</a></td></tr>
+<tr><td><code>@Then("robot {word} completed at least {int} mission(s)")</code></td><td>public void missions(String robot, int min)</td><td><a href="../../../v2/assets/steps/CustomSteps.java" target="_blank" rel="noopener">35</a></td></tr></tbody></table></div></details>
+<details open class="sd-class"><summary><b>LabSteps</b> <span class="muted">6 steps, step of the example projects (features/steps/)</span> <a href="../../../v2/assets/steps/LabSteps.java" target="_blank" rel="noopener">LabSteps.java</a></summary><div class="table-scroll"><table class="sd"><thead><tr><th>Annotation</th><th>Method</th><th>Line</th></tr></thead><tbody><tr><td><code>@Then("every robot delivered at least {int} unit(s)")</code></td><td>public void everyRobotDelivered(int min)</td><td><a href="../../../v2/assets/steps/LabSteps.java" target="_blank" rel="noopener">16</a></td></tr>
+<tr><td><code>@Then("no robot delivered more than {int} % of the units")</code></td><td>public void fairShare(int percent)</td><td><a href="../../../v2/assets/steps/LabSteps.java" target="_blank" rel="noopener">27</a></td></tr>
+<tr><td><code>@Then("robot {word} stopped in front of a door at least {int} time(s)")</code></td><td>public void stoppedAtDoors(String robot, int min)</td><td><a href="../../../v2/assets/steps/LabSteps.java" target="_blank" rel="noopener">42</a></td></tr>
+<tr><td><code>@When("the simulation runs for {int} simulated seconds")</code></td><td>public void runFor(int seconds) throws Exception</td><td><a href="../../../v2/assets/steps/LabSteps.java" target="_blank" rel="noopener">51</a></td></tr>
+<tr><td><code>@Then("at most {int} orders are DONE")</code></td><td>public void atMostDone(int max) { ordersDone(Integer.MIN_VALUE, max); }</td><td><a href="../../../v2/assets/steps/LabSteps.java" target="_blank" rel="noopener">57</a></td></tr>
+<tr><td><code>@Then("at least {int} orders are DONE")</code></td><td>public void atLeastDone(int min) { ordersDone(min, Integer.MAX_VALUE); }</td><td><a href="../../../v2/assets/steps/LabSteps.java" target="_blank" rel="noopener">60</a></td></tr></tbody></table></div></details></div></section><section><div class="wrap"><div class="sec-head"><p class="eyebrow">Examples</p><h2>The feature files of the example projects</h2><p>The <code>.feature</code> files shipped in the example projects of version 2.0, each followed by the step definitions of its steps.</p></div><div id="sd-features" class="blocks"><div class="codefile" data-feature="./assets/features/charging.feature"><div class="codefile-head"><span>features/charging.feature</span><a href="../../../v2/assets/features/charging.feature" download="">Download</a></div><pre class="code" data-sd="1"><code>Feature: Charging decided by BIP
+  The BIP transition "receive" requires battery &gt;= minBat: a robot that is too low
+  goes to charge first. During a move, BATTERY_LOW interrupts the mission,
+  BIP reserves a charger, then the interrupted leg is resumed.
+
+  Scenario: a robot at 45 % charges before accepting its first order
+    Given a reference warehouse with 2 robots
+    And robot rb1 has a battery of 45 %
+    When the simulation runs to the end
+    Then the outcome is COMPLETED
+    And robot rb1 reaches place CHARGING before place ORDERED
+    And robot rb1 charges at least 1 time
+    And every order is done
+
+  Scenario: a battery that drops on the way interrupts the mission, which resumes after charging
+    Given a reference warehouse with 2 robots
+    And robot rb1 has a battery of 62 %
+    When the simulation runs to the end
+    Then the outcome is COMPLETED
+    And robot rb1 reaches place ORDERED before place LOW_BATTERY
+    And robot rb1 charges at least 1 time
+    And every order is done
+    And no safety violation is observed
+</code></pre></div><div class="stepdefs"><div class="sd-head"><h4>Step definitions</h4><span>15 steps, 15 defined, 8 Java methods</span><a href="../../../v2/steps.html">All step definitions</a></div><div class="table-scroll"><table class="sd"><thead><tr><th>Line</th><th>Step</th><th>Java step definition</th></tr></thead><tbody><tr><td class="sd-l">7</td><td class="sd-s"><b>Given</b> a reference warehouse with 2 robots</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:90</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">8</td><td class="sd-s"><b>And</b> robot rb1 has a battery of 45 %</td><td class="sd-d"><code>@Given("robot {word} has a battery of {int} %")</code><br><span class="sd-m">WarehouseSteps.battery()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:112</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">9</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:227</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">10</td><td class="sd-s"><b>Then</b> the outcome is COMPLETED</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">11</td><td class="sd-s"><b>And</b> robot rb1 reaches place CHARGING before place ORDERED</td><td class="sd-d"><code>@Then("robot {word} reaches place {word} before place {word}")</code><br><span class="sd-m">WarehouseSteps.before()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:450</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">12</td><td class="sd-s"><b>And</b> robot rb1 charges at least 1 time</td><td class="sd-d"><code>@Then("robot {word} charges at least {int} time(s)")</code><br><span class="sd-m">WarehouseSteps.charges()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:481</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">13</td><td class="sd-s"><b>And</b> every order is done</td><td class="sd-d"><code>@Then("every order is done")</code><br><span class="sd-m">WarehouseSteps.allOrdersDone()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:277</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">16</td><td class="sd-s"><b>Given</b> a reference warehouse with 2 robots</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:90</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">17</td><td class="sd-s"><b>And</b> robot rb1 has a battery of 62 %</td><td class="sd-d"><code>@Given("robot {word} has a battery of {int} %")</code><br><span class="sd-m">WarehouseSteps.battery()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:112</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">18</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:227</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">19</td><td class="sd-s"><b>Then</b> the outcome is COMPLETED</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">20</td><td class="sd-s"><b>And</b> robot rb1 reaches place ORDERED before place LOW_BATTERY</td><td class="sd-d"><code>@Then("robot {word} reaches place {word} before place {word}")</code><br><span class="sd-m">WarehouseSteps.before()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:450</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">21</td><td class="sd-s"><b>And</b> robot rb1 charges at least 1 time</td><td class="sd-d"><code>@Then("robot {word} charges at least {int} time(s)")</code><br><span class="sd-m">WarehouseSteps.charges()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:481</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">22</td><td class="sd-s"><b>And</b> every order is done</td><td class="sd-d"><code>@Then("every order is done")</code><br><span class="sd-m">WarehouseSteps.allOrdersDone()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:277</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">23</td><td class="sd-s"><b>And</b> no safety violation is observed</td><td class="sd-d"><code>@Then("no safety violation is observed")</code><br><span class="sd-m">WarehouseSteps.safety()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:546</a> <span class="sd-o sd-builtin">built-in</span></td></tr></tbody></table></div><details open class="sd-code"><summary>Java code of the 8 methods</summary><div class="sd-meth"><p><b>WarehouseSteps.reference()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 90</span></p><pre class="code"><code>@Given("a reference warehouse with {int} robots")
+public void reference(int robots) {
+    w.requireNotStarted("choosing the scenario");
+    w.system = WarehouseScenarios.build(robots);
+    w.origin = "WarehouseScenarios.build(" + robots + ")";
+    Observations.note(describe());
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.battery()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 112</span></p><pre class="code"><code>@Given("robot {word} has a battery of {int} %")
+public void battery(String robot, int pct) {
+    w.requireNotStarted("the initial battery");
+    RobotDevice r = w.robot(robot);
+    Observations.note(robot + ": initial battery " + (int) r.initialBattery + " % -&gt; " + pct + " %");
+    r.initialBattery = pct;
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.runToEnd()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 227</span></p><pre class="code"><code>@When("the simulation runs to the end")
+public void runToEnd() throws Exception { runToEnd(w.defaultMaxTicks); }</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.outcome()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 245</span></p><pre class="code"><code>@Then("the outcome is {word}")
+public void outcome(String expected) {
+    SimulationSession s = w.session();
+    String actual = s.outcome().name();
+    if (!actual.equalsIgnoreCase(expected)) {
+        String why = s.deadlockReport() == null || s.deadlockReport().isBlank() ? "" : "\n" + s.deadlockReport().trim();
+        if (s.outcome() == SimulationSession.Outcome.RUNNING) why = " after " + w.ticks + " ticks (more ticks needed?)";
+        throw new ValidationFailure("Outcome of the simulation differs from the expected one", expected.toUpperCase(), actual + why,
+                TraceText.last(w.trace(), e -&gt; !e.kind().equals("robot_state"), 12));
+    }
+    Observations.note("outcome " + actual + " after " + w.ticks + " ticks");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.before()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 450</span></p><pre class="code"><code>@Then("robot {word} reaches place {word} before place {word}")
+public void before(String robot, String first, String second) {
+    String atom = w.robotComponent(robot);
+    List&lt;WarehouseTrace.Entry&gt; tr = w.trace();
+    List&lt;String&gt; visited = new ArrayList&lt;&gt;();
+    List&lt;long[]&gt; seqs = TraceText.placesEntered(tr, atom, visited);
+    int a = visited.indexOf(first.toUpperCase()), b = visited.indexOf(second.toUpperCase());
+    if (a &lt; 0 || (b &gt;= 0 &amp;&amp; b &lt; a)) {
+        long s = b &gt;= 0 ? seqs.get(b)[0] : (a &gt;= 0 ? seqs.get(a)[0] : 0);
+        throw new ValidationFailure(robot + " must reach " + first + " before " + second, first + " then " + second,
+                (a &lt; 0 ? first + " never reached" : first + " at entry " + (a + 1)) + ", " + (b &lt; 0 ? second + " never reached" : second + " at entry " + (b + 1)) + ": "
+                        + compress(visited),
+                TraceText.around(tr, s, e -&gt; e.kind().equals("interaction") &amp;&amp; TraceText.concerns(e, atom), 4, 3));
+    }
+    Observations.note(robot + ": " + first + " (entry " + (a + 1) + ") before " + second + (b &lt; 0 ? " (never reached)" : " (entry " + (b + 1) + ")"));
+    Observations.excerpt(TraceText.around(tr, seqs.get(a)[0], e -&gt; e.kind().equals("interaction") &amp;&amp; TraceText.concerns(e, atom), 1, 1));
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.charges()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 481</span></p><pre class="code"><code>@Then("robot {word} charges at least {int} time(s)")
+public void charges(String robot, int min) {
+    String atom = w.robotComponent(robot);
+    List&lt;WarehouseTrace.Entry&gt; tr = w.trace();
+    long n = tr.stream().filter(e -&gt; e.kind().equals("op_start") &amp;&amp; e.str("action").equals("CHARGE_AT") &amp;&amp; e.str("component").equals(atom)).count();
+    if (n &lt; min)
+        throw new ValidationFailure("Charging sessions of " + robot + " (CHARGE_AT operations decided by BIP)", "&gt;= " + min, String.valueOf(n),
+                TraceText.last(tr, e -&gt; TraceText.concerns(e, atom) &amp;&amp; (e.str("name").contains("BATTERY") || e.str("port").contains("harg")), 8));
+    Observations.note(robot + ": " + n + " charging session(s), final battery " + w.session().runtime().battery(robot) + " %");
+    Observations.excerpt(TraceText.first(tr, e -&gt; e.kind().equals("op_start") &amp;&amp; e.str("action").equals("CHARGE_AT") &amp;&amp; e.str("component").equals(atom), 3));
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.allOrdersDone()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 277</span></p><pre class="code"><code>@Then("every order is done")
+public void allOrdersDone() {
+    List&lt;String&gt; notDone = new ArrayList&lt;&gt;();
+    int done = 0;
+    for (AtomState o : w.atoms("Order")) {
+        if (o.marking().contains("DONE")) done++;
+        else notDone.add(w.element(o.name()) + " " + o.marking());
+    }
+    if (!notDone.isEmpty())
+        throw new ValidationFailure("Some orders are not done (BIP place DONE)", "every order in DONE", notDone.toString(),
+                TraceText.last(w.trace(), e -&gt; e.kind().equals("interaction") &amp;&amp; e.str("connector").matches(".*o_.*"), 10));
+    Observations.note(done + " order(s) in DONE");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.safety()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 546</span></p><pre class="code"><code>@Then("no safety violation is observed")
+public void safety() {
+    w.session();
+    if (!w.violations.isEmpty())
+        throw new ValidationFailure("Safety violations", "none (distance &gt;= 0.5 m, one robot per door, area capacity, one robot per charger)",
+                w.violations.size() + " violation(s), first: " + w.violations.get(0), w.violations.subList(0, Math.min(10, w.violations.size())));
+    Observations.note("checked on " + w.ticks + " ticks: minimum distance " + String.format(java.util.Locale.ROOT, "%.2f", w.minDistance) + " m, doors, areas, chargers");
+}</code></pre></div></details></div>
+<div class="codefile" data-feature="./assets/features/collect.feature"><div class="codefile-head"><span>features/collect.feature</span><a href="../../../v2/assets/features/collect.feature" download="">Download</a></div><pre class="code" data-sd="1"><code>Feature: Collecting and delivering an order
+  A robot accepts the order at its home position, reserves the goods and a cart,
+  attaches the cart, collects at the shelf, delivers to the drop area and brings the cart back.
+
+  Background:
+    Given a reference warehouse with 2 robots
+
+  Scenario: an order of 3 nuts is collected and delivered to DROP-N
+    Given the orders are:
+      | id   | product | quantity | drop   |
+      | ord1 | nuts    | 3        | DROP-N |
+    When the simulation runs to the end
+    Then the outcome is COMPLETED
+    And order ord1 is DONE
+    And 3 units of nuts have been delivered
+    And the total stock of nuts is 19 units
+    And robot rb1 goes through the places "IDLE, ORDERED, GOODS_RESERVED, CART_RESERVED, AT_CART, CART_ATTACHED, SHELF_RESERVED, AT_SHELF, COLLECTING, COLLECTED, LOADED, AREA_RESERVED, AT_DROP, UNLOADING, UNLOADED, AT_PARK, DETACHED, IDLE" in this order
+    And the BIP inventory equals the physical stock
+
+  Scenario: goods are physically missing, the order fails without corrupting the inventory
+    Given the orders are:
+      | id   | product | quantity | drop   |
+      | ord1 | bolts   | 2        | DROP-N |
+    And 15 units of bolts are physically missing on shelf S1
+    And 5 units of bolts are physically missing on shelf S6
+    When the simulation runs to the end
+    Then the outcome is COMPLETED
+    And order ord1 is FAILED
+    And robot rb1 reaches place GOODS_SHORT before place IDLE
+    And 0 units of bolts have been delivered
+
+  Scenario: a failed cart attach is reported to BIP, which retries
+    Given the next attach of robot rb1 fails
+    When the simulation runs to the end
+    Then the outcome is COMPLETED
+    And robot rb1 reaches place CART_FAILED before place CART_ATTACHED
+    And every order is done
+</code></pre></div><div class="stepdefs"><div class="sd-head"><h4>Step definitions</h4><span>22 steps, 22 defined, 13 Java methods</span><a href="../../../v2/steps.html">All step definitions</a></div><div class="table-scroll"><table class="sd"><thead><tr><th>Line</th><th>Step</th><th>Java step definition</th></tr></thead><tbody><tr><td class="sd-l">6</td><td class="sd-s"><b>Given</b> a reference warehouse with 2 robots</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:90</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">9</td><td class="sd-s"><b>Given</b> the orders are:</td><td class="sd-d"><code>@Given("the orders are:")</code><br><span class="sd-m">WarehouseSteps.orders()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:131</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">12</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:227</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">13</td><td class="sd-s"><b>Then</b> the outcome is COMPLETED</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">14</td><td class="sd-s"><b>And</b> order ord1 is DONE</td><td class="sd-d"><code>@Then("order {word} is {word}")</code><br><span class="sd-m">WarehouseSteps.orderIs()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:291</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">15</td><td class="sd-s"><b>And</b> 3 units of nuts have been delivered</td><td class="sd-d"><code>@Then("{int} units of {word} have been delivered")</code><br><span class="sd-m">WarehouseSteps.deliveredProduct()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:338</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">16</td><td class="sd-s"><b>And</b> the total stock of nuts is 19 units</td><td class="sd-d"><code>@Then("the total stock of {word} is {int} units")</code><br><span class="sd-m">WarehouseSteps.totalStock()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:319</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">17</td><td class="sd-s"><b>And</b> robot rb1 goes through the places "IDLE, ORDERED, GOODS_RESERVED, CART_RESERVED, AT_CART, CART_ATTACHED, SHELF_RESERVED, AT_SHELF, COLLECTING, COLLECTED, LOADED, AREA_RESERVED, AT_DROP, UNLOADING, UNLOADED, AT_PARK, DETACHED, IDLE" in this order</td><td class="sd-d"><code>@Then("robot {word} goes through the places {string} in this order")</code><br><span class="sd-m">WarehouseSteps.placesInOrder()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:413</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">18</td><td class="sd-s"><b>And</b> the BIP inventory equals the physical stock</td><td class="sd-d"><code>@Then("the BIP inventory equals the physical stock")</code><br><span class="sd-m">WarehouseSteps.inventory()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:371</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">21</td><td class="sd-s"><b>Given</b> the orders are:</td><td class="sd-d"><code>@Given("the orders are:")</code><br><span class="sd-m">WarehouseSteps.orders()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:131</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">24</td><td class="sd-s"><b>And</b> 15 units of bolts are physically missing on shelf S1</td><td class="sd-d"><code>@Given("{int} units of {word} are physically missing on shelf {word}")</code><br><span class="sd-m">WarehouseSteps.missingGoods()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:182</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">25</td><td class="sd-s"><b>And</b> 5 units of bolts are physically missing on shelf S6</td><td class="sd-d"><code>@Given("{int} units of {word} are physically missing on shelf {word}")</code><br><span class="sd-m">WarehouseSteps.missingGoods()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:182</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">26</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:227</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">27</td><td class="sd-s"><b>Then</b> the outcome is COMPLETED</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">28</td><td class="sd-s"><b>And</b> order ord1 is FAILED</td><td class="sd-d"><code>@Then("order {word} is {word}")</code><br><span class="sd-m">WarehouseSteps.orderIs()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:291</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">29</td><td class="sd-s"><b>And</b> robot rb1 reaches place GOODS_SHORT before place IDLE</td><td class="sd-d"><code>@Then("robot {word} reaches place {word} before place {word}")</code><br><span class="sd-m">WarehouseSteps.before()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:450</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">30</td><td class="sd-s"><b>And</b> 0 units of bolts have been delivered</td><td class="sd-d"><code>@Then("{int} units of {word} have been delivered")</code><br><span class="sd-m">WarehouseSteps.deliveredProduct()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:338</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">33</td><td class="sd-s"><b>Given</b> the next attach of robot rb1 fails</td><td class="sd-d"><code>@Given("the next attach of robot {word} fails")</code><br><span class="sd-m">WarehouseSteps.attachFails()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:195</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">34</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:227</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">35</td><td class="sd-s"><b>Then</b> the outcome is COMPLETED</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">36</td><td class="sd-s"><b>And</b> robot rb1 reaches place CART_FAILED before place CART_ATTACHED</td><td class="sd-d"><code>@Then("robot {word} reaches place {word} before place {word}")</code><br><span class="sd-m">WarehouseSteps.before()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:450</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">37</td><td class="sd-s"><b>And</b> every order is done</td><td class="sd-d"><code>@Then("every order is done")</code><br><span class="sd-m">WarehouseSteps.allOrdersDone()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:277</a> <span class="sd-o sd-builtin">built-in</span></td></tr></tbody></table></div><details open class="sd-code"><summary>Java code of the 13 methods</summary><div class="sd-meth"><p><b>WarehouseSteps.reference()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 90</span></p><pre class="code"><code>@Given("a reference warehouse with {int} robots")
+public void reference(int robots) {
+    w.requireNotStarted("choosing the scenario");
+    w.system = WarehouseScenarios.build(robots);
+    w.origin = "WarehouseScenarios.build(" + robots + ")";
+    Observations.note(describe());
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.orders()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 131</span></p><pre class="code"><code>@Given("the orders are:")
+public void orders(DataTable table) {
+    w.requireNotStarted("the orders");
+    List&lt;WarehouseSpec.OrderSpec&gt; l = new ArrayList&lt;&gt;();
+    int n = 0;
+    for (Map&lt;String, String&gt; row : table.asMaps()) {
+        WarehouseSpec.OrderSpec o = new WarehouseSpec.OrderSpec();
+        o.id = col(row, "id", "order");
+        if (o.id == null || o.id.isBlank()) o.id = "ord" + (++n);
+        o.product = col(row, "product");
+        String q = col(row, "quantity", "qty");
+        if (o.product == null || q == null || col(row, "drop", "area") == null)
+            throw new ValidationFailure("Order table without the required columns", "columns id, product, quantity, drop [, priority]", row.keySet().toString());
+        o.quantity = Integer.parseInt(q.trim());
+        o.dropArea = col(row, "drop", "area");
+        String p = col(row, "priority");
+        if (p != null &amp;&amp; !p.isBlank()) o.priority = Integer.parseInt(p.trim());
+        l.add(o);
+    }
+    w.system().warehouse.orders.clear();
+    w.system.warehouse.orders.addAll(l);
+    Observations.note(l.size() + " order(s): " + l.stream().map(o -&gt; o.id + "=" + o.quantity + " " + o.product + "-&gt;" + o.dropArea).toList());
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.runToEnd()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 227</span></p><pre class="code"><code>@When("the simulation runs to the end")
+public void runToEnd() throws Exception { runToEnd(w.defaultMaxTicks); }</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.outcome()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 245</span></p><pre class="code"><code>@Then("the outcome is {word}")
+public void outcome(String expected) {
+    SimulationSession s = w.session();
+    String actual = s.outcome().name();
+    if (!actual.equalsIgnoreCase(expected)) {
+        String why = s.deadlockReport() == null || s.deadlockReport().isBlank() ? "" : "\n" + s.deadlockReport().trim();
+        if (s.outcome() == SimulationSession.Outcome.RUNNING) why = " after " + w.ticks + " ticks (more ticks needed?)";
+        throw new ValidationFailure("Outcome of the simulation differs from the expected one", expected.toUpperCase(), actual + why,
+                TraceText.last(w.trace(), e -&gt; !e.kind().equals("robot_state"), 12));
+    }
+    Observations.note("outcome " + actual + " after " + w.ticks + " ticks");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.orderIs()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 291</span></p><pre class="code"><code>@Then("order {word} is {word}")
+public void orderIs(String id, String place) {
+    AtomState o = orderAtom(id);
+    if (!o.marking().contains(place.toUpperCase()))
+        throw new ValidationFailure("BIP place of order " + id, place.toUpperCase(), o.marking() + " (robot " + o.variables().get("robot") + ")",
+                TraceText.last(w.trace(), e -&gt; TraceText.concerns(e, o.name()), 8));
+    Observations.note(id + " (" + o.name() + ") in " + o.marking() + ", robot " + o.variables().get("robot"));
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.deliveredProduct()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 338</span></p><pre class="code"><code>@Then("{int} units of {word} have been delivered")
+public void deliveredProduct(int qty, String product) {
+    int n = 0;
+    List&lt;String&gt; orders = new ArrayList&lt;&gt;();
+    for (AtomState o : w.atoms("Order")) {
+        WarehouseSpec.OrderSpec spec = w.system().warehouse.order(w.element(o.name()));
+        if (spec == null || !product.equals(spec.product) || !o.marking().contains("DONE")) continue;
+        n += WarehouseWorld.i(o, "qty");
+        orders.add(spec.id + "=" + WarehouseWorld.i(o, "qty"));
+    }
+    if (n != qty)
+        throw new ValidationFailure("Quantity of " + product + " delivered (orders in DONE)", String.valueOf(qty), n + " " + orders,
+                TraceText.last(w.trace(), e -&gt; e.kind().equals("physical") &amp;&amp; e.str("what").contains("unload"), 8));
+    Observations.note(product + " delivered: " + n + " " + orders);
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.totalStock()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 319</span></p><pre class="code"><code>@Then("the total stock of {word} is {int} units")
+public void totalStock(String product, int qty) {
+    int bip = 0, phys = 0;
+    Map&lt;String, Integer&gt; byName = w.session().runtime().physicalStockByName();
+    List&lt;String&gt; detail = new ArrayList&lt;&gt;();
+    for (AtomState k : w.atoms("Stock")) {
+        String key = w.ids().slots.get(WarehouseWorld.i(k, "id"));
+        if (key == null || !key.endsWith("/" + product)) continue;
+        bip += WarehouseWorld.i(k, "stock");
+        phys += byName.getOrDefault(key, 0);
+        detail.add(key + "=" + WarehouseWorld.i(k, "stock"));
+    }
+    if (detail.isEmpty()) throw new ValidationFailure("Unknown product: " + product, "a product among " + w.system().warehouse.products(), product);
+    if (bip != qty || phys != qty)
+        throw new ValidationFailure("Total stock of " + product, qty + " units", "BIP " + bip + ", physical " + phys + " " + detail,
+                TraceText.last(w.trace(), e -&gt; e.kind().equals("physical") &amp;&amp; e.str("what").contains("/" + product), 8));
+    Observations.note(product + ": " + bip + " units " + detail);
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.placesInOrder()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 413</span></p><pre class="code"><code>@Then("robot {word} goes through the places {string} in this order")
+public void placesInOrder(String robot, String list) {
+    String atom = w.robotComponent(robot);
+    List&lt;String&gt; expected = new ArrayList&lt;&gt;();
+    for (String p : list.split("[,;]")) if (!p.isBlank()) expected.add(p.trim().toUpperCase());
+    List&lt;WarehouseTrace.Entry&gt; tr = w.trace();
+    List&lt;String&gt; visited = new ArrayList&lt;&gt;();
+    List&lt;long[]&gt; seqs = TraceText.placesEntered(tr, atom, visited);
+    // the initial place counts as visited first
+    List&lt;String&gt; seq = new ArrayList&lt;&gt;();
+    List&lt;Long&gt; at = new ArrayList&lt;&gt;();
+    seq.add(initialPlace(tr, atom));
+    at.add(0L);
+    for (int i = 0; i &lt; visited.size(); i++) { seq.add(visited.get(i)); at.add(seqs.get(i)[0]); }
+    int k = 0;
+    long lastSeq = 0;
+    for (int i = 0; i &lt; seq.size() &amp;&amp; k &lt; expected.size(); i++)
+        if (seq.get(i).equals(expected.get(k))) { k++; lastSeq = at.get(i); }
+    if (k &lt; expected.size())
+        throw new ValidationFailure("Order of the BIP places of " + robot + ": \"" + expected.get(k) + "\" is not reached after \"" + (k == 0 ? "start" : expected.get(k - 1)) + "\"",
+                String.join(" -&gt; ", expected), compress(seq), TraceText.around(tr, lastSeq, e -&gt; e.kind().equals("interaction") &amp;&amp; TraceText.concerns(e, atom), 2, 6));
+    Observations.note(robot + ": " + String.join(" -&gt; ", expected) + " respected (" + seq.size() + " places entered)");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.inventory()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 371</span></p><pre class="code"><code>@Then("the BIP inventory equals the physical stock")
+public void inventory() {
+    Map&lt;Integer, Integer&gt; phys = w.session().runtime().physicalStock();
+    List&lt;String&gt; bad = new ArrayList&lt;&gt;();
+    int collected = 0;
+    for (AtomState k : w.atoms("Stock")) {
+        int stock = WarehouseWorld.i(k, "stock"), res = WarehouseWorld.i(k, "reserved"), id = WarehouseWorld.i(k, "id");
+        String key = w.ids().slots.get(id);
+        if (res != 0) bad.add(key + " still reserved " + res);
+        if (stock &lt; 0) bad.add(key + " negative stock " + stock);
+        Integer p = phys.get(id);
+        if (p == null || p != stock) bad.add(key + " BIP " + stock + " != physical " + p);
+        collected += WarehouseWorld.i(k, "collected");
+    }
+    int ordered = 0;
+    for (AtomState o : w.atoms("Order")) if (o.marking().contains("DONE")) ordered += WarehouseWorld.i(o, "qty");
+    int deliveredBip = w.atoms("Robot").stream().mapToInt(r -&gt; WarehouseWorld.i(r, "delivered")).sum();
+    int deliveredRt = w.session().runtime().delivered().values().stream().mapToInt(Integer::intValue).sum();
+    if (ordered != deliveredBip) bad.add("quantities of DONE orders " + ordered + " != BIP deliveries " + deliveredBip);
+    if (deliveredBip != deliveredRt) bad.add("BIP deliveries " + deliveredBip + " != runtime deliveries " + deliveredRt);
+    if (collected != deliveredBip) bad.add("collected " + collected + " != delivered " + deliveredBip);
+    if (!bad.isEmpty()) throw new ValidationFailure("Inconsistent inventory", "BIP stock = physical stock, no reservation left, collected = delivered", String.join("; ", bad));
+    Observations.note(phys.size() + " consistent slots; collected " + collected + " = delivered " + deliveredBip + " = DONE orders " + ordered);
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.missingGoods()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 182</span></p><pre class="code"><code>@Given("{int} units of {word} are physically missing on shelf {word}")
+public void missingGoods(int n, String product, String shelf) {
+    w.requireNotStarted("the physical stock");
+    String key = shelf + "/" + product;
+    w.afterOpen.add(s -&gt; {
+        Integer slot = null;
+        for (var e : s.runtime().ids().slots.entrySet()) if (e.getValue().equals(key)) slot = e.getKey();
+        if (slot == null) throw new ValidationFailure("Unknown stock slot", "a slot among " + s.runtime().ids().slots.values(), key);
+        s.runtime().removeGoods(slot, n);
+    });
+    Observations.note(n + " unit(s) of " + key + " physically removed (the BIP bookkeeping does not know until the collect)");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.before()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 450</span></p><pre class="code"><code>@Then("robot {word} reaches place {word} before place {word}")
+public void before(String robot, String first, String second) {
+    String atom = w.robotComponent(robot);
+    List&lt;WarehouseTrace.Entry&gt; tr = w.trace();
+    List&lt;String&gt; visited = new ArrayList&lt;&gt;();
+    List&lt;long[]&gt; seqs = TraceText.placesEntered(tr, atom, visited);
+    int a = visited.indexOf(first.toUpperCase()), b = visited.indexOf(second.toUpperCase());
+    if (a &lt; 0 || (b &gt;= 0 &amp;&amp; b &lt; a)) {
+        long s = b &gt;= 0 ? seqs.get(b)[0] : (a &gt;= 0 ? seqs.get(a)[0] : 0);
+        throw new ValidationFailure(robot + " must reach " + first + " before " + second, first + " then " + second,
+                (a &lt; 0 ? first + " never reached" : first + " at entry " + (a + 1)) + ", " + (b &lt; 0 ? second + " never reached" : second + " at entry " + (b + 1)) + ": "
+                        + compress(visited),
+                TraceText.around(tr, s, e -&gt; e.kind().equals("interaction") &amp;&amp; TraceText.concerns(e, atom), 4, 3));
+    }
+    Observations.note(robot + ": " + first + " (entry " + (a + 1) + ") before " + second + (b &lt; 0 ? " (never reached)" : " (entry " + (b + 1) + ")"));
+    Observations.excerpt(TraceText.around(tr, seqs.get(a)[0], e -&gt; e.kind().equals("interaction") &amp;&amp; TraceText.concerns(e, atom), 1, 1));
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.attachFails()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 195</span></p><pre class="code"><code>@Given("the next attach of robot {word} fails")
+public void attachFails(String robot) {
+    w.requireNotStarted("the fault injection");
+    w.robot(robot);
+    w.afterOpen.add(s -&gt; s.runtime().failNextAttach(robot));
+    Observations.note("the next ATTACH_CART of " + robot + " will fail");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.allOrdersDone()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 277</span></p><pre class="code"><code>@Then("every order is done")
+public void allOrdersDone() {
+    List&lt;String&gt; notDone = new ArrayList&lt;&gt;();
+    int done = 0;
+    for (AtomState o : w.atoms("Order")) {
+        if (o.marking().contains("DONE")) done++;
+        else notDone.add(w.element(o.name()) + " " + o.marking());
+    }
+    if (!notDone.isEmpty())
+        throw new ValidationFailure("Some orders are not done (BIP place DONE)", "every order in DONE", notDone.toString(),
+                TraceText.last(w.trace(), e -&gt; e.kind().equals("interaction") &amp;&amp; e.str("connector").matches(".*o_.*"), 10));
+    Observations.note(done + " order(s) in DONE");
+}</code></pre></div></details></div>
+<div class="codefile" data-feature="./assets/features/custom_steps.feature"><div class="codefile-head"><span>features/custom_steps.feature</span><a href="../../../v2/assets/features/custom_steps.feature" download="">Download</a></div><pre class="code" data-sd="1"><code>Feature: Steps written by students
+  The steps of this file are defined in features/steps/CustomSteps.java, a Java class
+  of the project. It is compiled and loaded each time the scenarios are validated.
+
+  Scenario: every robot keeps some battery and visits a charger at most a few times
+    Given a reference warehouse with 2 robots
+    When the simulation runs to the end
+    Then the outcome is COMPLETED
+    And every robot ends with at least 20 % battery
+    And robot rb1 charged at most 5 times
+    And robot rb2 completed at least 1 mission
+</code></pre></div><div class="stepdefs"><div class="sd-head"><h4>Step definitions</h4><span>6 steps, 6 defined, 6 Java methods</span><a href="../../../v2/steps.html">All step definitions</a></div><div class="table-scroll"><table class="sd"><thead><tr><th>Line</th><th>Step</th><th>Java step definition</th></tr></thead><tbody><tr><td class="sd-l">6</td><td class="sd-s"><b>Given</b> a reference warehouse with 2 robots</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:90</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">7</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:227</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">8</td><td class="sd-s"><b>Then</b> the outcome is COMPLETED</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">9</td><td class="sd-s"><b>And</b> every robot ends with at least 20 % battery</td><td class="sd-d"><code>@Then("every robot ends with at least {int} % battery")</code><br><span class="sd-m">CustomSteps.minimumBattery()</span> <a href="../../../v2/assets/steps/CustomSteps.java" target="_blank" rel="noopener">CustomSteps.java:17</a> <span class="sd-o sd-project">project</span></td></tr>
+<tr><td class="sd-l">10</td><td class="sd-s"><b>And</b> robot rb1 charged at most 5 times</td><td class="sd-d"><code>@Then("robot {word} charged at most {int} times")</code><br><span class="sd-m">CustomSteps.chargedAtMost()</span> <a href="../../../v2/assets/steps/CustomSteps.java" target="_blank" rel="noopener">CustomSteps.java:27</a> <span class="sd-o sd-project">project</span></td></tr>
+<tr><td class="sd-l">11</td><td class="sd-s"><b>And</b> robot rb2 completed at least 1 mission</td><td class="sd-d"><code>@Then("robot {word} completed at least {int} mission(s)")</code><br><span class="sd-m">CustomSteps.missions()</span> <a href="../../../v2/assets/steps/CustomSteps.java" target="_blank" rel="noopener">CustomSteps.java:35</a> <span class="sd-o sd-project">project</span></td></tr></tbody></table></div><details open class="sd-code"><summary>Java code of the 6 methods</summary><div class="sd-meth"><p><b>WarehouseSteps.reference()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 90</span></p><pre class="code"><code>@Given("a reference warehouse with {int} robots")
+public void reference(int robots) {
+    w.requireNotStarted("choosing the scenario");
+    w.system = WarehouseScenarios.build(robots);
+    w.origin = "WarehouseScenarios.build(" + robots + ")";
+    Observations.note(describe());
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.runToEnd()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 227</span></p><pre class="code"><code>@When("the simulation runs to the end")
+public void runToEnd() throws Exception { runToEnd(w.defaultMaxTicks); }</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.outcome()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 245</span></p><pre class="code"><code>@Then("the outcome is {word}")
+public void outcome(String expected) {
+    SimulationSession s = w.session();
+    String actual = s.outcome().name();
+    if (!actual.equalsIgnoreCase(expected)) {
+        String why = s.deadlockReport() == null || s.deadlockReport().isBlank() ? "" : "\n" + s.deadlockReport().trim();
+        if (s.outcome() == SimulationSession.Outcome.RUNNING) why = " after " + w.ticks + " ticks (more ticks needed?)";
+        throw new ValidationFailure("Outcome of the simulation differs from the expected one", expected.toUpperCase(), actual + why,
+                TraceText.last(w.trace(), e -&gt; !e.kind().equals("robot_state"), 12));
+    }
+    Observations.note("outcome " + actual + " after " + w.ticks + " ticks");
+}</code></pre></div>
+<div class="sd-meth"><p><b>CustomSteps.minimumBattery()</b> <span class="muted">step of the example projects (features/steps/), CustomSteps.java line 17</span></p><pre class="code"><code>@Then("every robot ends with at least {int} % battery")
+public void minimumBattery(int min) {
+    Warehouse w = Warehouse.current();
+    for (String robot : w.robotIds()) {
+        int battery = w.battery(robot);
+        Warehouse.check(battery &gt;= min, "Final battery of " + robot, "&gt;= " + min + " %", battery + " %");
+        Warehouse.note(robot + ": " + battery + " %");
+    }
+}</code></pre></div>
+<div class="sd-meth"><p><b>CustomSteps.chargedAtMost()</b> <span class="muted">step of the example projects (features/steps/), CustomSteps.java line 27</span></p><pre class="code"><code>@Then("robot {word} charged at most {int} times")
+public void chargedAtMost(String robot, int max) {
+    Warehouse w = Warehouse.current();
+    long n = w.placesEntered(robot).stream().filter(p -&gt; p.equals("CHARGING")).count();
+    Warehouse.check(n &lt;= max, "Charging sessions of " + robot, "&lt;= " + max, String.valueOf(n), w.traceAbout(robot, 6));
+    Warehouse.note(robot + " charged " + n + " time(s)");
+}</code></pre></div>
+<div class="sd-meth"><p><b>CustomSteps.missions()</b> <span class="muted">step of the example projects (features/steps/), CustomSteps.java line 35</span></p><pre class="code"><code>@Then("robot {word} completed at least {int} mission(s)")
+public void missions(String robot, int min) {
+    Warehouse w = Warehouse.current();
+    AtomState a = w.robotAtom(robot);
+    int missions = Warehouse.intVar(a, "missions");
+    Warehouse.check(missions &gt;= min, "Missions of " + robot, "&gt;= " + min, String.valueOf(missions));
+    Warehouse.note(robot + ": " + missions + " mission(s), " + Warehouse.intVar(a, "delivered") + " unit(s) delivered");
+}</code></pre></div></details></div>
+<div class="codefile" data-feature="./assets/features/deadlock.feature"><div class="codefile-head"><span>features/deadlock.feature</span><a href="../../../v2/assets/features/deadlock.feature" download="">Download</a></div><pre class="code" data-sd="1"><code>Feature: Detecting blocked executions
+  The generated BIP model is edited by hand: no drop area accepts a robot.
+  A loaded robot can therefore never deliver.
+
+  Scenario: a single robot: deadlock, explained
+    Given a reference warehouse with 1 robots
+    And the drop areas accept no robot in the BIP model
+    When the simulation runs to the end
+    Then the outcome is DEADLOCK
+    And the stall report mentions "rb1 in [LOADED]"
+
+  Scenario: two robots: BIP still acts but nothing progresses (STALLED)
+    Given a reference warehouse with 2 robots
+    And the drop areas accept no robot in the BIP model
+    And the stall timeout is 600 seconds
+    When the simulation runs to the end
+    Then the outcome is STALLED
+    And the stall report mentions "no order, cart or stock change"
+</code></pre></div><div class="stepdefs"><div class="sd-head"><h4>Step definitions</h4><span>11 steps, 11 defined, 6 Java methods</span><a href="../../../v2/steps.html">All step definitions</a></div><div class="table-scroll"><table class="sd"><thead><tr><th>Line</th><th>Step</th><th>Java step definition</th></tr></thead><tbody><tr><td class="sd-l">6</td><td class="sd-s"><b>Given</b> a reference warehouse with 1 robots</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:90</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">7</td><td class="sd-s"><b>And</b> the drop areas accept no robot in the BIP model</td><td class="sd-d"><code>@Given("the drop areas accept no robot in the BIP model")</code><br><span class="sd-m">WarehouseSteps.noDropCapacityInBip()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:203</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">8</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:227</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">9</td><td class="sd-s"><b>Then</b> the outcome is DEADLOCK</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">10</td><td class="sd-s"><b>And</b> the stall report mentions "rb1 in [LOADED]"</td><td class="sd-d"><code>@Then("the stall report mentions {string}")</code><br><span class="sd-m">WarehouseSteps.reportMentions()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:258</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">13</td><td class="sd-s"><b>Given</b> a reference warehouse with 2 robots</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:90</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">14</td><td class="sd-s"><b>And</b> the drop areas accept no robot in the BIP model</td><td class="sd-d"><code>@Given("the drop areas accept no robot in the BIP model")</code><br><span class="sd-m">WarehouseSteps.noDropCapacityInBip()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:203</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">15</td><td class="sd-s"><b>And</b> the stall timeout is 600 seconds</td><td class="sd-d"><code>@Given("the stall timeout is {int} seconds")</code><br><span class="sd-m">WarehouseSteps.stall()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:211</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">16</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:227</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">17</td><td class="sd-s"><b>Then</b> the outcome is STALLED</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">18</td><td class="sd-s"><b>And</b> the stall report mentions "no order, cart or stock change"</td><td class="sd-d"><code>@Then("the stall report mentions {string}")</code><br><span class="sd-m">WarehouseSteps.reportMentions()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:258</a> <span class="sd-o sd-builtin">built-in</span></td></tr></tbody></table></div><details open class="sd-code"><summary>Java code of the 6 methods</summary><div class="sd-meth"><p><b>WarehouseSteps.reference()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 90</span></p><pre class="code"><code>@Given("a reference warehouse with {int} robots")
+public void reference(int robots) {
+    w.requireNotStarted("choosing the scenario");
+    w.system = WarehouseScenarios.build(robots);
+    w.origin = "WarehouseScenarios.build(" + robots + ")";
+    Observations.note(describe());
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.noDropCapacityInBip()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 203</span></p><pre class="code"><code>@Given("the drop areas accept no robot in the BIP model")
+public void noDropCapacityInBip() {
+    w.requireNotStarted("the edit of the BIP model");
+    w.bipPatches.add(t -&gt; t.replaceAll("(component Area a_DROP\\w*\\(\\d+, \\d+, \\d+, )\\d+\\)", "$10)"));
+    w.patchDescriptions.add("capacity 0 for every Area a_DROP* component of the generated .bip");
+    Observations.note("the generated .bip will be edited: capacity 0 for the drop areas (hand-edited model)");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.runToEnd()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 227</span></p><pre class="code"><code>@When("the simulation runs to the end")
+public void runToEnd() throws Exception { runToEnd(w.defaultMaxTicks); }</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.outcome()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 245</span></p><pre class="code"><code>@Then("the outcome is {word}")
+public void outcome(String expected) {
+    SimulationSession s = w.session();
+    String actual = s.outcome().name();
+    if (!actual.equalsIgnoreCase(expected)) {
+        String why = s.deadlockReport() == null || s.deadlockReport().isBlank() ? "" : "\n" + s.deadlockReport().trim();
+        if (s.outcome() == SimulationSession.Outcome.RUNNING) why = " after " + w.ticks + " ticks (more ticks needed?)";
+        throw new ValidationFailure("Outcome of the simulation differs from the expected one", expected.toUpperCase(), actual + why,
+                TraceText.last(w.trace(), e -&gt; !e.kind().equals("robot_state"), 12));
+    }
+    Observations.note("outcome " + actual + " after " + w.ticks + " ticks");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.reportMentions()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 258</span></p><pre class="code"><code>@Then("the stall report mentions {string}")
+public void reportMentions(String text) {
+    String r = w.session().deadlockReport() == null ? "" : w.session().deadlockReport();
+    if (!r.contains(text)) throw new ValidationFailure("The stall report does not contain the expected text", "\"" + text + "\"", r.isBlank() ? "(empty report)" : r.trim());
+    Observations.note(r.trim().lines().limit(3).reduce((a, b) -&gt; a + " | " + b).orElse(""));
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.stall()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 211</span></p><pre class="code"><code>@Given("the stall timeout is {int} seconds")
+public void stall(int seconds) {
+    w.requireNotStarted("the stall timeout");
+    w.stallSeconds = (long) seconds;
+    Observations.note("STALLED after " + seconds + " s without any order, cart or stock change");
+}</code></pre></div></details></div>
+<div class="codefile" data-feature="./assets/features/doors.feature"><div class="codefile-head"><span>features/doors.feature</span><a href="../../../v2/assets/features/doors.feature" download="">Download</a></div><pre class="code" data-sd="1"><code>Feature: Mutual exclusion on doors and carts
+  A door is requested (DoorRequest), opened, granted to a single robot (CROSSING),
+  then closed after the crossing. The check runs on every simulation tick
+  and on the trace of BIP interactions.
+
+  Scenario: four robots cross the doors without ever sharing them
+    Given a reference warehouse with 4 robots
+    When the simulation runs to the end
+    Then the outcome is COMPLETED
+    And at least 4 door crossings happened
+    And no door is ever granted to two robots at the same time
+    And no safety violation is observed
+
+  Scenario: shared carts stay under mutual exclusion
+    Given a reference warehouse with 4 robots, 2 carts and 6 orders
+    When the simulation runs to the end
+    Then the outcome is COMPLETED
+    And every order is done
+    And no safety violation is observed
+    And the BIP inventory equals the physical stock
+</code></pre></div><div class="stepdefs"><div class="sd-head"><h4>Step definitions</h4><span>12 steps, 12 defined, 9 Java methods</span><a href="../../../v2/steps.html">All step definitions</a></div><div class="table-scroll"><table class="sd"><thead><tr><th>Line</th><th>Step</th><th>Java step definition</th></tr></thead><tbody><tr><td class="sd-l">7</td><td class="sd-s"><b>Given</b> a reference warehouse with 4 robots</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:90</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">8</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:227</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">9</td><td class="sd-s"><b>Then</b> the outcome is COMPLETED</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">10</td><td class="sd-s"><b>And</b> at least 4 door crossings happened</td><td class="sd-d"><code>@Then("at least {int} door crossings happened")</code><br><span class="sd-m">WarehouseSteps.crossings()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:537</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">11</td><td class="sd-s"><b>And</b> no door is ever granted to two robots at the same time</td><td class="sd-d"><code>@Then("no door is ever granted to two robots at the same time")</code><br><span class="sd-m">WarehouseSteps.doorExclusion()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:510</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">12</td><td class="sd-s"><b>And</b> no safety violation is observed</td><td class="sd-d"><code>@Then("no safety violation is observed")</code><br><span class="sd-m">WarehouseSteps.safety()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:546</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">15</td><td class="sd-s"><b>Given</b> a reference warehouse with 4 robots, 2 carts and 6 orders</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots, {int} carts and {int} orders")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:98</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">16</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:227</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">17</td><td class="sd-s"><b>Then</b> the outcome is COMPLETED</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">18</td><td class="sd-s"><b>And</b> every order is done</td><td class="sd-d"><code>@Then("every order is done")</code><br><span class="sd-m">WarehouseSteps.allOrdersDone()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:277</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">19</td><td class="sd-s"><b>And</b> no safety violation is observed</td><td class="sd-d"><code>@Then("no safety violation is observed")</code><br><span class="sd-m">WarehouseSteps.safety()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:546</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">20</td><td class="sd-s"><b>And</b> the BIP inventory equals the physical stock</td><td class="sd-d"><code>@Then("the BIP inventory equals the physical stock")</code><br><span class="sd-m">WarehouseSteps.inventory()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:371</a> <span class="sd-o sd-builtin">built-in</span></td></tr></tbody></table></div><details open class="sd-code"><summary>Java code of the 9 methods</summary><div class="sd-meth"><p><b>WarehouseSteps.reference()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 90</span></p><pre class="code"><code>@Given("a reference warehouse with {int} robots")
+public void reference(int robots) {
+    w.requireNotStarted("choosing the scenario");
+    w.system = WarehouseScenarios.build(robots);
+    w.origin = "WarehouseScenarios.build(" + robots + ")";
+    Observations.note(describe());
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.runToEnd()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 227</span></p><pre class="code"><code>@When("the simulation runs to the end")
+public void runToEnd() throws Exception { runToEnd(w.defaultMaxTicks); }</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.outcome()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 245</span></p><pre class="code"><code>@Then("the outcome is {word}")
+public void outcome(String expected) {
+    SimulationSession s = w.session();
+    String actual = s.outcome().name();
+    if (!actual.equalsIgnoreCase(expected)) {
+        String why = s.deadlockReport() == null || s.deadlockReport().isBlank() ? "" : "\n" + s.deadlockReport().trim();
+        if (s.outcome() == SimulationSession.Outcome.RUNNING) why = " after " + w.ticks + " ticks (more ticks needed?)";
+        throw new ValidationFailure("Outcome of the simulation differs from the expected one", expected.toUpperCase(), actual + why,
+                TraceText.last(w.trace(), e -&gt; !e.kind().equals("robot_state"), 12));
+    }
+    Observations.note("outcome " + actual + " after " + w.ticks + " ticks");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.crossings()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 537</span></p><pre class="code"><code>@Then("at least {int} door crossings happened")
+public void crossings(int min) {
+    w.session();
+    int n = w.doorCrossings.values().stream().mapToInt(Integer::intValue).sum();
+    if (n &lt; min) throw new ValidationFailure("Door crossings (Door -&gt; CROSSING)", "&gt;= " + min, n + " " + w.doorCrossings);
+    Observations.note(n + " crossing(s) " + w.doorCrossings);
+    Observations.excerpt(TraceText.first(w.trace(), e -&gt; e.kind().equals("interaction") &amp;&amp; e.str("connector").contains("door"), 6));
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.doorExclusion()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 510</span></p><pre class="code"><code>@Then("no door is ever granted to two robots at the same time")
+public void doorExclusion() {
+    w.session();
+    List&lt;String&gt; v = w.violations.stream().filter(s -&gt; s.contains("door")).toList();
+    // BIP side: a door enters CROSSING and leaves it before the next grant
+    List&lt;String&gt; bip = new ArrayList&lt;&gt;();
+    Map&lt;String, String&gt; holder = new LinkedHashMap&lt;&gt;();
+    for (WarehouseTrace.Entry e : w.trace()) {
+        if (!e.kind().equals("interaction") || !(e.data().get("transitions") instanceof List&lt;?&gt; l)) continue;
+        String robot = null, door = null, to = null, from = null;
+        for (Object o : l)
+            if (o instanceof Map&lt;?, ?&gt; t) {
+                if ("Door".equals(t.get("type"))) { door = String.valueOf(t.get("atom")); to = String.valueOf(t.get("to")); from = String.valueOf(t.get("from")); }
+                if ("Robot".equals(t.get("type"))) robot = String.valueOf(t.get("atom"));
+            }
+        if (door == null) continue;
+        if ("CROSSING".equals(to) &amp;&amp; !"CROSSING".equals(from)) {
+            if (holder.containsKey(door)) bip.add(TraceText.line(e) + " while " + holder.get(door) + " holds it");
+            holder.put(door, robot);
+        } else if (!"CROSSING".equals(to)) holder.remove(door);
+    }
+    if (!v.isEmpty() || !bip.isEmpty())
+        throw new ValidationFailure("Mutual exclusion on doors violated", "at most one robot per door", v.size() + " runtime violation(s), " + bip.size() + " in the BIP trace",
+                new ArrayList&lt;&gt;(v.isEmpty() ? bip : v.subList(0, Math.min(8, v.size()))));
+    Observations.note("doors crossed: " + (w.doorCrossings.isEmpty() ? "none" : w.doorCrossings) + "; never two holders (checked on every tick and in the BIP trace)");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.safety()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 546</span></p><pre class="code"><code>@Then("no safety violation is observed")
+public void safety() {
+    w.session();
+    if (!w.violations.isEmpty())
+        throw new ValidationFailure("Safety violations", "none (distance &gt;= 0.5 m, one robot per door, area capacity, one robot per charger)",
+                w.violations.size() + " violation(s), first: " + w.violations.get(0), w.violations.subList(0, Math.min(10, w.violations.size())));
+    Observations.note("checked on " + w.ticks + " ticks: minimum distance " + String.format(java.util.Locale.ROOT, "%.2f", w.minDistance) + " m, doors, areas, chargers");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.reference()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 98</span></p><pre class="code"><code>@Given("a reference warehouse with {int} robots, {int} carts and {int} orders")
+public void reference(int robots, int carts, int orders) {
+    w.requireNotStarted("choosing the scenario");
+    w.system = WarehouseScenarios.build(robots, carts, orders);
+    w.origin = "WarehouseScenarios.build(" + robots + ", " + carts + ", " + orders + ")";
+    Observations.note(describe());
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.allOrdersDone()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 277</span></p><pre class="code"><code>@Then("every order is done")
+public void allOrdersDone() {
+    List&lt;String&gt; notDone = new ArrayList&lt;&gt;();
+    int done = 0;
+    for (AtomState o : w.atoms("Order")) {
+        if (o.marking().contains("DONE")) done++;
+        else notDone.add(w.element(o.name()) + " " + o.marking());
+    }
+    if (!notDone.isEmpty())
+        throw new ValidationFailure("Some orders are not done (BIP place DONE)", "every order in DONE", notDone.toString(),
+                TraceText.last(w.trace(), e -&gt; e.kind().equals("interaction") &amp;&amp; e.str("connector").matches(".*o_.*"), 10));
+    Observations.note(done + " order(s) in DONE");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.inventory()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 371</span></p><pre class="code"><code>@Then("the BIP inventory equals the physical stock")
+public void inventory() {
+    Map&lt;Integer, Integer&gt; phys = w.session().runtime().physicalStock();
+    List&lt;String&gt; bad = new ArrayList&lt;&gt;();
+    int collected = 0;
+    for (AtomState k : w.atoms("Stock")) {
+        int stock = WarehouseWorld.i(k, "stock"), res = WarehouseWorld.i(k, "reserved"), id = WarehouseWorld.i(k, "id");
+        String key = w.ids().slots.get(id);
+        if (res != 0) bad.add(key + " still reserved " + res);
+        if (stock &lt; 0) bad.add(key + " negative stock " + stock);
+        Integer p = phys.get(id);
+        if (p == null || p != stock) bad.add(key + " BIP " + stock + " != physical " + p);
+        collected += WarehouseWorld.i(k, "collected");
+    }
+    int ordered = 0;
+    for (AtomState o : w.atoms("Order")) if (o.marking().contains("DONE")) ordered += WarehouseWorld.i(o, "qty");
+    int deliveredBip = w.atoms("Robot").stream().mapToInt(r -&gt; WarehouseWorld.i(r, "delivered")).sum();
+    int deliveredRt = w.session().runtime().delivered().values().stream().mapToInt(Integer::intValue).sum();
+    if (ordered != deliveredBip) bad.add("quantities of DONE orders " + ordered + " != BIP deliveries " + deliveredBip);
+    if (deliveredBip != deliveredRt) bad.add("BIP deliveries " + deliveredBip + " != runtime deliveries " + deliveredRt);
+    if (collected != deliveredBip) bad.add("collected " + collected + " != delivered " + deliveredBip);
+    if (!bad.isEmpty()) throw new ValidationFailure("Inconsistent inventory", "BIP stock = physical stock, no reservation left, collected = delivered", String.join("; ", bad));
+    Observations.note(phys.size() + " consistent slots; collected " + collected + " = delivered " + deliveredBip + " = DONE orders " + ordered);
+}</code></pre></div></details></div>
+<div class="codefile" data-feature="./assets/features/fleet.feature"><div class="codefile-head"><span>features/fleet.feature</span><a href="../../../v2/assets/features/fleet.feature" download="">Download</a></div><pre class="code" data-sd="1"><code>Feature: Scaling the fleet
+  The same warehouse with 2, 4, 6 and 8 robots: every order is delivered,
+  without a safety violation, and the BIP inventory stays equal to the physical stock.
+
+  Scenario Outline: &lt;robots&gt; robots deliver all their orders
+    Given a reference warehouse with &lt;robots&gt; robots
+    When the simulation runs to the end within &lt;ticks&gt; ticks
+    Then the outcome is COMPLETED
+    And every order is done
+    And &lt;units&gt; units have been delivered in total
+    And no safety violation is observed
+    And the BIP inventory equals the physical stock
+
+    Examples: small fleets
+      | robots | ticks | units |
+      | 2      | 12000 | 14    |
+      | 4      | 12000 | 28    |
+
+    @long
+    Examples: large fleets
+      | robots | ticks | units |
+      | 6      | 12000 | 42    |
+      | 8      | 15000 | 56    |
+</code></pre></div><div class="stepdefs"><div class="sd-head"><h4>Step definitions</h4><span>7 steps, 7 defined, 7 Java methods</span><a href="../../../v2/steps.html">All step definitions</a></div><div class="table-scroll"><table class="sd"><thead><tr><th>Line</th><th>Step</th><th>Java step definition</th></tr></thead><tbody><tr><td class="sd-l">6</td><td class="sd-s"><b>Given</b> a reference warehouse with &lt;robots&gt; robots</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:90</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">7</td><td class="sd-s"><b>When</b> the simulation runs to the end within &lt;ticks&gt; ticks</td><td class="sd-d"><code>@When("the simulation runs to the end within {int} ticks")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:230</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">8</td><td class="sd-s"><b>Then</b> the outcome is COMPLETED</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">9</td><td class="sd-s"><b>And</b> every order is done</td><td class="sd-d"><code>@Then("every order is done")</code><br><span class="sd-m">WarehouseSteps.allOrdersDone()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:277</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">10</td><td class="sd-s"><b>And</b> &lt;units&gt; units have been delivered in total</td><td class="sd-d"><code>@Then("{int} units have been delivered in total")</code><br><span class="sd-m">WarehouseSteps.deliveredTotal()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:354</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">11</td><td class="sd-s"><b>And</b> no safety violation is observed</td><td class="sd-d"><code>@Then("no safety violation is observed")</code><br><span class="sd-m">WarehouseSteps.safety()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:546</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">12</td><td class="sd-s"><b>And</b> the BIP inventory equals the physical stock</td><td class="sd-d"><code>@Then("the BIP inventory equals the physical stock")</code><br><span class="sd-m">WarehouseSteps.inventory()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:371</a> <span class="sd-o sd-builtin">built-in</span></td></tr></tbody></table></div><details open class="sd-code"><summary>Java code of the 7 methods</summary><div class="sd-meth"><p><b>WarehouseSteps.reference()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 90</span></p><pre class="code"><code>@Given("a reference warehouse with {int} robots")
+public void reference(int robots) {
+    w.requireNotStarted("choosing the scenario");
+    w.system = WarehouseScenarios.build(robots);
+    w.origin = "WarehouseScenarios.build(" + robots + ")";
+    Observations.note(describe());
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.runToEnd()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 230</span></p><pre class="code"><code>@When("the simulation runs to the end within {int} ticks")
+public void runToEnd(int max) throws Exception {
+    long n = w.run(max, true);
+    SimulationSession s = w.session;
+    Observations.note(n + " ticks of 100 ms (" + n / 10 + " s simulated), " + s.engine().stepCount() + " BIP interactions, outcome " + s.outcome());
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.outcome()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 245</span></p><pre class="code"><code>@Then("the outcome is {word}")
+public void outcome(String expected) {
+    SimulationSession s = w.session();
+    String actual = s.outcome().name();
+    if (!actual.equalsIgnoreCase(expected)) {
+        String why = s.deadlockReport() == null || s.deadlockReport().isBlank() ? "" : "\n" + s.deadlockReport().trim();
+        if (s.outcome() == SimulationSession.Outcome.RUNNING) why = " after " + w.ticks + " ticks (more ticks needed?)";
+        throw new ValidationFailure("Outcome of the simulation differs from the expected one", expected.toUpperCase(), actual + why,
+                TraceText.last(w.trace(), e -&gt; !e.kind().equals("robot_state"), 12));
+    }
+    Observations.note("outcome " + actual + " after " + w.ticks + " ticks");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.allOrdersDone()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 277</span></p><pre class="code"><code>@Then("every order is done")
+public void allOrdersDone() {
+    List&lt;String&gt; notDone = new ArrayList&lt;&gt;();
+    int done = 0;
+    for (AtomState o : w.atoms("Order")) {
+        if (o.marking().contains("DONE")) done++;
+        else notDone.add(w.element(o.name()) + " " + o.marking());
+    }
+    if (!notDone.isEmpty())
+        throw new ValidationFailure("Some orders are not done (BIP place DONE)", "every order in DONE", notDone.toString(),
+                TraceText.last(w.trace(), e -&gt; e.kind().equals("interaction") &amp;&amp; e.str("connector").matches(".*o_.*"), 10));
+    Observations.note(done + " order(s) in DONE");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.deliveredTotal()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 354</span></p><pre class="code"><code>@Then("{int} units have been delivered in total")
+public void deliveredTotal(int qty) {
+    int bip = w.atoms("Robot").stream().mapToInt(r -&gt; WarehouseWorld.i(r, "delivered")).sum();
+    int rt = w.session().runtime().delivered().values().stream().mapToInt(Integer::intValue).sum();
+    if (bip != qty || rt != qty)
+        throw new ValidationFailure("Units delivered in total", qty + " (BIP and runtime)", "BIP " + bip + ", runtime " + rt + " " + w.session().runtime().delivered());
+    Observations.note("delivered: BIP " + bip + ", runtime " + rt + " per area " + w.session().runtime().delivered());
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.safety()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 546</span></p><pre class="code"><code>@Then("no safety violation is observed")
+public void safety() {
+    w.session();
+    if (!w.violations.isEmpty())
+        throw new ValidationFailure("Safety violations", "none (distance &gt;= 0.5 m, one robot per door, area capacity, one robot per charger)",
+                w.violations.size() + " violation(s), first: " + w.violations.get(0), w.violations.subList(0, Math.min(10, w.violations.size())));
+    Observations.note("checked on " + w.ticks + " ticks: minimum distance " + String.format(java.util.Locale.ROOT, "%.2f", w.minDistance) + " m, doors, areas, chargers");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.inventory()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 371</span></p><pre class="code"><code>@Then("the BIP inventory equals the physical stock")
+public void inventory() {
+    Map&lt;Integer, Integer&gt; phys = w.session().runtime().physicalStock();
+    List&lt;String&gt; bad = new ArrayList&lt;&gt;();
+    int collected = 0;
+    for (AtomState k : w.atoms("Stock")) {
+        int stock = WarehouseWorld.i(k, "stock"), res = WarehouseWorld.i(k, "reserved"), id = WarehouseWorld.i(k, "id");
+        String key = w.ids().slots.get(id);
+        if (res != 0) bad.add(key + " still reserved " + res);
+        if (stock &lt; 0) bad.add(key + " negative stock " + stock);
+        Integer p = phys.get(id);
+        if (p == null || p != stock) bad.add(key + " BIP " + stock + " != physical " + p);
+        collected += WarehouseWorld.i(k, "collected");
+    }
+    int ordered = 0;
+    for (AtomState o : w.atoms("Order")) if (o.marking().contains("DONE")) ordered += WarehouseWorld.i(o, "qty");
+    int deliveredBip = w.atoms("Robot").stream().mapToInt(r -&gt; WarehouseWorld.i(r, "delivered")).sum();
+    int deliveredRt = w.session().runtime().delivered().values().stream().mapToInt(Integer::intValue).sum();
+    if (ordered != deliveredBip) bad.add("quantities of DONE orders " + ordered + " != BIP deliveries " + deliveredBip);
+    if (deliveredBip != deliveredRt) bad.add("BIP deliveries " + deliveredBip + " != runtime deliveries " + deliveredRt);
+    if (collected != deliveredBip) bad.add("collected " + collected + " != delivered " + deliveredBip);
+    if (!bad.isEmpty()) throw new ValidationFailure("Inconsistent inventory", "BIP stock = physical stock, no reservation left, collected = delivered", String.join("; ", bad));
+    Observations.note(phys.size() + " consistent slots; collected " + collected + " = delivered " + deliveredBip + " = DONE orders " + ordered);
+}</code></pre></div></details></div>
+<div class="codefile" data-feature="./assets/features/orders.feature"><div class="codefile-head"><span>features/orders.feature</span><a href="../../../v2/assets/features/orders.feature" download="">Download</a></div><pre class="code" data-sd="1"><code>Feature: Accepting orders
+  An order is accepted (BIP port receive) only by an IDLE robot at its home position,
+  never at the end of a mission on a cart parking cell.
+
+  Scenario: three robots accept orders only at their home position
+    Given a reference warehouse with 3 robots
+    When the simulation runs to the end
+    Then the outcome is COMPLETED
+    And orders are accepted only by a robot at its home position
+    And every robot is back home
+
+  Scenario: an order for a product that no shelf holds is rejected before generation
+    Given a reference warehouse with 2 robots
+    And order ord1 asks for 2 units of unobtainium to area DROP-N
+    When the BIP model is generated
+    Then the scenario is rejected with a message containing "is on no shelf"
+
+  Scenario: an order for an unknown drop area is rejected before generation
+    Given a reference warehouse with 2 robots
+    And order ord1 asks for 2 units of nuts to area NOWHERE
+    When the BIP model is generated
+    Then the scenario is rejected with a message containing "unknown drop area"
+</code></pre></div><div class="stepdefs"><div class="sd-head"><h4>Step definitions</h4><span>13 steps, 13 defined, 8 Java methods</span><a href="../../../v2/steps.html">All step definitions</a></div><div class="table-scroll"><table class="sd"><thead><tr><th>Line</th><th>Step</th><th>Java step definition</th></tr></thead><tbody><tr><td class="sd-l">6</td><td class="sd-s"><b>Given</b> a reference warehouse with 3 robots</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:90</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">7</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:227</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">8</td><td class="sd-s"><b>Then</b> the outcome is COMPLETED</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">9</td><td class="sd-s"><b>And</b> orders are accepted only by a robot at its home position</td><td class="sd-d"><code>@Then("orders are accepted only by a robot at its home position")</code><br><span class="sd-m">WarehouseSteps.acceptedAtHome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:493</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">10</td><td class="sd-s"><b>And</b> every robot is back home</td><td class="sd-d"><code>@Then("every robot is back home")</code><br><span class="sd-m">WarehouseSteps.allHome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:398</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">13</td><td class="sd-s"><b>Given</b> a reference warehouse with 2 robots</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:90</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">14</td><td class="sd-s"><b>And</b> order ord1 asks for 2 units of unobtainium to area DROP-N</td><td class="sd-d"><code>@Given("order {word} asks for {int} units of {word} to area {word}")</code><br><span class="sd-m">WarehouseSteps.order()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:160</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">15</td><td class="sd-s"><b>When</b> the BIP model is generated</td><td class="sd-d"><code>@When("the BIP model is generated")</code><br><span class="sd-m">WarehouseSteps.generate()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:220</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">16</td><td class="sd-s"><b>Then</b> the scenario is rejected with a message containing "is on no shelf"</td><td class="sd-d"><code>@Then("the scenario is rejected with a message containing {string}")</code><br><span class="sd-m">WarehouseSteps.rejected()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:265</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">19</td><td class="sd-s"><b>Given</b> a reference warehouse with 2 robots</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:90</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">20</td><td class="sd-s"><b>And</b> order ord1 asks for 2 units of nuts to area NOWHERE</td><td class="sd-d"><code>@Given("order {word} asks for {int} units of {word} to area {word}")</code><br><span class="sd-m">WarehouseSteps.order()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:160</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">21</td><td class="sd-s"><b>When</b> the BIP model is generated</td><td class="sd-d"><code>@When("the BIP model is generated")</code><br><span class="sd-m">WarehouseSteps.generate()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:220</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">22</td><td class="sd-s"><b>Then</b> the scenario is rejected with a message containing "unknown drop area"</td><td class="sd-d"><code>@Then("the scenario is rejected with a message containing {string}")</code><br><span class="sd-m">WarehouseSteps.rejected()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:265</a> <span class="sd-o sd-builtin">built-in</span></td></tr></tbody></table></div><details open class="sd-code"><summary>Java code of the 8 methods</summary><div class="sd-meth"><p><b>WarehouseSteps.reference()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 90</span></p><pre class="code"><code>@Given("a reference warehouse with {int} robots")
+public void reference(int robots) {
+    w.requireNotStarted("choosing the scenario");
+    w.system = WarehouseScenarios.build(robots);
+    w.origin = "WarehouseScenarios.build(" + robots + ")";
+    Observations.note(describe());
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.runToEnd()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 227</span></p><pre class="code"><code>@When("the simulation runs to the end")
+public void runToEnd() throws Exception { runToEnd(w.defaultMaxTicks); }</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.outcome()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 245</span></p><pre class="code"><code>@Then("the outcome is {word}")
+public void outcome(String expected) {
+    SimulationSession s = w.session();
+    String actual = s.outcome().name();
+    if (!actual.equalsIgnoreCase(expected)) {
+        String why = s.deadlockReport() == null || s.deadlockReport().isBlank() ? "" : "\n" + s.deadlockReport().trim();
+        if (s.outcome() == SimulationSession.Outcome.RUNNING) why = " after " + w.ticks + " ticks (more ticks needed?)";
+        throw new ValidationFailure("Outcome of the simulation differs from the expected one", expected.toUpperCase(), actual + why,
+                TraceText.last(w.trace(), e -&gt; !e.kind().equals("robot_state"), 12));
+    }
+    Observations.note("outcome " + actual + " after " + w.ticks + " ticks");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.acceptedAtHome()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 493</span></p><pre class="code"><code>@Then("orders are accepted only by a robot at its home position")
+public void acceptedAtHome() {
+    w.session();
+    List&lt;String&gt; bad = new ArrayList&lt;&gt;();
+    for (WarehouseWorld.Acceptance a : w.acceptances)
+        if (!"IDLE".equals(a.from()) || a.cell() == null || !a.cell().equals(a.home()))
+            bad.add(a.robot() + " accepted an order in " + a.from() + " at " + a.cell() + " (home " + a.home() + ", BIP step " + a.step() + ")");
+    if (w.acceptances.isEmpty()) throw new ValidationFailure("No order accepted", "at least one acceptance (port receive)", "none");
+    if (!bad.isEmpty())
+        throw new ValidationFailure("Order accepted away from the home position", "receive from IDLE, robot on its home cell", String.join("; ", bad),
+                TraceText.first(w.trace(), e -&gt; e.kind().equals("interaction") &amp;&amp; e.str("connector").startsWith("assign_"), 10));
+    Observations.note(w.acceptances.size() + " acceptance(s), all from IDLE at the home position");
+    Observations.excerpt(TraceText.first(w.trace(), e -&gt; e.kind().equals("interaction") &amp;&amp; e.str("connector").startsWith("assign_"), 4));
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.allHome()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 398</span></p><pre class="code"><code>@Then("every robot is back home")
+public void allHome() {
+    List&lt;String&gt; bad = new ArrayList&lt;&gt;(), ok = new ArrayList&lt;&gt;();
+    for (RobotDevice d : w.session().system().robots) {
+        AtomState a = w.atom(w.robotComponent(d.id));
+        RobotController rc = w.session().robot(d.id);
+        Cell c = rc == null ? null : rc.cell();
+        if (a == null || !a.marking().contains("IDLE") || c == null || !c.equals(d.homeCell()))
+            bad.add(d.id + " in " + (a == null ? "?" : a.marking()) + " at " + c + " (home " + d.homeCell() + ")");
+        else ok.add(d.id + "@" + c);
+    }
+    if (!bad.isEmpty()) throw new ValidationFailure("Robots away from their home position", "every robot IDLE on its home cell", String.join("; ", bad));
+    Observations.note(String.join(", ", ok));
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.order()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 160</span></p><pre class="code"><code>@Given("order {word} asks for {int} units of {word} to area {word}")
+public void order(String id, int qty, String product, String area) {
+    w.requireNotStarted("the orders");
+    WarehouseSpec ws = w.system().warehouse;
+    WarehouseSpec.OrderSpec o = ws.order(id);
+    if (o == null) ws.orders.add(o = new WarehouseSpec.OrderSpec());
+    o.id = id;
+    o.quantity = qty;
+    o.product = product;
+    o.dropArea = area;
+    Observations.note("order " + id + ": " + qty + " " + product + " -&gt; " + area);
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.generate()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 220</span></p><pre class="code"><code>@When("the BIP model is generated")
+public void generate() throws Exception {
+    w.generate();
+    if (w.rejection != null) Observations.note("generation refused by the validation");
+    else Observations.note(w.generation.message() + ": " + w.generation.result().components() + " components, " + w.generation.result().connectors() + " connectors");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.rejected()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 265</span></p><pre class="code"><code>@Then("the scenario is rejected with a message containing {string}")
+public void rejected(String text) throws Exception {
+    w.generate();
+    if (w.rejection == null)
+        throw new ValidationFailure("The scenario was accepted by the validation", "rejection containing \"" + text + "\"", "generated: " + w.generation.bip().getFileName());
+    if (!w.rejection.getMessage().contains(text))
+        throw new ValidationFailure("The rejection does not contain the expected text", "\"" + text + "\"", w.rejection.getMessage());
+    Observations.note(w.rejection.getMessage().lines().filter(l -&gt; l.contains(text)).findFirst().orElse(text).trim());
+}</code></pre></div></details></div>
+<div class="codefile" data-feature="./assets/features/project.feature"><div class="codefile-head"><span>features/project.feature</span><a href="../../../v2/assets/features/project.feature" download="">Download</a></div><pre class="code" data-sd="1"><code>@project
+Feature: The project scenario runs to the end on the BIP model
+  The src/*.brainiot file of the editor is validated, transformed into src-gen/*.bip
+  and executed by the BIP engine with simulated robots.
+
+  Scenario: every order of the project is delivered without a safety violation
+    Given the project scenario
+    When the simulation runs to the end
+    Then the outcome is COMPLETED
+    And every order is done
+    And every robot is back home
+    And no safety violation is observed
+    And the BIP inventory equals the physical stock
+    And every runtime operation is traceable to a BIP port
+</code></pre></div><div class="stepdefs"><div class="sd-head"><h4>Step definitions</h4><span>8 steps, 8 defined, 8 Java methods</span><a href="../../../v2/steps.html">All step definitions</a></div><div class="table-scroll"><table class="sd"><thead><tr><th>Line</th><th>Step</th><th>Java step definition</th></tr></thead><tbody><tr><td class="sd-l">7</td><td class="sd-s"><b>Given</b> the project scenario</td><td class="sd-d"><code>@Given("the project scenario")</code><br><span class="sd-m">WarehouseSteps.projectScenario()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:68</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">8</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:227</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">9</td><td class="sd-s"><b>Then</b> the outcome is COMPLETED</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">10</td><td class="sd-s"><b>And</b> every order is done</td><td class="sd-d"><code>@Then("every order is done")</code><br><span class="sd-m">WarehouseSteps.allOrdersDone()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:277</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">11</td><td class="sd-s"><b>And</b> every robot is back home</td><td class="sd-d"><code>@Then("every robot is back home")</code><br><span class="sd-m">WarehouseSteps.allHome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:398</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">12</td><td class="sd-s"><b>And</b> no safety violation is observed</td><td class="sd-d"><code>@Then("no safety violation is observed")</code><br><span class="sd-m">WarehouseSteps.safety()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:546</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">13</td><td class="sd-s"><b>And</b> the BIP inventory equals the physical stock</td><td class="sd-d"><code>@Then("the BIP inventory equals the physical stock")</code><br><span class="sd-m">WarehouseSteps.inventory()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:371</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">14</td><td class="sd-s"><b>And</b> every runtime operation is traceable to a BIP port</td><td class="sd-d"><code>@Then("every runtime operation is traceable to a BIP port")</code><br><span class="sd-m">WarehouseSteps.traceability()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:555</a> <span class="sd-o sd-builtin">built-in</span></td></tr></tbody></table></div><details open class="sd-code"><summary>Java code of the 8 methods</summary><div class="sd-meth"><p><b>WarehouseSteps.projectScenario()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 68</span></p><pre class="code"><code>@Given("the project scenario")
+public void projectScenario() throws Exception {
+    Path f = ValidationContext.current().scenarioFile();
+    if (f == null || !Files.isRegularFile(f))
+        throw new ValidationFailure("No project scenario for this run", "the .brainiot file of the editor", String.valueOf(f));
+    load(f);
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.runToEnd()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 227</span></p><pre class="code"><code>@When("the simulation runs to the end")
+public void runToEnd() throws Exception { runToEnd(w.defaultMaxTicks); }</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.outcome()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 245</span></p><pre class="code"><code>@Then("the outcome is {word}")
+public void outcome(String expected) {
+    SimulationSession s = w.session();
+    String actual = s.outcome().name();
+    if (!actual.equalsIgnoreCase(expected)) {
+        String why = s.deadlockReport() == null || s.deadlockReport().isBlank() ? "" : "\n" + s.deadlockReport().trim();
+        if (s.outcome() == SimulationSession.Outcome.RUNNING) why = " after " + w.ticks + " ticks (more ticks needed?)";
+        throw new ValidationFailure("Outcome of the simulation differs from the expected one", expected.toUpperCase(), actual + why,
+                TraceText.last(w.trace(), e -&gt; !e.kind().equals("robot_state"), 12));
+    }
+    Observations.note("outcome " + actual + " after " + w.ticks + " ticks");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.allOrdersDone()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 277</span></p><pre class="code"><code>@Then("every order is done")
+public void allOrdersDone() {
+    List&lt;String&gt; notDone = new ArrayList&lt;&gt;();
+    int done = 0;
+    for (AtomState o : w.atoms("Order")) {
+        if (o.marking().contains("DONE")) done++;
+        else notDone.add(w.element(o.name()) + " " + o.marking());
+    }
+    if (!notDone.isEmpty())
+        throw new ValidationFailure("Some orders are not done (BIP place DONE)", "every order in DONE", notDone.toString(),
+                TraceText.last(w.trace(), e -&gt; e.kind().equals("interaction") &amp;&amp; e.str("connector").matches(".*o_.*"), 10));
+    Observations.note(done + " order(s) in DONE");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.allHome()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 398</span></p><pre class="code"><code>@Then("every robot is back home")
+public void allHome() {
+    List&lt;String&gt; bad = new ArrayList&lt;&gt;(), ok = new ArrayList&lt;&gt;();
+    for (RobotDevice d : w.session().system().robots) {
+        AtomState a = w.atom(w.robotComponent(d.id));
+        RobotController rc = w.session().robot(d.id);
+        Cell c = rc == null ? null : rc.cell();
+        if (a == null || !a.marking().contains("IDLE") || c == null || !c.equals(d.homeCell()))
+            bad.add(d.id + " in " + (a == null ? "?" : a.marking()) + " at " + c + " (home " + d.homeCell() + ")");
+        else ok.add(d.id + "@" + c);
+    }
+    if (!bad.isEmpty()) throw new ValidationFailure("Robots away from their home position", "every robot IDLE on its home cell", String.join("; ", bad));
+    Observations.note(String.join(", ", ok));
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.safety()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 546</span></p><pre class="code"><code>@Then("no safety violation is observed")
+public void safety() {
+    w.session();
+    if (!w.violations.isEmpty())
+        throw new ValidationFailure("Safety violations", "none (distance &gt;= 0.5 m, one robot per door, area capacity, one robot per charger)",
+                w.violations.size() + " violation(s), first: " + w.violations.get(0), w.violations.subList(0, Math.min(10, w.violations.size())));
+    Observations.note("checked on " + w.ticks + " ticks: minimum distance " + String.format(java.util.Locale.ROOT, "%.2f", w.minDistance) + " m, doors, areas, chargers");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.inventory()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 371</span></p><pre class="code"><code>@Then("the BIP inventory equals the physical stock")
+public void inventory() {
+    Map&lt;Integer, Integer&gt; phys = w.session().runtime().physicalStock();
+    List&lt;String&gt; bad = new ArrayList&lt;&gt;();
+    int collected = 0;
+    for (AtomState k : w.atoms("Stock")) {
+        int stock = WarehouseWorld.i(k, "stock"), res = WarehouseWorld.i(k, "reserved"), id = WarehouseWorld.i(k, "id");
+        String key = w.ids().slots.get(id);
+        if (res != 0) bad.add(key + " still reserved " + res);
+        if (stock &lt; 0) bad.add(key + " negative stock " + stock);
+        Integer p = phys.get(id);
+        if (p == null || p != stock) bad.add(key + " BIP " + stock + " != physical " + p);
+        collected += WarehouseWorld.i(k, "collected");
+    }
+    int ordered = 0;
+    for (AtomState o : w.atoms("Order")) if (o.marking().contains("DONE")) ordered += WarehouseWorld.i(o, "qty");
+    int deliveredBip = w.atoms("Robot").stream().mapToInt(r -&gt; WarehouseWorld.i(r, "delivered")).sum();
+    int deliveredRt = w.session().runtime().delivered().values().stream().mapToInt(Integer::intValue).sum();
+    if (ordered != deliveredBip) bad.add("quantities of DONE orders " + ordered + " != BIP deliveries " + deliveredBip);
+    if (deliveredBip != deliveredRt) bad.add("BIP deliveries " + deliveredBip + " != runtime deliveries " + deliveredRt);
+    if (collected != deliveredBip) bad.add("collected " + collected + " != delivered " + deliveredBip);
+    if (!bad.isEmpty()) throw new ValidationFailure("Inconsistent inventory", "BIP stock = physical stock, no reservation left, collected = delivered", String.join("; ", bad));
+    Observations.note(phys.size() + " consistent slots; collected " + collected + " = delivered " + deliveredBip + " = DONE orders " + ordered);
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.traceability()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 555</span></p><pre class="code"><code>@Then("every runtime operation is traceable to a BIP port")
+public void traceability() {
+    List&lt;String&gt; bad = new ArrayList&lt;&gt;();
+    List&lt;WarehouseRuntime.Operation&gt; ops = w.session().runtime().operations();
+    for (WarehouseRuntime.Operation op : ops)
+        if (op.cause == null || op.cause.component() == null || op.cause.component().isEmpty() || op.cause.port() == null || op.cause.port().isEmpty() || op.cause.step() &lt;= 0)
+            bad.add(op + " without a complete BIP cause");
+    List&lt;WarehouseTrace.Entry&gt; tr = w.trace();
+    long posted = tr.stream().filter(e -&gt; e.kind().equals("event")).count();
+    long consumed = tr.stream().filter(e -&gt; e.kind().equals("consumed")).count();
+    if (posted != consumed) bad.add(posted + " runtime events posted, " + consumed + " consumed by BIP");
+    if (!bad.isEmpty()) throw new ValidationFailure("Incomplete traceability", "every operation caused by a BIP port, every event consumed", String.join("; ", bad));
+    Observations.note(ops.size() + " operations, " + posted + " events, all tied to a component, a port and a BIP step");
+}</code></pre></div></details></div>
+<div class="codefile" data-feature="./assets/features/lab1.feature"><div class="codefile-head"><span>features/lab1.feature</span><a href="../../../v2/assets/features/lab1.feature" download="">Download</a></div><pre class="code" data-sd="1"><code># Lab 1 - Describe and check the behaviour of the warehouse with Gherkin
+# Built-in steps only (see the step catalogue). Copy this file into features/ and validate it
+# from the Scenarios tab of the .brainiot editor.
+
+Feature: Lab 1 - behaviour of the BIP-driven warehouse
+
+  Scenario: two orders for two products are delivered to two drop areas
+    Given a reference warehouse with 2 robots
+    And the orders are:
+      | id   | product | quantity | drop   |
+      | ord1 | nuts    | 2        | DROP-N |
+      | ord2 | bolts   | 3        | DROP-S |
+    When the simulation runs to the end
+    Then the outcome is COMPLETED
+    And order ord1 is DONE
+    And order ord2 is DONE
+    And 2 units of nuts have been delivered
+    And 3 units of bolts have been delivered
+    And the BIP inventory equals the physical stock
+
+  Scenario: a robot that starts with a low battery charges before its first order
+    Given a reference warehouse with 2 robots
+    And robot rb2 has a battery of 40 %
+    When the simulation runs to the end
+    Then the outcome is COMPLETED
+    And robot rb2 reaches place CHARGING before place ORDERED
+    And robot rb2 charges at least 1 time
+    And every order is done
+
+  Scenario Outline: &lt;robots&gt; robots respect the rules of the warehouse
+    Given a reference warehouse with &lt;robots&gt; robots
+    When the simulation runs to the end
+    Then the outcome is COMPLETED
+    And every order is done
+    And orders are accepted only by a robot at its home position
+    And no door is ever granted to two robots at the same time
+    And no safety violation is observed
+    And every runtime operation is traceable to a BIP port
+
+    Examples:
+      | robots |
+      | 2      |
+      | 4      |
+</code></pre></div><div class="stepdefs"><div class="sd-head"><h4>Step definitions</h4><span>24 steps, 24 defined, 15 Java methods</span><a href="../../../v2/steps.html">All step definitions</a></div><div class="table-scroll"><table class="sd"><thead><tr><th>Line</th><th>Step</th><th>Java step definition</th></tr></thead><tbody><tr><td class="sd-l">8</td><td class="sd-s"><b>Given</b> a reference warehouse with 2 robots</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:90</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">9</td><td class="sd-s"><b>And</b> the orders are:</td><td class="sd-d"><code>@Given("the orders are:")</code><br><span class="sd-m">WarehouseSteps.orders()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:131</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">13</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:227</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">14</td><td class="sd-s"><b>Then</b> the outcome is COMPLETED</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">15</td><td class="sd-s"><b>And</b> order ord1 is DONE</td><td class="sd-d"><code>@Then("order {word} is {word}")</code><br><span class="sd-m">WarehouseSteps.orderIs()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:291</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">16</td><td class="sd-s"><b>And</b> order ord2 is DONE</td><td class="sd-d"><code>@Then("order {word} is {word}")</code><br><span class="sd-m">WarehouseSteps.orderIs()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:291</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">17</td><td class="sd-s"><b>And</b> 2 units of nuts have been delivered</td><td class="sd-d"><code>@Then("{int} units of {word} have been delivered")</code><br><span class="sd-m">WarehouseSteps.deliveredProduct()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:338</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">18</td><td class="sd-s"><b>And</b> 3 units of bolts have been delivered</td><td class="sd-d"><code>@Then("{int} units of {word} have been delivered")</code><br><span class="sd-m">WarehouseSteps.deliveredProduct()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:338</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">19</td><td class="sd-s"><b>And</b> the BIP inventory equals the physical stock</td><td class="sd-d"><code>@Then("the BIP inventory equals the physical stock")</code><br><span class="sd-m">WarehouseSteps.inventory()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:371</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">22</td><td class="sd-s"><b>Given</b> a reference warehouse with 2 robots</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:90</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">23</td><td class="sd-s"><b>And</b> robot rb2 has a battery of 40 %</td><td class="sd-d"><code>@Given("robot {word} has a battery of {int} %")</code><br><span class="sd-m">WarehouseSteps.battery()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:112</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">24</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:227</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">25</td><td class="sd-s"><b>Then</b> the outcome is COMPLETED</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">26</td><td class="sd-s"><b>And</b> robot rb2 reaches place CHARGING before place ORDERED</td><td class="sd-d"><code>@Then("robot {word} reaches place {word} before place {word}")</code><br><span class="sd-m">WarehouseSteps.before()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:450</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">27</td><td class="sd-s"><b>And</b> robot rb2 charges at least 1 time</td><td class="sd-d"><code>@Then("robot {word} charges at least {int} time(s)")</code><br><span class="sd-m">WarehouseSteps.charges()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:481</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">28</td><td class="sd-s"><b>And</b> every order is done</td><td class="sd-d"><code>@Then("every order is done")</code><br><span class="sd-m">WarehouseSteps.allOrdersDone()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:277</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">31</td><td class="sd-s"><b>Given</b> a reference warehouse with &lt;robots&gt; robots</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:90</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">32</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:227</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">33</td><td class="sd-s"><b>Then</b> the outcome is COMPLETED</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">34</td><td class="sd-s"><b>And</b> every order is done</td><td class="sd-d"><code>@Then("every order is done")</code><br><span class="sd-m">WarehouseSteps.allOrdersDone()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:277</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">35</td><td class="sd-s"><b>And</b> orders are accepted only by a robot at its home position</td><td class="sd-d"><code>@Then("orders are accepted only by a robot at its home position")</code><br><span class="sd-m">WarehouseSteps.acceptedAtHome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:493</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">36</td><td class="sd-s"><b>And</b> no door is ever granted to two robots at the same time</td><td class="sd-d"><code>@Then("no door is ever granted to two robots at the same time")</code><br><span class="sd-m">WarehouseSteps.doorExclusion()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:510</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">37</td><td class="sd-s"><b>And</b> no safety violation is observed</td><td class="sd-d"><code>@Then("no safety violation is observed")</code><br><span class="sd-m">WarehouseSteps.safety()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:546</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">38</td><td class="sd-s"><b>And</b> every runtime operation is traceable to a BIP port</td><td class="sd-d"><code>@Then("every runtime operation is traceable to a BIP port")</code><br><span class="sd-m">WarehouseSteps.traceability()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:555</a> <span class="sd-o sd-builtin">built-in</span></td></tr></tbody></table></div><details open class="sd-code"><summary>Java code of the 15 methods</summary><div class="sd-meth"><p><b>WarehouseSteps.reference()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 90</span></p><pre class="code"><code>@Given("a reference warehouse with {int} robots")
+public void reference(int robots) {
+    w.requireNotStarted("choosing the scenario");
+    w.system = WarehouseScenarios.build(robots);
+    w.origin = "WarehouseScenarios.build(" + robots + ")";
+    Observations.note(describe());
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.orders()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 131</span></p><pre class="code"><code>@Given("the orders are:")
+public void orders(DataTable table) {
+    w.requireNotStarted("the orders");
+    List&lt;WarehouseSpec.OrderSpec&gt; l = new ArrayList&lt;&gt;();
+    int n = 0;
+    for (Map&lt;String, String&gt; row : table.asMaps()) {
+        WarehouseSpec.OrderSpec o = new WarehouseSpec.OrderSpec();
+        o.id = col(row, "id", "order");
+        if (o.id == null || o.id.isBlank()) o.id = "ord" + (++n);
+        o.product = col(row, "product");
+        String q = col(row, "quantity", "qty");
+        if (o.product == null || q == null || col(row, "drop", "area") == null)
+            throw new ValidationFailure("Order table without the required columns", "columns id, product, quantity, drop [, priority]", row.keySet().toString());
+        o.quantity = Integer.parseInt(q.trim());
+        o.dropArea = col(row, "drop", "area");
+        String p = col(row, "priority");
+        if (p != null &amp;&amp; !p.isBlank()) o.priority = Integer.parseInt(p.trim());
+        l.add(o);
+    }
+    w.system().warehouse.orders.clear();
+    w.system.warehouse.orders.addAll(l);
+    Observations.note(l.size() + " order(s): " + l.stream().map(o -&gt; o.id + "=" + o.quantity + " " + o.product + "-&gt;" + o.dropArea).toList());
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.runToEnd()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 227</span></p><pre class="code"><code>@When("the simulation runs to the end")
+public void runToEnd() throws Exception { runToEnd(w.defaultMaxTicks); }</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.outcome()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 245</span></p><pre class="code"><code>@Then("the outcome is {word}")
+public void outcome(String expected) {
+    SimulationSession s = w.session();
+    String actual = s.outcome().name();
+    if (!actual.equalsIgnoreCase(expected)) {
+        String why = s.deadlockReport() == null || s.deadlockReport().isBlank() ? "" : "\n" + s.deadlockReport().trim();
+        if (s.outcome() == SimulationSession.Outcome.RUNNING) why = " after " + w.ticks + " ticks (more ticks needed?)";
+        throw new ValidationFailure("Outcome of the simulation differs from the expected one", expected.toUpperCase(), actual + why,
+                TraceText.last(w.trace(), e -&gt; !e.kind().equals("robot_state"), 12));
+    }
+    Observations.note("outcome " + actual + " after " + w.ticks + " ticks");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.orderIs()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 291</span></p><pre class="code"><code>@Then("order {word} is {word}")
+public void orderIs(String id, String place) {
+    AtomState o = orderAtom(id);
+    if (!o.marking().contains(place.toUpperCase()))
+        throw new ValidationFailure("BIP place of order " + id, place.toUpperCase(), o.marking() + " (robot " + o.variables().get("robot") + ")",
+                TraceText.last(w.trace(), e -&gt; TraceText.concerns(e, o.name()), 8));
+    Observations.note(id + " (" + o.name() + ") in " + o.marking() + ", robot " + o.variables().get("robot"));
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.deliveredProduct()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 338</span></p><pre class="code"><code>@Then("{int} units of {word} have been delivered")
+public void deliveredProduct(int qty, String product) {
+    int n = 0;
+    List&lt;String&gt; orders = new ArrayList&lt;&gt;();
+    for (AtomState o : w.atoms("Order")) {
+        WarehouseSpec.OrderSpec spec = w.system().warehouse.order(w.element(o.name()));
+        if (spec == null || !product.equals(spec.product) || !o.marking().contains("DONE")) continue;
+        n += WarehouseWorld.i(o, "qty");
+        orders.add(spec.id + "=" + WarehouseWorld.i(o, "qty"));
+    }
+    if (n != qty)
+        throw new ValidationFailure("Quantity of " + product + " delivered (orders in DONE)", String.valueOf(qty), n + " " + orders,
+                TraceText.last(w.trace(), e -&gt; e.kind().equals("physical") &amp;&amp; e.str("what").contains("unload"), 8));
+    Observations.note(product + " delivered: " + n + " " + orders);
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.inventory()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 371</span></p><pre class="code"><code>@Then("the BIP inventory equals the physical stock")
+public void inventory() {
+    Map&lt;Integer, Integer&gt; phys = w.session().runtime().physicalStock();
+    List&lt;String&gt; bad = new ArrayList&lt;&gt;();
+    int collected = 0;
+    for (AtomState k : w.atoms("Stock")) {
+        int stock = WarehouseWorld.i(k, "stock"), res = WarehouseWorld.i(k, "reserved"), id = WarehouseWorld.i(k, "id");
+        String key = w.ids().slots.get(id);
+        if (res != 0) bad.add(key + " still reserved " + res);
+        if (stock &lt; 0) bad.add(key + " negative stock " + stock);
+        Integer p = phys.get(id);
+        if (p == null || p != stock) bad.add(key + " BIP " + stock + " != physical " + p);
+        collected += WarehouseWorld.i(k, "collected");
+    }
+    int ordered = 0;
+    for (AtomState o : w.atoms("Order")) if (o.marking().contains("DONE")) ordered += WarehouseWorld.i(o, "qty");
+    int deliveredBip = w.atoms("Robot").stream().mapToInt(r -&gt; WarehouseWorld.i(r, "delivered")).sum();
+    int deliveredRt = w.session().runtime().delivered().values().stream().mapToInt(Integer::intValue).sum();
+    if (ordered != deliveredBip) bad.add("quantities of DONE orders " + ordered + " != BIP deliveries " + deliveredBip);
+    if (deliveredBip != deliveredRt) bad.add("BIP deliveries " + deliveredBip + " != runtime deliveries " + deliveredRt);
+    if (collected != deliveredBip) bad.add("collected " + collected + " != delivered " + deliveredBip);
+    if (!bad.isEmpty()) throw new ValidationFailure("Inconsistent inventory", "BIP stock = physical stock, no reservation left, collected = delivered", String.join("; ", bad));
+    Observations.note(phys.size() + " consistent slots; collected " + collected + " = delivered " + deliveredBip + " = DONE orders " + ordered);
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.battery()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 112</span></p><pre class="code"><code>@Given("robot {word} has a battery of {int} %")
+public void battery(String robot, int pct) {
+    w.requireNotStarted("the initial battery");
+    RobotDevice r = w.robot(robot);
+    Observations.note(robot + ": initial battery " + (int) r.initialBattery + " % -&gt; " + pct + " %");
+    r.initialBattery = pct;
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.before()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 450</span></p><pre class="code"><code>@Then("robot {word} reaches place {word} before place {word}")
+public void before(String robot, String first, String second) {
+    String atom = w.robotComponent(robot);
+    List&lt;WarehouseTrace.Entry&gt; tr = w.trace();
+    List&lt;String&gt; visited = new ArrayList&lt;&gt;();
+    List&lt;long[]&gt; seqs = TraceText.placesEntered(tr, atom, visited);
+    int a = visited.indexOf(first.toUpperCase()), b = visited.indexOf(second.toUpperCase());
+    if (a &lt; 0 || (b &gt;= 0 &amp;&amp; b &lt; a)) {
+        long s = b &gt;= 0 ? seqs.get(b)[0] : (a &gt;= 0 ? seqs.get(a)[0] : 0);
+        throw new ValidationFailure(robot + " must reach " + first + " before " + second, first + " then " + second,
+                (a &lt; 0 ? first + " never reached" : first + " at entry " + (a + 1)) + ", " + (b &lt; 0 ? second + " never reached" : second + " at entry " + (b + 1)) + ": "
+                        + compress(visited),
+                TraceText.around(tr, s, e -&gt; e.kind().equals("interaction") &amp;&amp; TraceText.concerns(e, atom), 4, 3));
+    }
+    Observations.note(robot + ": " + first + " (entry " + (a + 1) + ") before " + second + (b &lt; 0 ? " (never reached)" : " (entry " + (b + 1) + ")"));
+    Observations.excerpt(TraceText.around(tr, seqs.get(a)[0], e -&gt; e.kind().equals("interaction") &amp;&amp; TraceText.concerns(e, atom), 1, 1));
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.charges()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 481</span></p><pre class="code"><code>@Then("robot {word} charges at least {int} time(s)")
+public void charges(String robot, int min) {
+    String atom = w.robotComponent(robot);
+    List&lt;WarehouseTrace.Entry&gt; tr = w.trace();
+    long n = tr.stream().filter(e -&gt; e.kind().equals("op_start") &amp;&amp; e.str("action").equals("CHARGE_AT") &amp;&amp; e.str("component").equals(atom)).count();
+    if (n &lt; min)
+        throw new ValidationFailure("Charging sessions of " + robot + " (CHARGE_AT operations decided by BIP)", "&gt;= " + min, String.valueOf(n),
+                TraceText.last(tr, e -&gt; TraceText.concerns(e, atom) &amp;&amp; (e.str("name").contains("BATTERY") || e.str("port").contains("harg")), 8));
+    Observations.note(robot + ": " + n + " charging session(s), final battery " + w.session().runtime().battery(robot) + " %");
+    Observations.excerpt(TraceText.first(tr, e -&gt; e.kind().equals("op_start") &amp;&amp; e.str("action").equals("CHARGE_AT") &amp;&amp; e.str("component").equals(atom), 3));
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.allOrdersDone()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 277</span></p><pre class="code"><code>@Then("every order is done")
+public void allOrdersDone() {
+    List&lt;String&gt; notDone = new ArrayList&lt;&gt;();
+    int done = 0;
+    for (AtomState o : w.atoms("Order")) {
+        if (o.marking().contains("DONE")) done++;
+        else notDone.add(w.element(o.name()) + " " + o.marking());
+    }
+    if (!notDone.isEmpty())
+        throw new ValidationFailure("Some orders are not done (BIP place DONE)", "every order in DONE", notDone.toString(),
+                TraceText.last(w.trace(), e -&gt; e.kind().equals("interaction") &amp;&amp; e.str("connector").matches(".*o_.*"), 10));
+    Observations.note(done + " order(s) in DONE");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.acceptedAtHome()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 493</span></p><pre class="code"><code>@Then("orders are accepted only by a robot at its home position")
+public void acceptedAtHome() {
+    w.session();
+    List&lt;String&gt; bad = new ArrayList&lt;&gt;();
+    for (WarehouseWorld.Acceptance a : w.acceptances)
+        if (!"IDLE".equals(a.from()) || a.cell() == null || !a.cell().equals(a.home()))
+            bad.add(a.robot() + " accepted an order in " + a.from() + " at " + a.cell() + " (home " + a.home() + ", BIP step " + a.step() + ")");
+    if (w.acceptances.isEmpty()) throw new ValidationFailure("No order accepted", "at least one acceptance (port receive)", "none");
+    if (!bad.isEmpty())
+        throw new ValidationFailure("Order accepted away from the home position", "receive from IDLE, robot on its home cell", String.join("; ", bad),
+                TraceText.first(w.trace(), e -&gt; e.kind().equals("interaction") &amp;&amp; e.str("connector").startsWith("assign_"), 10));
+    Observations.note(w.acceptances.size() + " acceptance(s), all from IDLE at the home position");
+    Observations.excerpt(TraceText.first(w.trace(), e -&gt; e.kind().equals("interaction") &amp;&amp; e.str("connector").startsWith("assign_"), 4));
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.doorExclusion()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 510</span></p><pre class="code"><code>@Then("no door is ever granted to two robots at the same time")
+public void doorExclusion() {
+    w.session();
+    List&lt;String&gt; v = w.violations.stream().filter(s -&gt; s.contains("door")).toList();
+    // BIP side: a door enters CROSSING and leaves it before the next grant
+    List&lt;String&gt; bip = new ArrayList&lt;&gt;();
+    Map&lt;String, String&gt; holder = new LinkedHashMap&lt;&gt;();
+    for (WarehouseTrace.Entry e : w.trace()) {
+        if (!e.kind().equals("interaction") || !(e.data().get("transitions") instanceof List&lt;?&gt; l)) continue;
+        String robot = null, door = null, to = null, from = null;
+        for (Object o : l)
+            if (o instanceof Map&lt;?, ?&gt; t) {
+                if ("Door".equals(t.get("type"))) { door = String.valueOf(t.get("atom")); to = String.valueOf(t.get("to")); from = String.valueOf(t.get("from")); }
+                if ("Robot".equals(t.get("type"))) robot = String.valueOf(t.get("atom"));
+            }
+        if (door == null) continue;
+        if ("CROSSING".equals(to) &amp;&amp; !"CROSSING".equals(from)) {
+            if (holder.containsKey(door)) bip.add(TraceText.line(e) + " while " + holder.get(door) + " holds it");
+            holder.put(door, robot);
+        } else if (!"CROSSING".equals(to)) holder.remove(door);
+    }
+    if (!v.isEmpty() || !bip.isEmpty())
+        throw new ValidationFailure("Mutual exclusion on doors violated", "at most one robot per door", v.size() + " runtime violation(s), " + bip.size() + " in the BIP trace",
+                new ArrayList&lt;&gt;(v.isEmpty() ? bip : v.subList(0, Math.min(8, v.size()))));
+    Observations.note("doors crossed: " + (w.doorCrossings.isEmpty() ? "none" : w.doorCrossings) + "; never two holders (checked on every tick and in the BIP trace)");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.safety()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 546</span></p><pre class="code"><code>@Then("no safety violation is observed")
+public void safety() {
+    w.session();
+    if (!w.violations.isEmpty())
+        throw new ValidationFailure("Safety violations", "none (distance &gt;= 0.5 m, one robot per door, area capacity, one robot per charger)",
+                w.violations.size() + " violation(s), first: " + w.violations.get(0), w.violations.subList(0, Math.min(10, w.violations.size())));
+    Observations.note("checked on " + w.ticks + " ticks: minimum distance " + String.format(java.util.Locale.ROOT, "%.2f", w.minDistance) + " m, doors, areas, chargers");
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.traceability()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 555</span></p><pre class="code"><code>@Then("every runtime operation is traceable to a BIP port")
+public void traceability() {
+    List&lt;String&gt; bad = new ArrayList&lt;&gt;();
+    List&lt;WarehouseRuntime.Operation&gt; ops = w.session().runtime().operations();
+    for (WarehouseRuntime.Operation op : ops)
+        if (op.cause == null || op.cause.component() == null || op.cause.component().isEmpty() || op.cause.port() == null || op.cause.port().isEmpty() || op.cause.step() &lt;= 0)
+            bad.add(op + " without a complete BIP cause");
+    List&lt;WarehouseTrace.Entry&gt; tr = w.trace();
+    long posted = tr.stream().filter(e -&gt; e.kind().equals("event")).count();
+    long consumed = tr.stream().filter(e -&gt; e.kind().equals("consumed")).count();
+    if (posted != consumed) bad.add(posted + " runtime events posted, " + consumed + " consumed by BIP");
+    if (!bad.isEmpty()) throw new ValidationFailure("Incomplete traceability", "every operation caused by a BIP port, every event consumed", String.join("; ", bad));
+    Observations.note(ops.size() + " operations, " + posted + " events, all tied to a component, a port and a BIP step");
+}</code></pre></div></details></div>
+<div class="codefile" data-feature="./assets/features/lab2.feature"><div class="codefile-head"><span>features/lab2.feature</span><a href="../../../v2/assets/features/lab2.feature" download="">Download</a></div><pre class="code" data-sd="1"><code># Lab 2 - Write your own steps in Java
+# The steps of this file are not built in: they are defined in features/steps/LabSteps.java.
+
+Feature: Lab 2 - steps written by the students
+
+  Scenario: the work is shared between the robots
+    Given a reference warehouse with 4 robots
+    When the simulation runs to the end
+    Then the outcome is COMPLETED
+    And every robot delivered at least 1 unit
+    And no robot delivered more than 50 % of the units
+
+  Scenario: robots stop in front of the doors before crossing them
+    Given a reference warehouse with 2 robots
+    When the simulation runs to the end
+    Then robot rb1 stopped in front of a door at least 2 times
+
+  Scenario: progress after a fixed time
+    Given a reference warehouse with 2 robots
+    When the simulation runs for 120 simulated seconds
+    Then the outcome is RUNNING
+    And at most 2 orders are DONE
+    When the simulation runs to the end
+    Then the outcome is COMPLETED
+    And at least 4 orders are DONE
+</code></pre></div><div class="stepdefs"><div class="sd-head"><h4>Step definitions</h4><span>15 steps, 15 defined, 9 Java methods</span><a href="../../../v2/steps.html">All step definitions</a></div><div class="table-scroll"><table class="sd"><thead><tr><th>Line</th><th>Step</th><th>Java step definition</th></tr></thead><tbody><tr><td class="sd-l">7</td><td class="sd-s"><b>Given</b> a reference warehouse with 4 robots</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:90</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">8</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:227</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">9</td><td class="sd-s"><b>Then</b> the outcome is COMPLETED</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">10</td><td class="sd-s"><b>And</b> every robot delivered at least 1 unit</td><td class="sd-d"><code>@Then("every robot delivered at least {int} unit(s)")</code><br><span class="sd-m">LabSteps.everyRobotDelivered()</span> <a href="../../../v2/assets/steps/LabSteps.java" target="_blank" rel="noopener">LabSteps.java:16</a> <span class="sd-o sd-project">project</span></td></tr>
+<tr><td class="sd-l">11</td><td class="sd-s"><b>And</b> no robot delivered more than 50 % of the units</td><td class="sd-d"><code>@Then("no robot delivered more than {int} % of the units")</code><br><span class="sd-m">LabSteps.fairShare()</span> <a href="../../../v2/assets/steps/LabSteps.java" target="_blank" rel="noopener">LabSteps.java:27</a> <span class="sd-o sd-project">project</span></td></tr>
+<tr><td class="sd-l">14</td><td class="sd-s"><b>Given</b> a reference warehouse with 2 robots</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:90</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">15</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:227</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">16</td><td class="sd-s"><b>Then</b> robot rb1 stopped in front of a door at least 2 times</td><td class="sd-d"><code>@Then("robot {word} stopped in front of a door at least {int} time(s)")</code><br><span class="sd-m">LabSteps.stoppedAtDoors()</span> <a href="../../../v2/assets/steps/LabSteps.java" target="_blank" rel="noopener">LabSteps.java:42</a> <span class="sd-o sd-project">project</span></td></tr>
+<tr><td class="sd-l">19</td><td class="sd-s"><b>Given</b> a reference warehouse with 2 robots</td><td class="sd-d"><code>@Given("a reference warehouse with {int} robots")</code><br><span class="sd-m">WarehouseSteps.reference()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:90</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">20</td><td class="sd-s"><b>When</b> the simulation runs for 120 simulated seconds</td><td class="sd-d"><code>@When("the simulation runs for {int} simulated seconds")</code><br><span class="sd-m">LabSteps.runFor()</span> <a href="../../../v2/assets/steps/LabSteps.java" target="_blank" rel="noopener">LabSteps.java:51</a> <span class="sd-o sd-project">project</span></td></tr>
+<tr><td class="sd-l">21</td><td class="sd-s"><b>Then</b> the outcome is RUNNING</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">22</td><td class="sd-s"><b>And</b> at most 2 orders are DONE</td><td class="sd-d"><code>@Then("at most {int} orders are DONE")</code><br><span class="sd-m">LabSteps.atMostDone()</span> <a href="../../../v2/assets/steps/LabSteps.java" target="_blank" rel="noopener">LabSteps.java:57</a> <span class="sd-o sd-project">project</span></td></tr>
+<tr><td class="sd-l">23</td><td class="sd-s"><b>When</b> the simulation runs to the end</td><td class="sd-d"><code>@When("the simulation runs to the end")</code><br><span class="sd-m">WarehouseSteps.runToEnd()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:227</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">24</td><td class="sd-s"><b>Then</b> the outcome is COMPLETED</td><td class="sd-d"><code>@Then("the outcome is {word}")</code><br><span class="sd-m">WarehouseSteps.outcome()</span> <a href="../../../v2/assets/steps/WarehouseSteps.java" target="_blank" rel="noopener">WarehouseSteps.java:245</a> <span class="sd-o sd-builtin">built-in</span></td></tr>
+<tr><td class="sd-l">25</td><td class="sd-s"><b>And</b> at least 4 orders are DONE</td><td class="sd-d"><code>@Then("at least {int} orders are DONE")</code><br><span class="sd-m">LabSteps.atLeastDone()</span> <a href="../../../v2/assets/steps/LabSteps.java" target="_blank" rel="noopener">LabSteps.java:60</a> <span class="sd-o sd-project">project</span></td></tr></tbody></table></div><details open class="sd-code"><summary>Java code of the 9 methods</summary><div class="sd-meth"><p><b>WarehouseSteps.reference()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 90</span></p><pre class="code"><code>@Given("a reference warehouse with {int} robots")
+public void reference(int robots) {
+    w.requireNotStarted("choosing the scenario");
+    w.system = WarehouseScenarios.build(robots);
+    w.origin = "WarehouseScenarios.build(" + robots + ")";
+    Observations.note(describe());
+}</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.runToEnd()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 227</span></p><pre class="code"><code>@When("the simulation runs to the end")
+public void runToEnd() throws Exception { runToEnd(w.defaultMaxTicks); }</code></pre></div>
+<div class="sd-meth"><p><b>WarehouseSteps.outcome()</b> <span class="muted">built-in step of the framework, WarehouseSteps.java line 245</span></p><pre class="code"><code>@Then("the outcome is {word}")
+public void outcome(String expected) {
+    SimulationSession s = w.session();
+    String actual = s.outcome().name();
+    if (!actual.equalsIgnoreCase(expected)) {
+        String why = s.deadlockReport() == null || s.deadlockReport().isBlank() ? "" : "\n" + s.deadlockReport().trim();
+        if (s.outcome() == SimulationSession.Outcome.RUNNING) why = " after " + w.ticks + " ticks (more ticks needed?)";
+        throw new ValidationFailure("Outcome of the simulation differs from the expected one", expected.toUpperCase(), actual + why,
+                TraceText.last(w.trace(), e -&gt; !e.kind().equals("robot_state"), 12));
+    }
+    Observations.note("outcome " + actual + " after " + w.ticks + " ticks");
+}</code></pre></div>
+<div class="sd-meth"><p><b>LabSteps.everyRobotDelivered()</b> <span class="muted">step of the example projects (features/steps/), LabSteps.java line 16</span></p><pre class="code"><code>@Then("every robot delivered at least {int} unit(s)")
+public void everyRobotDelivered(int min) {
+    Warehouse w = Warehouse.current();
+    for (String robot : w.robotIds()) {
+        int d = Warehouse.intVar(w.robotAtom(robot), "delivered");
+        Warehouse.check(d &gt;= min, "Units delivered by " + robot, "&gt;= " + min, String.valueOf(d), w.traceAbout(robot, 6));
+        Warehouse.note(robot + ": " + d + " unit(s)");
+    }
+}</code></pre></div>
+<div class="sd-meth"><p><b>LabSteps.fairShare()</b> <span class="muted">step of the example projects (features/steps/), LabSteps.java line 27</span></p><pre class="code"><code>@Then("no robot delivered more than {int} % of the units")
+public void fairShare(int percent) {
+    Warehouse w = Warehouse.current();
+    int total = 0;
+    for (String robot : w.robotIds()) total += Warehouse.intVar(w.robotAtom(robot), "delivered");
+    for (String robot : w.robotIds()) {
+        int d = Warehouse.intVar(w.robotAtom(robot), "delivered");
+        int share = total == 0 ? 0 : 100 * d / total;
+        Warehouse.check(share &lt;= percent, "Share of the units delivered by " + robot, "&lt;= " + percent + " %",
+                share + " % (" + d + " of " + total + ")");
+        Warehouse.note(robot + ": " + share + " % of " + total);
+    }
+}</code></pre></div>
+<div class="sd-meth"><p><b>LabSteps.stoppedAtDoors()</b> <span class="muted">step of the example projects (features/steps/), LabSteps.java line 42</span></p><pre class="code"><code>@Then("robot {word} stopped in front of a door at least {int} time(s)")
+public void stoppedAtDoors(String robot, int min) {
+    Warehouse w = Warehouse.current();
+    long n = w.placesEntered(robot).stream().filter(p -&gt; p.equals("AT_DOOR")).count();
+    Warehouse.check(n &gt;= min, "Stops of " + robot + " in front of a door (place AT_DOOR)", "&gt;= " + min, String.valueOf(n), w.traceAbout(robot, 6));
+    Warehouse.note(robot + " stopped " + n + " time(s) in front of a door");
+}</code></pre></div>
+<div class="sd-meth"><p><b>LabSteps.runFor()</b> <span class="muted">step of the example projects (features/steps/), LabSteps.java line 51</span></p><pre class="code"><code>@When("the simulation runs for {int} simulated seconds")
+public void runFor(int seconds) throws Exception {
+    Warehouse.current().runTicks(seconds * 10);
+    Warehouse.note("simulated " + seconds + " s, " + Warehouse.current().ticks() + " ticks in total");
+}</code></pre></div>
+<div class="sd-meth"><p><b>LabSteps.atMostDone()</b> <span class="muted">step of the example projects (features/steps/), LabSteps.java line 57</span></p><pre class="code"><code>@Then("at most {int} orders are DONE")
+public void atMostDone(int max) { ordersDone(Integer.MIN_VALUE, max); }</code></pre></div>
+<div class="sd-meth"><p><b>LabSteps.atLeastDone()</b> <span class="muted">step of the example projects (features/steps/), LabSteps.java line 60</span></p><pre class="code"><code>@Then("at least {int} orders are DONE")
+public void atLeastDone(int min) { ordersDone(min, Integer.MAX_VALUE); }</code></pre></div></details></div></div></div></section></main>
+
+
+
+
+</body></html>

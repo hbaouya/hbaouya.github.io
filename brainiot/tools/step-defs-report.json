@@ -1,0 +1,27 @@
+{
+ "3.0": {
+  "steps": 1135,
+  "undefined": [
+   [
+    ".students.labs[0].tasks[1].code.text",
+    6,
+    "..."
+   ],
+   [
+    ".tps.v2-lab1.tasks[1].code.text",
+    6,
+    "..."
+   ]
+  ]
+ },
+ "2.0": {
+  "steps": 247,
+  "undefined": [
+   [
+    ".students.labs[0].tasks[1].code.text",
+    6,
+    "..."
+   ]
+  ]
+ }
+}

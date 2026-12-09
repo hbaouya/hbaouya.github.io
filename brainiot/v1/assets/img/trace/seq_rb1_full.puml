@@ -1,0 +1,138 @@
+@startuml
+' generated from the execution trace (entries >= 0)
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+hide footbox
+participant "rb1" as c_rb1
+participant "o_ord1" as c_o_ord1
+participant "k_S1_bolts" as c_k_S1_bolts
+participant "c_cart1" as c_c_cart1
+participant "s_S1" as c_s_S1
+participant "d_door1" as c_d_door1
+participant "a_DROP_N" as c_a_DROP_N
+participant "ch_CH1" as c_ch_CH1
+participant "o_ord7" as c_o_ord7
+participant "d_door2" as c_d_door2
+participant "Runtime" as RT
+c_rb1 -> c_o_ord1 : assign_o_ord1_rb1  receive/assign  [s1]
+c_rb1 -> c_k_S1_bolts : reserve_k_S1_bolts_rb1  reserveGoods/reserve  [s2]
+c_rb1 -> c_c_cart1 : reserve_c_cart1_rb1  reserveCart/reserve  [s3]
+c_rb1 -> RT : MOVE {leg=1, x=22, y=6}  op#1 (move)
+c_rb1 -> c_rb1 : move  CART_RESERVED -> MOVING  [s12]
+RT --> c_rb1 : MOVE_DONE ev#5 -> moveDone  [s25]
+c_rb1 -> c_rb1 : moveDone  MOVING -> AT_CART  [s25]
+c_rb1 -> RT : ATTACH_CART {cart=1}  op#8 (attach)
+c_rb1 -> c_rb1 : attach  AT_CART -> ATTACHING  [s26]
+RT --> c_rb1 : ATTACHED ev#6 -> attached  [s27]
+c_rb1 -> c_c_cart1 : lift_c_cart1_rb1  attached/lift  [s27]
+c_rb1 -> c_s_S1 : take_s_S1_rb1  takeShelf/take  [s46]
+c_rb1 -> RT : MOVE {leg=2, x=4, y=4}  op#18 (move)
+c_rb1 -> c_rb1 : move  SHELF_RESERVED -> MOVING  [s48]
+RT --> c_rb1 : DOOR_AHEAD ev#19 -> doorAhead  [s56]
+c_rb1 -> c_rb1 : doorAhead  MOVING -> AT_DOOR  [s56]
+c_rb1 -> c_d_door1 : request_d_door1_rb1  reqDoor/request  [s57]
+c_rb1 -> RT : PROCEED {grantDoor=1}  op#23 (crossDoor)
+c_rb1 -> c_d_door1 : grant_d_door1_rb1  crossDoor/grant  [s59]
+RT --> c_rb1 : LEFT_DOOR ev#21 -> leftDoor  [s60]
+c_rb1 -> c_d_door1 : release_d_door1_rb1  leftDoor/release  [s60]
+RT --> c_rb1 : MOVE_DONE ev#25 -> moveDone  [s66]
+c_rb1 -> c_rb1 : moveDone  MOVING -> AT_SHELF  [s66]
+c_rb1 -> RT : COLLECT {cart=1, qty=2, slot=1}  op#27 (collect)
+c_rb1 -> c_c_cart1 : fill_c_cart1_rb1  collect/fill  [s67]
+RT --> c_rb1 : COLLECTED ev#26 -> commitGoods  [s68]
+c_rb1 -> c_k_S1_bolts : commit_k_S1_bolts_rb1  commitGoods/commit  [s68]
+c_rb1 -> c_c_cart1 : filled_c_cart1_rb1  loaded/filled  [s69]
+c_rb1 -> c_s_S1 : leave_s_S1_rb1  leaveShelf/leave  [s70]
+c_rb1 -> RT : GRANT_AREA {area=2}  op#28 (takeArea)
+c_rb1 -> c_a_DROP_N : take_a_DROP_N_rb1  takeArea/acquire  [s71]
+c_rb1 -> RT : MOVE {cart=1, leg=3, x=26, y=2}  op#29 (transport)
+c_rb1 -> c_c_cart1 : carry_c_cart1_rb1  transport/carry  [s72]
+RT --> c_rb1 : DOOR_AHEAD ev#36 -> doorAhead  [s86]
+c_rb1 -> c_rb1 : doorAhead  MOVING -> AT_DOOR  [s86]
+c_rb1 -> c_d_door1 : request_d_door1_rb1  reqDoor/request  [s87]
+c_rb1 -> RT : PROCEED {grantDoor=1}  op#37 (crossDoor)
+c_rb1 -> c_d_door1 : grant_d_door1_rb1  crossDoor/grant  [s89]
+RT --> c_rb1 : LEFT_DOOR ev#40 -> leftDoor  [s102]
+c_rb1 -> c_d_door1 : release_d_door1_rb1  leftDoor/release  [s102]
+RT --> c_rb1 : MOVE_DONE ev#46 -> moveDone  [s113]
+c_rb1 -> c_rb1 : moveDone  MOVING -> AT_DROP  [s113]
+c_rb1 -> RT : UNLOAD {area=2, cart=1, order=1, qty=2}  op#48 (unload)
+c_rb1 -> c_c_cart1 : empty_c_cart1_rb1  unload/empty  [s114]
+RT --> c_rb1 : UNLOADED ev#47 -> unloaded  [s115]
+c_rb1 -> c_c_cart1 : emptied_c_cart1_rb1  unloaded/emptied  [s115]
+c_rb1 -> RT : MOVE {leg=6, x=22, y=6}  op#49 (move)
+c_rb1 -> c_rb1 : move  UNLOADED -> MOVING  [s116]
+RT --> c_rb1 : LEFT_AREA ev#51 -> leftArea  [s123]
+c_rb1 -> c_a_DROP_N : left_a_DROP_N_rb1  leftArea/release  [s123]
+RT --> c_rb1 : MOVE_DONE ev#55 -> moveDone  [s128]
+c_rb1 -> c_rb1 : moveDone  MOVING -> AT_PARK  [s128]
+c_rb1 -> RT : DETACH_CART {cart=1}  op#55 (detach)
+c_rb1 -> c_rb1 : detach  AT_PARK -> DETACHING  [s129]
+RT --> c_rb1 : DETACHED ev#56 -> detached  [s130]
+c_rb1 -> c_c_cart1 : drop_c_cart1_rb1  detached/drop  [s130]
+c_rb1 -> c_o_ord1 : done_o_ord1_rb1  complete/done  [s131]
+c_rb1 -> c_rb1 : needCharge  AWAY -> LOW_BATTERY  [s132]
+c_rb1 -> c_ch_CH1 : reserve_ch_CH1_rb1  takeCharger/reserve  [s133]
+c_rb1 -> RT : MOVE {leg=4, x=29, y=8}  op#56 (move)
+c_rb1 -> c_rb1 : move  CHARGER_RESERVED -> MOVING  [s134]
+RT --> c_rb1 : MOVE_DONE ev#62 -> moveDone  [s147]
+c_rb1 -> c_rb1 : moveDone  MOVING -> AT_CHARGER  [s147]
+c_rb1 -> RT : CHARGE_AT {charger=1}  op#62 (plugCharger)
+c_rb1 -> c_ch_CH1 : plug_ch_CH1_rb1  plugCharger/plug  [s148]
+RT --> c_rb1 : CHARGED ev#68 -> charged  [s159]
+c_rb1 -> c_ch_CH1 : unplug_ch_CH1_rb1  charged/unplug  [s159]
+c_rb1 -> RT : MOVE {leg=5, x=19, y=17}  op#67 (move)
+c_rb1 -> c_rb1 : move  CHARGED -> MOVING  [s160]
+RT --> c_rb1 : MOVE_DONE ev#77 -> moveDone  [s180]
+c_rb1 -> c_rb1 : moveDone  MOVING -> IDLE  [s180]
+c_rb1 -> c_o_ord7 : assign_o_ord7_rb1  receive/assign  [s181]
+c_rb1 -> c_k_S1_bolts : reserve_k_S1_bolts_rb1  reserveGoods/reserve  [s182]
+c_rb1 -> c_c_cart1 : reserve_c_cart1_rb1  reserveCart/reserve  [s183]
+c_rb1 -> RT : MOVE {leg=1, x=22, y=6}  op#74 (move)
+c_rb1 -> c_rb1 : move  CART_RESERVED -> MOVING  [s184]
+RT --> c_rb1 : MOVE_DONE ev#84 -> moveDone  [s200]
+c_rb1 -> c_rb1 : moveDone  MOVING -> AT_CART  [s200]
+c_rb1 -> RT : ATTACH_CART {cart=1}  op#81 (attach)
+c_rb1 -> c_rb1 : attach  AT_CART -> ATTACHING  [s201]
+RT --> c_rb1 : ATTACHED ev#86 -> attached  [s204]
+c_rb1 -> c_c_cart1 : lift_c_cart1_rb1  attached/lift  [s204]
+c_rb1 -> c_s_S1 : take_s_S1_rb1  takeShelf/take  [s205]
+c_rb1 -> RT : MOVE {leg=2, x=4, y=4}  op#83 (move)
+c_rb1 -> c_rb1 : move  SHELF_RESERVED -> MOVING  [s206]
+RT --> c_rb1 : DOOR_AHEAD ev#89 -> doorAhead  [s212]
+c_rb1 -> c_rb1 : doorAhead  MOVING -> AT_DOOR  [s212]
+c_rb1 -> c_d_door1 : request_d_door1_rb1  reqDoor/request  [s213]
+c_rb1 -> RT : PROCEED {grantDoor=1}  op#87 (crossDoor)
+c_rb1 -> c_d_door1 : grant_d_door1_rb1  crossDoor/grant  [s215]
+RT --> c_rb1 : LEFT_DOOR ev#92 -> leftDoor  [s218]
+c_rb1 -> c_d_door1 : release_d_door1_rb1  leftDoor/release  [s218]
+RT --> c_rb1 : MOVE_DONE ev#100 -> moveDone  [s233]
+c_rb1 -> c_rb1 : moveDone  MOVING -> AT_SHELF  [s233]
+c_rb1 -> RT : COLLECT {cart=1, qty=4, slot=1}  op#96 (collect)
+c_rb1 -> c_c_cart1 : fill_c_cart1_rb1  collect/fill  [s234]
+RT --> c_rb1 : COLLECTED ev#102 -> commitGoods  [s238]
+c_rb1 -> c_k_S1_bolts : commit_k_S1_bolts_rb1  commitGoods/commit  [s238]
+c_rb1 -> c_c_cart1 : filled_c_cart1_rb1  loaded/filled  [s239]
+c_rb1 -> c_s_S1 : leave_s_S1_rb1  leaveShelf/leave  [s240]
+c_rb1 -> RT : GRANT_AREA {area=2}  op#97 (takeArea)
+c_rb1 -> c_a_DROP_N : take_a_DROP_N_rb1  takeArea/acquire  [s241]
+c_rb1 -> RT : MOVE {cart=1, leg=3, x=26, y=2}  op#98 (transport)
+c_rb1 -> c_c_cart1 : carry_c_cart1_rb1  transport/carry  [s242]
+RT --> c_rb1 : DOOR_AHEAD ev#117 -> doorAhead  [s272]
+c_rb1 -> c_rb1 : doorAhead  MOVING -> AT_DOOR  [s272]
+c_rb1 -> c_d_door2 : request_d_door2_rb1  reqDoor/request  [s273]
+c_rb1 -> RT : PROCEED {grantDoor=2}  op#115 (crossDoor)
+c_rb1 -> c_d_door2 : grant_d_door2_rb1  crossDoor/grant  [s277]
+RT --> c_rb1 : LEFT_DOOR ev#121 -> leftDoor  [s283]
+c_rb1 -> c_d_door2 : release_d_door2_rb1  leftDoor/release  [s283]
+c_rb1 -> RT : CANCEL_MOVE {reason=battery low}  op#121 (batteryLow)
+c_rb1 -> c_rb1 : batteryLow  MOVING -> LOW_BATTERY  [s288]
+c_rb1 -> c_ch_CH1 : reserve_ch_CH1_rb1  takeCharger/reserve  [s289]
+c_rb1 -> RT : MOVE {leg=4, x=29, y=8}  op#122 (move)
+c_rb1 -> c_rb1 : move  CHARGER_RESERVED -> MOVING  [s290]
+RT --> c_rb1 : MOVE_DONE ev#130 -> moveDone  [s304]
+c_rb1 -> c_rb1 : moveDone  MOVING -> AT_CHARGER  [s304]
+c_rb1 -> RT : CHARGE_AT {charger=1}  op#129 (plugCharger)
+c_rb1 -> c_ch_CH1 : plug_ch_CH1_rb1  plugCharger/plug  [s305]
+note across : trace continues (limit of 120 messages)
+@enduml
