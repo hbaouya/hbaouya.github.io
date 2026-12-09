@@ -11155,21 +11155,21 @@
                 "yes, 9 plugins",
                 "warehouse-4-robots (wizard)",
                 "simulation runs: 4 robots, 40 BIP components, 450 connectors",
-                "<b>47 of 48 tests pass</b> (9 December 2026)<br>failing: <code>WorkbenchUiTest.editorViewsAndLiveSimulation</code>"
+                "<b>47 of 48 tests pass</b> (9 December 2019)<br>failing: <code>WorkbenchUiTest.editorViewsAndLiveSimulation</code>"
               ],
               [
                 "2.0",
                 "yes, 10 plugins",
                 "lab-solution.zip (imported)",
                 "<b>23 of 23</b> scenarios pass (2 @long not run); project steps CustomSteps and LabSteps compiled and used",
-                "<b>56 of 57 tests pass</b> (9 December 2026)<br>failing: <code>WorkbenchUiTest.editorViewsAndLiveSimulation</code>"
+                "<b>56 of 57 tests pass</b> (26 November 2025)<br>failing: <code>WorkbenchUiTest.editorViewsAndLiveSimulation</code>"
               ],
               [
                 "3.0",
                 "yes, 10 plugins",
                 "warehouse-under-attack.zip (imported)",
                 "<b>50 of 51</b> scenarios pass (2 @long not run), the six STRIDE threats covered; the one refusal is expected (see below)",
-                "<b>60 of 61 tests pass</b> (8 December 2026)<br>failing: <code>WorkbenchUiTest.editorViewsAndLiveSimulation</code>"
+                "<b>60 of 61 tests pass</b> (10 December 2026)<br>failing: <code>WorkbenchUiTest.editorViewsAndLiveSimulation</code>"
               ]
             ]
           },
