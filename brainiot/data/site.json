@@ -593,9 +593,9 @@
     "intro": "The robot deployment generation tool is maintained by Abdelhakim Baouya. Write to request access for a BRAIN-IoT use case, to report a problem or to ask about the deployment.",
     "name": "Abdelhakim Baouya",
     "role": "Maintainer of the robot deployment generation tool",
-    "affiliation": "[affiliation]",
-    "email": "[email address]",
-    "web": "[personal page]",
+    "affiliation": "IRIT Lab",
+    "email": "abaouya]acm.org",
+    "web": "https://hbaouya.github.io",
     "noteTitle": "When you write",
     "note": "Say which BRAIN-IoT use case you work on, the fleet size you need (2, 4, 6 or 8 robots), and whether you deploy on simulated or physical Robotnik robots."
   },
