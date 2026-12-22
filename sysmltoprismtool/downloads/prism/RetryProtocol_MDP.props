@@ -1,0 +1,12 @@
+// Time bound of the properties below
+const int T;
+
+// Maximum probability that the activity ends
+Pmax=? [ F ((Delivered ) & gtime<=T) ]
+// Minimum expected time until the activity ends
+R{"time"}min=? [ F Delivered ]
+// Properties written in the model
+// 0.9 for T=1..5, 0.99 for T=6..10, 0.999 for T=11..15
+Pmax=? [ F ((Delivered ) & gtime<=T) ]
+// 1/0.9 attempts: 1 + 5*0.1/0.9 = 1.5556 ms
+R{"time"}min=? [ F Delivered ]

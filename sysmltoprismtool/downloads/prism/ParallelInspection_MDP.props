@@ -1,0 +1,16 @@
+// Time bound of the properties below
+const int T;
+
+// Maximum probability that the activity ends
+Pmax=? [ F ((Final ) & gtime<=T) ]
+// Minimum expected time until the activity ends
+R{"time"}min=? [ F Final ]
+// Must be 0, otherwise the range of an object is too small and the results are not reliable
+Pmax=? [ F "out_of_range" ]
+// Properties written in the model
+// 1*0.8^3 + 3*(1-0.8^3) = 1.976 s
+R{"time"}min=? [ F Final ]
+// 0.512 for T=1 and T=2 (no part needs a deep check), 1 from T=3
+Pmax=? [ F ((Final ) & gtime<=T) ]
+// 1: every part gets its grade
+Pmax=? [ F Final & grade_1=2 & grade_2=4 & grade_3=6 ]

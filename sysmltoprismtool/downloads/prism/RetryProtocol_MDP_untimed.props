@@ -1,0 +1,7 @@
+// Maximum probability that the activity ends
+Pmax=? [ F Delivered ]
+// Properties written in the model
+// 0.9 for T=1..5, 0.99 for T=6..10, 0.999 for T=11..15
+// Needs time, use the PTA or the timed MDP: Pmax=? [ F<=T Delivered ]
+// 1/0.9 attempts: 1 + 5*0.1/0.9 = 1.5556 ms
+// Needs time, use the PTA or the timed MDP: R{"time"}min=? [ F Delivered ]

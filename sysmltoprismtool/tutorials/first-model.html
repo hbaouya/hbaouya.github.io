@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first verification - SysML2PRISM</title>
+<meta name="description" content="Create the digital camera of the paper, generate its PTA and check three properties.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M13 1 25 13 13 25 1 13z' fill='%230d6e8c'/%3E%3Ccircle cx='13' cy='13' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2 24 13 13 24 2 13z" fill="#e2f0f4" stroke="#0d6e8c" stroke-width="2"/><circle cx="13" cy="13" r="4.5" fill="#c01530"/></svg><span>SysML2PRISM</span></a><nav aria-label="Main"><a href="../index.html#overview">Overview</a><a href="../index.html#features">Features</a><a href="../index.html#screenshots">Screenshots</a><a href="../index.html#animation">Animation</a><a href="../index.html#tutorials" aria-current=true>Tutorials</a><a href="../index.html#documentation">Documentation</a><a href="../index.html#downloads">Downloads</a><a href="../index.html#publication">Publication</a></nav></div></header>
+<main id="main">
+<div class="wrap tut"><nav class="side" aria-label="Tutorials"><b>Tutorials</b><a href="install.html">Install the module</a><a href="first-model.html" aria-current=page>Your first verification</a><a href="annotate.html">Annotate your own diagram</a><a href="temperature-control.html">Temperature control</a><a href="retry-protocol.html">Retry protocol</a><a href="parallel-inspection.html">Parallel inspection</a><a href="robot-route.html">Robot route</a><a href="verify.html">Verify with PRISM</a></nav><article><h1>Your first verification</h1>
+<p class="lead">The digital camera is the example of the paper. After <code>TurnOn</code>, three things happen in parallel: the camera focuses, measures the light and charges the flash. Then it takes the picture, unless the memory is full.</p>
+<div class="get"><b>Files for this tutorial</b><ul><li><a href="../downloads/projects/DigitalCamera-Modelio5.4.zip" download>Project for Modelio 5.4</a> (11.9 MB)</li><li><a href="../downloads/projects/DigitalCamera-Modelio4.1.zip" download>Project for Modelio 4.1</a> (11.9 MB)</li><li><a href="../downloads/prism/DigitalCamera-prism.zip" download>PRISM models and property files</a> (6 KB)</li></ul></div>
+<h2>Create the example</h2>
+<p>The module can draw it for you. In a project that contains the module, right-click a package and choose <b>SysML2PRISM &gt; Create the digital camera example</b>. You can also import the project above.</p>
+<figure class=""><button type="button" aria-label="Enlarge: The command on a package builds the whole example"><img src="../img/camera-command.png" width="1440" height="1080" loading="lazy" alt="The command on a package builds the whole example"></button><figcaption>The command on a package builds the whole example</figcaption></figure>
+<p>Open the diagram <b>DigitalCamera</b> under the new activity. The properties to verify are in the activity's note <b>PCTL properties for PRISM</b>.</p>
+<figure class=""><button type="button" aria-label="Enlarge: The camera activity in Modelio 5.4, with its two PCTL properties"><img src="../img/DigitalCamera-modelio.png" width="1440" height="1080" loading="lazy" alt="The camera activity in Modelio 5.4, with its two PCTL properties"></button><figcaption>The camera activity in Modelio 5.4, with its two PCTL properties</figcaption></figure>
+<h2>Generate the PTA</h2>
+<p>Right-click the activity and choose <b>SysML2PRISM &gt; Generate PRISM PTA</b>. A message lists the files that were written.</p>
+<figure class=""><button type="button" aria-label="Enlarge: Show the PRISM code displays the same model in colour, with every token as a boolean variable"><img src="../img/DigitalCamera-code.png" width="1394" height="931" loading="lazy" alt="Show the PRISM code displays the same model in colour, with every token as a boolean variable"></button><figcaption>Show the PRISM code displays the same model in colour, with every token as a boolean variable</figcaption></figure>
+<p>This is the fork that starts the three parallel branches. The clocks <code>x2</code> and <code>x4</code> restart for the timed actions behind it:</p>
+<pre><code><i>// Fork1 : F(AutoFocus, DetLight, D3)</i>
+[Fork1] Fork1 -&gt; (Fork1&#x27;=false) &amp; (AutoFocus&#x27;=true) &amp; (DetLight&#x27;=true) &amp; (D3&#x27;=true) &amp; (x2&#x27;=0) &amp; (x4&#x27;=0);</code></pre>
+<h2>Watch it run</h2>
+<p>Choose <b>Animate the activity diagram</b>. Red marks the tokens. In this picture, three tokens are active at 3 seconds.</p>
+<figure class=""><button type="button" aria-label="Enlarge: Three tokens after the fork, the TAC terms, the possible steps and the history"><img src="../img/DigitalCamera-animation.png" width="1394" height="931" loading="lazy" alt="Three tokens after the fork, the TAC terms, the possible steps and the history"></button><figcaption>Three tokens after the fork, the TAC terms, the possible steps and the history</figcaption></figure>
+<h2>Verify in PRISM</h2>
+<pre class="cmd"><code>prism DigitalCamera_PTA.prism DigitalCamera_PTA.props -ptamethod digital -const T=0:11</code></pre>
+<h2>Results to expect</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Property</th><th>T=2</th><th>T=3</th><th>T=4</th><th>T=5</th><th>T=6 and more</th></tr></thead><tbody><tr><td data-l="Property"><div><code>Pmax=? [ F&lt;=T (memFull|AutoFocus)&amp;TakePicture ]</code></div></td><td data-l="T=2"><div>0.18</div></td><td data-l="T=3"><div>0.18</div></td><td data-l="T=4"><div>0.6</div></td><td data-l="T=5"><div>0.6</div></td><td data-l="T=6 and more"><div>0.6</div></td></tr><tr><td data-l="Property"><div><code>Pmax=? [ F&lt;=T TakePicture ]</code></div></td><td data-l="T=2"><div>0.18</div></td><td data-l="T=3"><div>0.5</div></td><td data-l="T=4"><div>0.92</div></td><td data-l="T=5"><div>0.92</div></td><td data-l="T=6 and more"><div>0.92</div></td></tr><tr><td data-l="Property"><div><code>Pmax=? [ F&lt;=T Final ]</code></div></td><td data-l="T=2"><div>0</div></td><td data-l="T=3"><div>0.2</div></td><td data-l="T=4"><div>0.344</div></td><td data-l="T=5"><div>0.664</div></td><td data-l="T=6 and more"><div>1</div></td></tr></tbody></table></div>
+<p>The minimum expected time until <code>Final</code> is 4.792 seconds.</p>
+<div class="note"><p><b>Compared with the paper.</b> The example uses the probabilities drawn in Fig. 4, where the memory is full with probability 0.2. The first property then gives the published values, 0.18 and 0.6. The paper reports 0.916 for ending within 5 seconds and 3.448 for the expected time. The model gives these two values when that probability is 0.8.</p></div><div class="pn"><a class="btn alt" href="install.html">Previous: Install the module</a><a class="btn" href="annotate.html">Next: Annotate your own diagram</a></div></article></div>
+</main>
+<footer><div class="wrap"><span>SysML2PRISM 1.5.00, a module for Modelio 5.4 and 4.1</span><span><a href="../index.html#downloads">Downloads</a> &nbsp; <a href="../index.html#publication">How to cite</a></span></div></footer>
+<script src="../site.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+// Maximum probability that the activity ends
+Pmax=? [ F (Arrived | Stuck) ]
+// Properties written in the model
+// 0.95: the best choice is the detour
+Pmax=? [ F Arrived ]
+// 0.7 for T=2..4 (only the highway is possible), 0.95 from T=5
+// Needs time, use the PTA or the timed MDP: Pmax=? [ F<=T Arrived ]
+// 0.7 in the untimed MDP, the worst choice (0 with time, where the untimed Plan may wait for ever)
+Pmin=? [ F Arrived ]

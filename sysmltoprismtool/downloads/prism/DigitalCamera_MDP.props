@@ -1,0 +1,10 @@
+// Time bound of the properties below
+const int T;
+
+// Maximum probability that the activity ends
+Pmax=? [ F ((Final ) & gtime<=T) ]
+// Minimum expected time until the activity ends
+R{"time"}min=? [ F Final ]
+// Properties written in the model
+Pmax=? [ F (((memFull|AutoFocus)&TakePicture ) & gtime<=T) ]
+Pmax=? [ F ((TakePicture ) & gtime<=T) ]

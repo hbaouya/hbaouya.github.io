@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify with PRISM - SysML2PRISM</title>
+<meta name="description" content="Install PRISM, run the generated files and read the results.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M13 1 25 13 13 25 1 13z' fill='%230d6e8c'/%3E%3Ccircle cx='13' cy='13' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2 24 13 13 24 2 13z" fill="#e2f0f4" stroke="#0d6e8c" stroke-width="2"/><circle cx="13" cy="13" r="4.5" fill="#c01530"/></svg><span>SysML2PRISM</span></a><nav aria-label="Main"><a href="../index.html#overview">Overview</a><a href="../index.html#features">Features</a><a href="../index.html#screenshots">Screenshots</a><a href="../index.html#animation">Animation</a><a href="../index.html#tutorials" aria-current=true>Tutorials</a><a href="../index.html#documentation">Documentation</a><a href="../index.html#downloads">Downloads</a><a href="../index.html#publication">Publication</a></nav></div></header>
+<main id="main">
+<div class="wrap tut"><nav class="side" aria-label="Tutorials"><b>Tutorials</b><a href="install.html">Install the module</a><a href="first-model.html">Your first verification</a><a href="annotate.html">Annotate your own diagram</a><a href="temperature-control.html">Temperature control</a><a href="retry-protocol.html">Retry protocol</a><a href="parallel-inspection.html">Parallel inspection</a><a href="robot-route.html">Robot route</a><a href="verify.html" aria-current=page>Verify with PRISM</a></nav><article><h1>Verify with PRISM</h1>
+<p class="lead">Every tutorial ends in PRISM. This page explains the commands, the window version and the options for large models.</p>
+<div class="get"><b>Files for this tutorial</b><ul><li><a href="../downloads/prism/all-examples-prism.zip" download>PRISM models and property files of all five examples</a> (28 KB)</li></ul></div>
+<h2>Install PRISM</h2>
+<p>PRISM needs Java 11 or later. Get it from the <a href="https://www.prismmodelchecker.org/download.php">PRISM download page</a>.</p>
+<ul><li><b>Windows:</b> run the installer, then start PRISM from its shortcut.</li><li><b>Linux and macOS:</b> unpack the archive and run <code>./install.sh</code> in its folder. The programs <code>prism</code> and <code>xprism</code> are in <code>bin</code>. On macOS, the <a href="https://www.prismmodelchecker.org/manual/InstallingPRISM/AllOnOnePage">PRISM manual</a> gives one more command that allows the libraries.</li></ul>
+<h2>Which file for which question</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Files</th><th>Model</th><th>Use it for</th></tr></thead><tbody><tr><td data-l="Files"><div><code>_PTA</code></div></td><td data-l="Model"><div>Probabilistic timed automaton with real clocks</div></td><td data-l="Use it for"><div>The semantics of the paper</div></td></tr><tr><td data-l="Files"><div><code>_MDP</code></div></td><td data-l="Model"><div>Markov decision process with integer clocks</div></td><td data-l="Use it for"><div>The same values, also usable with PRISM engines that do not read PTA</div></td></tr><tr><td data-l="Files"><div><code>_MDP_untimed</code></div></td><td data-l="Model"><div>Markov decision process without time</div></td><td data-l="Use it for"><div>Small and fast, when time does not matter</div></td></tr></tbody></table></div>
+<h2>On the command line</h2>
+<pre class="cmd"><code>prism RetryProtocol_PTA.prism RetryProtocol_PTA.props -ptamethod digital -const T=0:16 -explicit</code></pre>
+<div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Meaning</th></tr></thead><tbody><tr><td data-l="Option"><div><code>-ptamethod digital</code></div></td><td data-l="Meaning"><div>Method for PTA that supports all the generated properties</div></td></tr><tr><td data-l="Option"><div><code>-const T=5</code></div></td><td data-l="Meaning"><div>Value of the time bound. <code>T=0:16</code> checks each value from 0 to 16.</div></td></tr><tr><td data-l="Option"><div><code>-prop 2</code></div></td><td data-l="Meaning"><div>Checks only the second property of the file</div></td></tr><tr><td data-l="Option"><div><code>-explicit</code></div></td><td data-l="Meaning"><div>Often better for models with objects</div></td></tr><tr><td data-l="Option"><div><code>-cuddmaxmem 4g</code></div></td><td data-l="Meaning"><div>More memory for the other engines</div></td></tr></tbody></table></div>
+<p>The <code>-const T</code> option is not needed for the files without time.</p>
+<h2>In the PRISM window</h2>
+<ol><li>Start <code>xprism</code> and open the <code>.prism</code> file with <b>Model &gt; Open model</b>.</li><li>Open the <code>.props</code> file with <b>Properties &gt; Open properties list</b>.</li><li>Select a property and press <kbd>F5</kbd>. PRISM asks for <code>T</code> if the file needs it.</li></ol>
+<figure class=""><button type="button" aria-label="Enlarge: RobotRoute without time: the minimum probability to arrive is 0.7"><img src="../img/prism-gui.png" width="1026" height="744" loading="lazy" alt="RobotRoute without time: the minimum probability to arrive is 0.7"></button><figcaption>RobotRoute without time: the minimum probability to arrive is 0.7</figcaption></figure>
+<h2>Read the results with care</h2>
+<ul><li>An action without an execution time may wait for ever. Maximum probabilities and minimum times are meaningful. The minimum probability of ending is 0 in the models with time.</li>
+<li>If the property on <code>"out_of_range"</code> is not 0, an object has left its range. Enlarge the range and generate again.</li>
+<li>Play in the animation shows one possible run. PRISM covers all of them.</li></ul><div class="pn"><a class="btn alt" href="robot-route.html">Previous: Robot route</a><a class="btn" href="../index.html#documentation">Go to the documentation</a></div></article></div>
+</main>
+<footer><div class="wrap"><span>SysML2PRISM 1.5.00, a module for Modelio 5.4 and 4.1</span><span><a href="../index.html#downloads">Downloads</a> &nbsp; <a href="../index.html#publication">How to cite</a></span></div></footer>
+<script src="../site.js"></script>
+</body>
+</html>

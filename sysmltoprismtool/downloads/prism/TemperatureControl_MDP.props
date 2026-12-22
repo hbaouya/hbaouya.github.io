@@ -1,0 +1,15 @@
+// Time bound of the properties below
+const int T;
+
+// Maximum probability that the activity ends
+Pmax=? [ F ((Final ) & gtime<=T) ]
+// Minimum expected time until the activity ends
+R{"time"}min=? [ F Final ]
+// Must be 0, otherwise the range of an object is too small and the results are not reliable
+Pmax=? [ F "out_of_range" ]
+// Properties written in the model
+// 0.1: the alarm rings only when the sensor drifts
+Pmax=? [ F Alarm ]
+Pmax=? [ F ((Alarm ) & gtime<=T) ]
+// 0.9
+Pmax=? [ F Idle ]

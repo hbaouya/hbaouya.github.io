@@ -1,0 +1,5 @@
+// Maximum probability that the activity ends
+Pmax=? [ F Final ]
+// Properties written in the model
+// Needs time, use the PTA or the timed MDP: Pmax=? [ F<=T (memFull|AutoFocus)&TakePicture ]
+// Needs time, use the PTA or the timed MDP: Pmax=? [ F<=T TakePicture ]

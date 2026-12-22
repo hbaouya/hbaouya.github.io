@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotate your own diagram - SysML2PRISM</title>
+<meta name="description" content="Write execution times, probabilities, objects and properties on a diagram.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M13 1 25 13 13 25 1 13z' fill='%230d6e8c'/%3E%3Ccircle cx='13' cy='13' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2 24 13 13 24 2 13z" fill="#e2f0f4" stroke="#0d6e8c" stroke-width="2"/><circle cx="13" cy="13" r="4.5" fill="#c01530"/></svg><span>SysML2PRISM</span></a><nav aria-label="Main"><a href="../index.html#overview">Overview</a><a href="../index.html#features">Features</a><a href="../index.html#screenshots">Screenshots</a><a href="../index.html#animation">Animation</a><a href="../index.html#tutorials" aria-current=true>Tutorials</a><a href="../index.html#documentation">Documentation</a><a href="../index.html#downloads">Downloads</a><a href="../index.html#publication">Publication</a></nav></div></header>
+<main id="main">
+<div class="wrap tut"><nav class="side" aria-label="Tutorials"><b>Tutorials</b><a href="install.html">Install the module</a><a href="first-model.html">Your first verification</a><a href="annotate.html" aria-current=page>Annotate your own diagram</a><a href="temperature-control.html">Temperature control</a><a href="retry-protocol.html">Retry protocol</a><a href="parallel-inspection.html">Parallel inspection</a><a href="robot-route.html">Robot route</a><a href="verify.html">Verify with PRISM</a></nav><article><h1>Annotate your own diagram</h1>
+<p class="lead">SysML2PRISM reads an ordinary activity diagram. Four kinds of annotation tell it about time, chance, data and the questions to ask.</p>
+<h2>Execution time of an action</h2>
+<ol><li>Select the action and open the <b>Properties</b> view.</li><li>Add the stereotype <b>resourceUsage (MARTE)</b> with the green plus button.</li><li>Fill in the execution time, for example <code>[(3,ms,max),(1,ms,min)]</code>.</li></ol>
+<figure class=""><button type="button" aria-label="Enlarge: Measure takes between 1 and 3 ms"><img src="../img/annotation.png" width="1440" height="1080" loading="lazy" alt="Measure takes between 1 and 3 ms"></button><figcaption>Measure takes between 1 and 3 ms</figcaption></figure>
+<p>Write only <code>(2,s)</code> when the action takes exactly 2 seconds, or only a minimum such as <code>(10,ms,min)</code>. An action without a time may end at once, or wait.</p>
+<h2>Probability of a branch</h2>
+<p>Select a flow that leaves a decision. With SysML Architect, the value is in the <b>SysML</b> view, under <b>Probability</b>. Without it, use the stereotype <b>probability</b> of this module and its value <code>prob</code>.</p>
+<figure class=""><button type="button" aria-label="Enlarge: The detour is open with probability 0.95"><img src="../img/probability.png" width="1440" height="1080" loading="lazy" alt="The detour is open with probability 0.95"></button><figcaption>The detour is open with probability 0.95</figcaption></figure>
+<p>You can leave out one probability of a decision: it is the rest to 1. A decision without any probability is a free choice, unless its guards compare objects.</p>
+<h2>Guards and objects</h2>
+<p>Pins, object nodes and parameters can carry a value. Add the stereotype <b>TACObject</b> and give the type, the smallest and largest value, and the start value or an expression such as <code>x+1</code>. Guards can then test it, for example <code>level &gt; 9</code> and <code>else</code>. The <a href="temperature-control.html">temperature control tutorial</a> uses this.</p>
+<h2>Properties to verify</h2>
+<p>Select the activity, open <b>Notes and constraints</b>, and add a note of type <b>PCTL properties for PRISM</b>. Write one property per line. Lines that start with <code>//</code> are comments.</p>
+<pre><code><i>// Delivered in time?</i>
+Pmax=? [ F&lt;=T Delivered ]
+R{&quot;time&quot;}min=? [ F Delivered ]</code></pre>
+<p>Node names are used as they are in the diagram. The module adds the constant <code>T</code>, and two usual properties: the probability that the activity ends, and the minimum expected time until it does.</p>
+<h2>Check your work</h2>
+<p>Choose <b>Write TAC (NuAC) terms on the nodes</b> to store the term of each node, or <b>Animate the activity diagram</b> to play the model. The full list of annotations is in the <a href="../index.html#documentation">documentation</a>.</p><div class="pn"><a class="btn alt" href="first-model.html">Previous: Your first verification</a><a class="btn" href="temperature-control.html">Next: Temperature control</a></div></article></div>
+</main>
+<footer><div class="wrap"><span>SysML2PRISM 1.5.00, a module for Modelio 5.4 and 4.1</span><span><a href="../index.html#downloads">Downloads</a> &nbsp; <a href="../index.html#publication">How to cite</a></span></div></footer>
+<script src="../site.js"></script>
+</body>
+</html>
