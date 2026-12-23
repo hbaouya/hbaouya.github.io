@@ -3,7 +3,7 @@ DigitalCamera (module DigitalCamera)
   TurnOn : a{t in [2,2]s} >-> Fork1
   Fork1 : F(AutoFocus, DetLight, D3)
   AutoFocus : a{t in [1,2]s} >-> D1
-  D1 : D({0.2, ?}, {memFull=true, false}, M1, J2)
+  D1 : D({0.8, ?}, {memFull=true, false}, M1, J2)
   M1 : M(x1, x2) >-> Final
   Final : (.)
   J2 : J(x1, x2) >-> M3

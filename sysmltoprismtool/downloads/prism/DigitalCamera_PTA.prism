@@ -57,8 +57,8 @@ module DigitalCamera
   // AutoFocus : a{t in [1,2]s} >-> D1
   [AutoFocus] AutoFocus & x2>=1 -> (AutoFocus'=false) & (D1'=true);
 
-  // D1 : D({0.2, ?}, {memFull=true, false}, M1, J2)
-  [D1] D1 -> 0.2 : (D1'=false) & (memFull'=true) + 0.8 : (D1'=false) & (NotmemFull'=true);
+  // D1 : D({0.8, ?}, {memFull=true, false}, M1, J2)
+  [D1] D1 -> 0.8 : (D1'=false) & (memFull'=true) + 0.2 : (D1'=false) & (NotmemFull'=true);
   [memFull] memFull -> (memFull'=false) & (M11'=true);
   [NotmemFull] NotmemFull -> (NotmemFull'=false) & (J21'=true);
 
