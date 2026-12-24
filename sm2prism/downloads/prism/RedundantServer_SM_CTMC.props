@@ -1,0 +1,8 @@
+// Time bound of the properties below
+// For a large T, run PRISM with the option -nossdetect. The rate "fast" can make it stop too early otherwise.
+const double T;
+
+// Properties written in the model
+P=? [ F<=T (DownA & DownB) ]
+S=? [ DownA & DownB ]
+R{"time"}=? [ F (DownA & DownB) ]

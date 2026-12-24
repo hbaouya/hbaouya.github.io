@@ -1,0 +1,12 @@
+// Time bound of the properties below, at most T_MAX
+const int T;
+
+// Maximum and minimum probability that the state machine ends within T
+Pmax=? [ F ((End) & gtime<=T) ]
+Pmin=? [ F ((End) & gtime<=T) ]
+// Must be 0, otherwise the range of a variable is too small
+Pmax=? [ F "out_of_range" ]
+// Properties written in the model
+Pmax=? [ F ((Open) & gtime<=T) ]
+Pmax=? [ F ((Blocked) & gtime<=T) ]
+Pmin=? [ F (((Open | Blocked | Cancelled)) & gtime<=T) ]

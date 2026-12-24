@@ -1,0 +1,12 @@
+// Time bound of the properties below
+const int T;
+
+// Maximum and minimum probability that the state machine ends within T
+Pmax=? [ F<=T Done ]
+Pmin=? [ F<=T Done ]
+// Must be 0, otherwise the range of a variable is too small
+Pmax=? [ F "out_of_range" ]
+// Properties written in the model
+Pmax=? [ F<=T Dose ]
+Pmin=? [ F<=T Dose ]
+Pmax=? [ F<=T Failed ]
